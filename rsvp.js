@@ -7,12 +7,12 @@
 
   /* ⬇⬇⬇ GANTI dengan config Firebase Anda (Langkah 1) ⬇⬇⬇ */
   const FIREBASE_CONFIG = {
-    apiKey:            "GANTI_API_KEY",
-    authDomain:        "GANTI.firebaseapp.com",
-    projectId:         "GANTI_PROJECT_ID",
-    storageBucket:     "GANTI.appspot.com",
-    messagingSenderId: "GANTI_SENDER_ID",
-    appId:             "GANTI_APP_ID"
+    apiKey:            "AIzaSyAjXiGIVlCMzPOKO6cXybdmoA6ysc9OgmU",
+    authDomain:        "wedding-invitation-b0f53.firebaseapp.com",
+    projectId:         "wedding-invitation-b0f53",
+    storageBucket:     "wedding-invitation-b0f53.firebasestorage.app",
+    messagingSenderId: "346808234886",
+    appId:             "1:346808234886:web:5bf90a1db36eeca235b207"
   };
   /* ⬆⬆⬆ GANTI dengan config Firebase Anda (Langkah 1) ⬆⬆⬆ */
 
