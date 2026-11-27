@@ -1,1 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSVP & Ucapan — Suyano & Monica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #c9a86a;
+      --gold-dark: #a8874a;
+      --cream: #fdf8f0;
+      --dark: #3b3227;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .rsvp-card {
+      background: #fff;
+      max-width: 480px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      border: 1px solid rgba(201,168,106,0.25);
+      position: relative;
+    }
+    .rsvp-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201,168,106,0.3);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      text-align: center;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #8a7d6b;
+      margin-bottom: 26px;
+      font-weight: 300;
+    }
+    .field { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #e2d8c6;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      background: #fffdf9;
+      color: var(--dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,106,0.15);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      margin-top: 6px;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,168,106,0.35);
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .alert.success {
+      background: #eaf7ee;
+      color: #256b3a;
+      border: 1px solid #b7e0c3;
+      display: block;
+    }
+    .alert.error {
+      background: #fdecea;
+      color: #a1231b;
+      border: 1px solid #f5c2bd;
+      display: block;
+    }
+    .honeypot { position: absolute; left: -9999px; opacity: 0; }
+  </style>
+</head>
+<body>
 
+  <form id="rsvpForm" class="rsvp-card" novalidate>
+    <h2>RSVP & Ucapan</h2>
+    <p class="subtitle">Sampaikan doa & konfirmasi kehadiran Anda</p>
+
+    <div id="alertBox" class="alert" role="alert"></div>
+
+    <div class="field">
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" placeholder="Nama Anda" required />
+    </div>
+
+    <div class="field">
+      <label for="kehadiran">Konfirmasi Kehadiran</label>
+      <select id="kehadiran" name="kehadiran" required>
+        <option value="" disabled selected>— Pilih —</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+        <option value="Masih Ragu">Masih Ragu</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="jumlah">Jumlah Tamu</label>
+      <select id="jumlah" name="jumlah">
+        <option value="1">1 orang</option>
+        <option value="2">2 orang</option>
+        <option value="3">3 orang</option>
+        <option value="4">4 orang</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="ucapan">Ucapan & Doa</label>
+      <textarea id="ucapan" name="ucapan" placeholder="Tuliskan doa & ucapan terbaik Anda..." required></textarea>
+    </div>
+
+    <!-- Honeypot: anti-spam, harus tetap kosong -->
+    <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off" />
+
+    <button type="submit" id="submitBtn">Kirim Ucapan 💌</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+    const btn = document.getElementById('submitBtn');
+    const alertBox = document.getElementById('alertBox');
+
+    // ⬇️ GANTI dengan endpoint Formspree Anda (lihat langkah setup)
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xxxxxxxx';
+
+    function showAlert(type, msg) {
+      alertBox.className = 'alert ' + type;
+      alertBox.textContent = msg;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.className = 'alert';
+      btn.disabled = true;
+      btn.textContent = 'Mengirim...';
+
+      const data = new FormData(form);
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.reset();
+          showAlert('success', 'Terima kasih! Ucapan Anda telah terkirim 💕');
+          btn.textContent = 'Terkirim ✓';
+        } else {
+          const json = await res.json().catch(() => ({}));
+          const msg = (json.errors && json.errors[0] && json.errors[0].message) 
+                      || 'Gagal mengirim. Coba lagi.';
+          showAlert('error', msg);
+          btn.disabled = false;
+          btn.textContent = 'Kirim Ucapan 💌';
+        }
+      } catch (err) {
+        showAlert('error', 'Tidak dapat terhubung. Periksa koneksi internet Anda.');
+        btn.disabled = false;
+        btn.textContent = 'Kirim Ucapan 💌';
+      }
+    });
+  </script>
+</body>
+</html>
