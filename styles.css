@@ -543,6 +543,51 @@ footer p strong{color:var(--gold);font-weight:500}
 .warn-box{background:#fff8e1;border-left:4px solid #ff9800;padding:.8rem 1rem;border-radius:6px;font-size:.82rem;color:#8a6200;margin-bottom:1rem}
 .success-box{background:#e8f5e9;border-left:4px solid #4caf50;padding:.8rem 1rem;border-radius:6px;font-size:.82rem;color:#2e7d32;margin-bottom:1rem}
 
+/* ============================================================
+   RSVP Form Alert & Guest Book
+   ============================================================ */
+.rsvp-alert {
+  display: none;
+  padding: .8rem 1rem;
+  border-radius: 6px;
+  font-size: .85rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+.rsvp-alert.success { display: block; background: #eaf7ee; color: #256b3a; border: 1px solid #b7e0c3; }
+.rsvp-alert.error   { display: block; background: #fdecea; color: #a1231b; border: 1px solid #f5c2bd; }
+
+.guestbook-item {
+  padding: .9rem 0;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  animation: gbFadeIn .4s ease both;
+}
+.guestbook-item:last-child { border-bottom: none; }
+.guestbook-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: .35rem;
+}
+.guestbook-item-head strong { font-size: .9rem; font-weight: 600; }
+.guestbook-badge { font-size: .7rem; opacity: .75; white-space: nowrap; }
+.guestbook-item p {
+  font-size: .85rem;
+  line-height: 1.55;
+  margin: 0 0 .3rem;
+  opacity: .85;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.guestbook-date { font-size: .7rem; opacity: .5; display: block; }
+
+@keyframes gbFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
 /* ═══════════════════════════════════════════════════════════
    17. RESPONSIVE
    ═══════════════════════════════════════════════════════════ */
