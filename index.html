@@ -841,7 +841,7 @@
         <button class="slider-play-btn" id="sliderPlayBtn" type="button" onclick="toggleGalleryPlay()" aria-label="Pause / Play">⏸</button>
       </div>
 
-      <div class="slider-caption" id="sliderCaption"></div>
+      <!--<div class="slider-caption" id="sliderCaption"></div>-->
 
       <button class="slider-btn slider-prev" type="button" onclick="sliderPrev()" aria-label="Sebelumnya">‹</button>
       <button class="slider-btn slider-next" type="button" onclick="sliderNext()" aria-label="Selanjutnya">›</button>
@@ -1321,7 +1321,7 @@
     let lightboxIndex = 0;
     let lightboxFromSlider = false;
     const SLIDE_DURATION = 5500;
-    const galleryAuto = { rafId: null, elapsed: 0, lastTick: 0, hoverPaused: false, userPaused: false };
+    const galleryAuto = { rafId: null, elapsed: 0, lastTick: 0, hoverPaused: false, userPaused: false, offscreenPaused: true };
 
     function bindGallery(photos){
       galleryPhotos = photos || [];
@@ -1407,8 +1407,24 @@
         });
       }
 
+      // Pantau apakah section galeri sedang terlihat di layar
+      const gallerySection = document.getElementById('gallery');
+      if(gallerySection && 'IntersectionObserver' in window){
+        if(gallerySection._gbObserver) gallerySection._gbObserver.disconnect();
+        gallerySection._gbObserver = new IntersectionObserver((entries)=>{
+          entries.forEach(en=>{
+            galleryAuto.offscreenPaused = !en.isIntersecting;
+            if(en.isIntersecting){
+              galleryAuto.lastTick = Date.now();
+            }
+          });
+        }, { threshold: 0.15 });
+        gallerySection._gbObserver.observe(gallerySection);
+      }
+
       startGalleryAuto();
       observeReveals();
+    }
     }
     
     function updateSliderCounter(index){
@@ -1434,11 +1450,13 @@
           thumbEls.forEach((el,i)=>{
             el.classList.toggle('active', i === newIdx);
           });
-          // Auto-center thumbnail aktif
-          const activeThumb = thumbEls[newIdx];
-          if(activeThumb && activeThumb.scrollIntoView){
-            activeThumb.scrollIntoView({ behavior:'smooth', inline:'center', block:'nearest' });
-          }
+        // Geser HANYA baris thumbnail secara horizontal (tidak menggeser halaman)
+        const thumbsBox = document.getElementById('sliderThumbs');
+        const activeThumb = thumbEls[newIdx];
+        if(activeThumb && thumbsBox){
+          const targetLeft = activeThumb.offsetLeft - (thumbsBox.clientWidth / 2) + (activeThumb.clientWidth / 2);
+          thumbsBox.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
     
           currentSlide = newIdx;
           updateSliderCaption(newIdx);
@@ -1466,9 +1484,9 @@
     function updateSliderCaption(index){
       const cap = document.getElementById('sliderCaption');
       if(!cap) return;
-      const text = (galleryPhotos[index]?.caption || '').trim();
-      cap.textContent = text;
-      cap.classList.toggle('show', !!text);
+      // Caption dinonaktifkan agar nama file tidak tampil di galeri
+      cap.textContent = '';
+      cap.classList.remove('show');
     }
       
     function startGalleryAuto(){
@@ -1482,7 +1500,11 @@
       if(btn) btn.textContent = '⏸';
 
       function tick(){
-        if(galleryAuto.hoverPaused || galleryAuto.userPaused){
+        const activeEl = document.activeElement;
+        const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
+        const paused = galleryAuto.hoverPaused || galleryAuto.userPaused || galleryAuto.offscreenPaused || isTyping;
+
+        if(paused){
           galleryAuto.lastTick = Date.now();
         } else {
           const now = Date.now();
@@ -1550,7 +1572,7 @@
       lightboxIndex = ((index % lightboxPhotos.length) + lightboxPhotos.length) % lightboxPhotos.length;
       const lb = ensureLightboxShell();
       lb.querySelector('.lightbox-img').src = normalizeUrl(lightboxPhotos[lightboxIndex].url);
-      lb.querySelector('.lightbox-caption').textContent = lightboxPhotos[lightboxIndex].caption || '';
+      lb.querySelector('.lightbox-caption').textContent = '';
       lb.querySelector('.lightbox-prev').style.display = lightboxPhotos.length > 1 ? '' : 'none';
       lb.querySelector('.lightbox-next').style.display = lightboxPhotos.length > 1 ? '' : 'none';
     }
