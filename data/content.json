@@ -125,5 +125,9 @@
   },
   "closing": {
     "text": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."
+  },
+  "guestbook": {
+    "apiUrl": "https://script.google.com/macros/s/AKfycbxKa3hXqET7DE3Pe9PYZRccorXczeVTir0Pwuva-jOIo8YdSLayoh43NloZXDHvQkhZ/exec",
+    "whatsapp": "0895601699582"
   }
 }
