@@ -1,5 +1,7 @@
 {
-  "meta": { "title": "The Wedding of Suyano & Monica" },
+  "meta": {
+    "title": "The Wedding of Suyano & Monica"
+  },
   "hero": {
     "groom": "Suyano",
     "bride": "Monica",
@@ -14,7 +16,7 @@
   "couple": {
     "groom": {
       "name": "Suyano",
-      "fullName": "Suyano",
+      "fullName": "洪德財",
       "parents": "Putra dari Bapak Tony Christian/Kok Thai & Ibu Leviana",
       "instagram": "suyano",
       "photo": ""
@@ -46,16 +48,32 @@
     }
   },
   "story": [
-    { "year": "2019", "title": "Pertama Bertemu", "text": "Kami bertemu pertama kali di kampus, tanpa pernah menyangka akan menjadi pasangan." },
-    { "year": "2022", "title": "Mulai Serius", "text": "Setelah 3 tahun berteman, kami memutuskan untuk menjalani hubungan yang lebih serius." },
-    { "year": "2025", "title": "Lamaran", "text": "Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke jenjang pernikahan." }
+    {
+      "year": "2019",
+      "title": "Pertama Bertemu",
+      "text": "Kami bertemu pertama kali di kampus, tanpa pernah menyangka akan menjadi pasangan."
+    },
+    {
+      "year": "2022",
+      "title": "Mulai Serius",
+      "text": "Setelah 3 tahun berteman, kami memutuskan untuk menjalani hubungan yang lebih serius."
+    },
+    {
+      "year": "2025",
+      "title": "Lamaran",
+      "text": "Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke jenjang pernikahan."
+    }
   ],
   "gallery": [],
   "gift": {
     "enabled": true,
     "message": "Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",
     "accounts": [
-      { "bank": "BCA", "number": "8305476524", "name": "MONICA" }
+      {
+        "bank": "BCA",
+        "number": "8305476524",
+        "name": "MONICA"
+      }
     ],
     "address": "Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234 (Grand Liberty Restaurant)"
   },
