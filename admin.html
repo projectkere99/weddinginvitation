@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Admin — Wedding Invitation</title>
+<title>Admin — Wedding Suyano & Monica</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f7;color:#1d1d1f;line-height:1.5}
@@ -26,6 +26,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .tab.active{background:#1d1d1f;color:#fff}
 .panel{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 12px rgba(0,0,0,.04);margin-bottom:16px}
 .panel h2{font-size:16px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #f0f0f0}
+.panel h2 .sub{font-size:12px;font-weight:400;color:#888;margin-left:8px}
 .form-group{margin-bottom:14px}
 .form-group label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:#555;text-transform:uppercase;letter-spacing:.3px}
 .form-group input,.form-group textarea{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit;transition:border .2s}
@@ -61,6 +62,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .save-bar .info{font-size:13px;opacity:.85}
 .save-bar button{background:#fff;color:#1d1d1f;padding:10px 20px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
 .save-bar button:disabled{opacity:.6;cursor:not-allowed}
+.note{background:#fffbeb;border-left:3px solid #f59e0b;padding:10px 14px;border-radius:6px;font-size:12px;color:#78350f;margin-bottom:14px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -72,72 +74,149 @@ let content = null;
 let activeTab = 'hero';
 let dirty = false;
 
-async function api(path, opts={}) {
-  const r = await fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/${path}`, {
-    ...opts, headers: { 'Authorization':`token ${token}`, 'Accept':'application/vnd.github.v3+json', ...(opts.headers||{}) }
+/* ============ GITHUB API ============ */
+async function api(path, opts={}){
+  return fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/${path}`, {
+    ...opts,
+    headers: { 'Authorization':`token ${token}`, 'Accept':'application/vnd.github.v3+json', ...(opts.headers||{}) }
   });
-  return r;
 }
 function encodeText(s){const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.byteLength;i++)x+=String.fromCharCode(b[i]);return btoa(x);}
 function decodeText(s){const b=atob(s.replace(/\s/g,''));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u);}
 
 async function getFile(path){
-  const r=await api(`contents/${path}?ref=${CFG.branch}&t=${Date.now()}`);
+  const r = await api(`contents/${path}?ref=${CFG.branch}&t=${Date.now()}`);
   if(!r.ok) throw new Error(`Gagal baca ${path} (${r.status})`);
-  const j=await r.json();
+  const j = await r.json();
   return { sha:j.sha, content:decodeText(j.content) };
 }
 async function putFile(path, content, message){
-  let sha; try{sha=(await getFile(path)).sha;}catch(e){}
-  const body={message, content:encodeText(content), branch:CFG.branch};
-  if(sha) body.sha=sha;
-  const r=await api(`contents/${path}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  let sha;
+  try{ sha = (await getFile(path)).sha; }catch(e){}
+  const body = { message, content:encodeText(content), branch:CFG.branch };
+  if(sha) body.sha = sha;
+  const r = await api(`contents/${path}`, {
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(body)
+  });
   if(!r.ok) throw new Error(`Gagal simpan: ${await r.text()}`);
   return r.json();
 }
 async function uploadImage(file){
-  const blob=await resizeImage(file,1600,0.85);
-  const b64=await blobToBase64(blob);
-  const safe=file.name.replace(/[^a-z0-9.]/gi,'-').toLowerCase();
-  const filename=`images/${Date.now()}-${safe}`;
-  const r=await api(`contents/${filename}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:`Upload ${filename}`,content:b64,branch:CFG.branch})});
+  const blob = await resizeImage(file, 1600, 0.85);
+  const b64 = await blobToBase64(blob);
+  const safe = file.name.replace(/[^a-z0-9.]/gi,'-').toLowerCase();
+  const filename = `images/${Date.now()}-${safe}`;
+  const r = await api(`contents/${filename}`, {
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      message:`Upload ${filename}`,
+      content: b64,
+      branch: CFG.branch
+    })
+  });
   if(!r.ok) throw new Error(`Upload gagal: ${await r.text()}`);
-  return '/'+filename;
+  // PENTING: return path RELATIF (tanpa slash) — konsisten dgn index.html
+  return filename;
 }
-function resizeImage(file,maxDim,q){
+function resizeImage(file, maxDim, q){
   return new Promise((res,rej)=>{
-    const img=new Image();
-    img.onload=()=>{
-      let{width:w,height:h}=img;
-      if(w>h&&w>maxDim){h=h*maxDim/w;w=maxDim;}else if(h>maxDim){w=w*maxDim/h;h=maxDim;}
-      const c=document.createElement('canvas');c.width=w;c.height=h;
+    const img = new Image();
+    img.onload = ()=>{
+      let {width:w, height:h} = img;
+      if(w>h && w>maxDim){ h=h*maxDim/w; w=maxDim; }
+      else if(h>maxDim){ w=w*maxDim/h; h=maxDim; }
+      const c = document.createElement('canvas');
+      c.width=w; c.height=h;
       c.getContext('2d').drawImage(img,0,0,w,h);
-      c.toBlob(b=>b?res(b):rej(new Error('toBlob')),'image/jpeg',q);
+      c.toBlob(b=>b?res(b):rej(new Error('toBlob failed')),'image/jpeg',q);
     };
-    img.onerror=()=>rej(new Error('load fail'));
-    img.src=URL.createObjectURL(file);
+    img.onerror = ()=>rej(new Error('load fail'));
+    img.src = URL.createObjectURL(file);
   });
 }
-function blobToBase64(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(b);});}
+function blobToBase64(b){
+  return new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onload = ()=>res(r.result.split(',')[1]);
+    r.onerror = rej;
+    r.readAsDataURL(b);
+  });
+}
 
-async function loadContent(){const{content:raw}=await getFile(CFG.contentPath);content=JSON.parse(raw);}
-function markDirty(){dirty=true;const b=document.getElementById('saveBtn');if(b)b.disabled=false;const i=document.getElementById('saveInfo');if(i)i.textContent='● Ada perubahan belum disimpan';}
+/* ============ CONTENT ============ */
+const DEFAULT_CONTENT = {
+  meta:{title:"The Wedding of Suyano & Monica"},
+  hero:{bride:"Monica",groom:"Suyano",tagline:"We are getting married",dateText:"Sabtu, 25 Desember 2026",bgImage:""},
+  quote:{text:"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu mendapat ketenangan dan ketentraman hati.",source:"QS. Ar-Rum: 21"},
+  couple:{
+    groom:{name:"Suyano",fullName:"Suyano Pratama",parents:"Putra dari Bapak A & Ibu B",instagram:"suyano",instagramUrl:"https://instagram.com/suyano",photo:""},
+    bride:{name:"Monica",fullName:"Monica Putri",parents:"Putri dari Bapak X & Ibu Y",instagram:"monica",instagramUrl:"https://instagram.com/monica",photo:""}
+  },
+  event:{
+    akad:{title:"Akad Nikah",date:"Sabtu, 25 Desember 2026",time:"10:00 - 12:00 WIB",venue:"Masjid Al-Ikhlas",address:"Jl. Merdeka No. 1, Jakarta",mapsUrl:"https://maps.google.com"},
+    resepsi:{title:"Resepsi",date:"Sabtu, 25 Desember 2026",time:"13:00 - 16:00 WIB",venue:"Gedung Serbaguna",address:"Jl. Merdeka No. 2, Jakarta",mapsUrl:"https://maps.google.com"}
+  },
+  story:[
+    {year:"2019",title:"Pertama Bertemu",text:"Kami bertemu pertama kali di kampus, tanpa pernah menyangka akan menjadi pasangan."},
+    {year:"2022",title:"Mulai Serius",text:"Setelah 3 tahun berteman, kami memutuskan untuk menjalani hubungan yang lebih serius."},
+    {year:"2025",title:"Lamaran",text:"Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke jenjang pernikahan."}
+  ],
+  gallery:[],
+  gift:{enabled:true,message:"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",accounts:[{bank:"BCA",number:"1234567890",name:"Suyano Pratama"}],address:"Jl. Merdeka No. 1, Jakarta (a/n Suyano)"},
+  closing:{text:"Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."}
+};
 
+async function loadContent(){
+  try{
+    const {content:raw} = await getFile(CFG.contentPath);
+    content = JSON.parse(raw);
+    // Pastikan field minimal ada (backward compat)
+    content.couple = content.couple || {};
+    content.couple.groom = content.couple.groom || {};
+    content.couple.bride = content.couple.bride || {};
+  }catch(e){
+    console.warn('content.json belum ada, pakai default:', e);
+    content = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
+    content.__isNew = true;
+  }
+}
+function markDirty(){
+  dirty = true;
+  const b = document.getElementById('saveBtn'); if(b) b.disabled = false;
+  const i = document.getElementById('saveInfo'); if(i) i.textContent = '● Ada perubahan belum disimpan';
+}
+
+/* ============ RENDER ============ */
 function render(){
-  const app=document.getElementById('app');
-  if(!token){app.innerHTML=renderLogin();return;}
-  if(!content){app.innerHTML='<div class="container"><p>Memuat data...</p></div>';return;}
-  const tabs=[['hero','🎯 Hero'],['quote','💬 Quote'],['couple','💑 Mempelai'],['event','📅 Acara'],['story','📖 Cerita'],['gallery','🖼️ Galeri'],['gift','🎁 Gift'],['closing','🙏 Closing']];
-  app.innerHTML=`
+  const app = document.getElementById('app');
+  if(!token){ app.innerHTML = renderLogin(); return; }
+  if(!content){ app.innerHTML = '<div class="container"><p>Memuat data...</p></div>'; return; }
+
+  const tabs = [
+    ['hero','🎯 Hero'],
+    ['quote','💬 Quote'],
+    ['couple','💑 Mempelai'],
+    ['event','📅 Acara'],
+    ['story','📖 Cerita'],
+    ['gallery','🖼️ Galeri'],
+    ['gift','🎁 Gift'],
+    ['closing','🙏 Closing']
+  ];
+  app.innerHTML = `
     <div class="container">
       <div class="header">
-        <h1>💒 Admin Panel</h1>
+        <h1>💒 Admin Panel <span style="font-size:13px;color:#888;font-weight:400;margin-left:6px">Suyano 囍 Monica</span></h1>
         <div class="actions">
           <a href="/" target="_blank" class="btn btn-secondary">👁️ Lihat Site</a>
           <button class="btn btn-secondary" onclick="logout()">🚪 Logout</button>
         </div>
       </div>
-      <div class="tabs">${tabs.map(([id,l])=>`<button class="tab ${activeTab===id?'active':''}" onclick="setTab('${id}')">${l}</button>`).join('')}</div>
+      <div class="tabs">
+        ${tabs.map(([id,l])=>`<button class="tab ${activeTab===id?'active':''}" onclick="setTab('${id}')">${l}</button>`).join('')}
+      </div>
       <div id="status" class="status"></div>
       <div id="tabContent"></div>
       <div class="save-bar">
@@ -145,12 +224,15 @@ function render(){
         <button id="saveBtn" onclick="save()" disabled>💾 Simpan Perubahan</button>
       </div>
     </div>`;
-  renderTab();dirty=false;
+  renderTab();
+  dirty = false;
 }
-function renderLogin(){return`
+
+function renderLogin(){
+  return `
   <div class="login-box">
     <h1>🔐 Admin Login</h1>
-    <p class="sub">Masukkan GitHub Personal Access Token.</p>
+    <p class="sub">Masukkan GitHub Personal Access Token untuk mengelola undangan Suyano &amp; Monica.</p>
     <input type="password" id="tokenInput" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
     <button onclick="handleLogin()">Login</button>
     <div class="hint">
@@ -158,165 +240,293 @@ function renderLogin(){return`
       1. Buka <code>github.com/settings/tokens</code><br>
       2. Generate new token (classic)<br>
       3. Centang scope <code>repo</code><br>
-      4. Copy & paste di atas
+      4. Copy &amp; paste di atas
     </div>
-  </div>`;}
-
-window.handleLogin=async function(){
-  const t=document.getElementById('tokenInput').value.trim();
-  if(!t)return alert('Masukkan token!');
-  token=t;sessionStorage.setItem('gh_token',t);
-  try{await loadContent();render();}catch(e){alert('Login gagal: '+e.message);token='';sessionStorage.removeItem('gh_token');}
-};
-window.logout=function(){if(dirty&&!confirm('Ada perubahan belum disimpan. Yakin logout?'))return;token='';content=null;sessionStorage.removeItem('gh_token');render();};
-window.setTab=function(id){activeTab=id;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>{if(t.getAttribute('onclick').includes(`'${id}'`))t.classList.add('active');});renderTab();};
-
-function renderTab(){
-  const el=document.getElementById('tabContent');
-  const m={hero:renderHero,quote:renderQuote,couple:renderCouple,event:renderEvent,story:renderStory,gallery:renderGallery,gift:renderGift,closing:renderClosing};
-  el.innerHTML=m[activeTab]();
+  </div>`;
 }
+
+/* ============ AUTH ============ */
+window.handleLogin = async function(){
+  const t = document.getElementById('tokenInput').value.trim();
+  if(!t) return alert('Masukkan token!');
+  token = t; sessionStorage.setItem('gh_token', t);
+  try{
+    await loadContent();
+    render();
+    if(content.__isNew){
+      showStatus('⚠️ content.json belum ada di repo. Akan dibuat saat Anda klik Simpan Perubahan.', 'info');
+    }
+  }catch(e){
+    alert('Login gagal: '+e.message);
+    token = ''; sessionStorage.removeItem('gh_token');
+  }
+};
+window.logout = function(){
+  if(dirty && !confirm('Ada perubahan belum disimpan. Yakin logout?')) return;
+  token = ''; content = null;
+  sessionStorage.removeItem('gh_token');
+  render();
+};
+window.setTab = function(id){
+  activeTab = id;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>{
+    if(t.getAttribute('onclick').includes(`'${id}'`)) t.classList.add('active');
+  });
+  renderTab();
+};
+
+/* ============ TAB ROUTER ============ */
+function renderTab(){
+  const el = document.getElementById('tabContent');
+  const m = {
+    hero:renderHero, quote:renderQuote, couple:renderCouple,
+    event:renderEvent, story:renderStory, gallery:renderGallery,
+    gift:renderGift, closing:renderClosing
+  };
+  el.innerHTML = m[activeTab]();
+}
+
+/* ============ HELPERS ============ */
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function inp(label,key,val,opts={}){
-  if(opts.textarea)return`<div class="form-group"><label>${label}</label><textarea oninput="updateField('${key}',this.value)">${esc(val||'')}</textarea></div>`;
-  return`<div class="form-group"><label>${label}</label><input type="${opts.type||'text'}" value="${esc(val||'')}" oninput="updateField('${key}',this.value)"></div>`;
+  if(opts.textarea) return `<div class="form-group"><label>${label}</label><textarea oninput="updateField('${key}',this.value)">${esc(val||'')}</textarea></div>`;
+  return `<div class="form-group"><label>${label}</label><input type="${opts.type||'text'}" value="${esc(val||'')}" oninput="updateField('${key}',this.value)"></div>`;
 }
-window.updateField=function(path,value){
-  const p=path.split('.');let o=content;
-  for(let i=0;i<p.length-1;i++){if(!o[p[i]])o[p[i]]={};o=o[p[i]];}
-  o[p[p.length-1]]=value;markDirty();
+function previewUrl(u){ return String(u||'').replace(/^\/+/, ''); }
+
+window.updateField = function(path, value){
+  const p = path.split('.'); let o = content;
+  for(let i=0;i<p.length-1;i++){ if(!o[p[i]]) o[p[i]]={}; o = o[p[i]]; }
+  o[p[p.length-1]] = value;
+  markDirty();
 };
 
-function renderHero(){const h=content.hero||{};return`<div class="panel"><h2>🎯 Hero Section</h2>
-  <div class="row">${inp('Nama Pria','hero.groom',h.groom)}${inp('Nama Wanita','hero.bride',h.bride)}</div>
-  ${inp('Tanggal (Teks)','hero.dateText',h.dateText)}
-  ${inp('Tagline','hero.tagline',h.tagline)}
-  ${inp('Background Image URL','hero.bgImage',h.bgImage)}
-  ${h.bgImage?`<img src="${h.bgImage}" style="max-width:200px;border-radius:8px;margin-top:8px">`:''}
-</div>
-<div class="panel"><h2>📄 Meta</h2>
-  ${inp('Page Title','meta.title',content.meta?.title)}
-</div>`;}
-
-function renderQuote(){const q=content.quote||{};return`<div class="panel"><h2>💬 Quote</h2>
-  ${inp('Teks','quote.text',q.text,{textarea:true})}
-  ${inp('Sumber','quote.source',q.source)}
-</div>`;}
-
-function renderCouple(){
-  const b=content.couple?.bride||{};const g=content.couple?.groom||{};
-  return`<div class="panel"><h2>💑 Mempelai Pria</h2>
-    <div class="row">${inp('Nama Panggilan','couple.groom.name',g.name)}${inp('Nama Lengkap','couple.groom.fullName',g.fullName)}</div>
-    ${inp('Orang Tua','couple.groom.parents',g.parents)}
-    ${inp('Instagram (tanpa @)','couple.groom.instagram',g.instagram)}
-    ${inp('URL Foto','couple.groom.photo',g.photo)}
-    ${g.photo?`<img src="${g.photo}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin-top:8px">`:''}
+/* ============ HERO ============ */
+function renderHero(){
+  const h = content.hero || {};
+  return `
+  <div class="panel"><h2>🎯 Hero Section <span class="sub">Tampilan judul utama</span></h2>
+    <div class="note">💡 Di website, nama <b>Pria</b> tampil <b>di atas</b>, lalu 囍, lalu nama <b>Wanita</b> di bawah.</div>
+    <div class="row">
+      ${inp('Nama Pria (tampil ATAS)','hero.groom',h.groom)}
+      ${inp('Nama Wanita (tampil BAWAH)','hero.bride',h.bride)}
+    </div>
+    ${inp('Tanggal (Teks)','hero.dateText',h.dateText)}
+    ${inp('Tagline','hero.tagline',h.tagline)}
+    ${inp('Background Image URL','hero.bgImage',h.bgImage)}
+    ${h.bgImage?`<img src="${previewUrl(h.bgImage)}" style="max-width:240px;border-radius:8px;margin-top:8px" onerror="this.style.display='none'">`:''}
   </div>
-  <div class="panel"><h2>💑 Mempelai Wanita</h2>
-    <div class="row">${inp('Nama Panggilan','couple.bride.name',b.name)}${inp('Nama Lengkap','couple.bride.fullName',b.fullName)}</div>
-    ${inp('Orang Tua','couple.bride.parents',b.parents)}
-    ${inp('Instagram (tanpa @)','couple.bride.instagram',b.instagram)}
-    ${inp('URL Foto','couple.bride.photo',b.photo)}
-    ${b.photo?`<img src="${b.photo}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin-top:8px">`:''}
-  </div>`;}
+  <div class="panel"><h2>📄 Meta</h2>
+    ${inp('Page Title','meta.title',content.meta?.title)}
+  </div>`;
+}
 
+/* ============ QUOTE ============ */
+function renderQuote(){
+  const q = content.quote || {};
+  return `<div class="panel"><h2>💬 Quote / Ayat</h2>
+    ${inp('Teks','quote.text',q.text,{textarea:true})}
+    ${inp('Sumber','quote.source',q.source)}
+  </div>`;
+}
+
+/* ============ COUPLE — GROOM FIRST ============ */
+function renderCouple(){
+  const g = content.couple?.groom || {};
+  const b = content.couple?.bride || {};
+  return `
+  <div class="note">💡 Urutan tampil di website: <b>Groom (kiri)</b> — 囍 — <b>Bride (kanan)</b>. Suyano muncul dulu.</div>
+
+  <div class="panel"><h2>🤵 Mempelai Pria (Groom) <span class="sub">tampil kiri</span></h2>
+    <div class="row">
+      ${inp('Nama Panggilan','couple.groom.name',g.name)}
+      ${inp('Nama Lengkap','couple.groom.fullName',g.fullName)}
+    </div>
+    ${inp('Orang Tua','couple.groom.parents',g.parents)}
+    <div class="row">
+      ${inp('Instagram (tanpa @)','couple.groom.instagram',g.instagram)}
+      ${inp('Instagram URL','couple.groom.instagramUrl',g.instagramUrl)}
+    </div>
+    ${inp('URL Foto','couple.groom.photo',g.photo)}
+    ${g.photo?`<img src="${previewUrl(g.photo)}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;margin-top:8px;border:2px solid #ddd" onerror="this.style.display='none'">`:''}
+  </div>
+
+  <div class="panel"><h2>👰 Mempelai Wanita (Bride) <span class="sub">tampil kanan</span></h2>
+    <div class="row">
+      ${inp('Nama Panggilan','couple.bride.name',b.name)}
+      ${inp('Nama Lengkap','couple.bride.fullName',b.fullName)}
+    </div>
+    ${inp('Orang Tua','couple.bride.parents',b.parents)}
+    <div class="row">
+      ${inp('Instagram (tanpa @)','couple.bride.instagram',b.instagram)}
+      ${inp('Instagram URL','couple.bride.instagramUrl',b.instagramUrl)}
+    </div>
+    ${inp('URL Foto','couple.bride.photo',b.photo)}
+    ${b.photo?`<img src="${previewUrl(b.photo)}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;margin-top:8px;border:2px solid #ddd" onerror="this.style.display='none'">`:''}
+  </div>`;
+}
+
+/* ============ EVENT ============ */
 function renderEvent(){
-  const a=content.event?.akad||{};const r=content.event?.resepsi||{};
-  const blk=(p,o)=>`
+  const a = content.event?.akad || {};
+  const r = content.event?.resepsi || {};
+  const blk = (p,o) => `
     ${inp('Judul',p+'.title',o.title)}
-    <div class="row">${inp('Tanggal',p+'.date',o.date)}${inp('Waktu',p+'.time',o.time)}</div>
+    <div class="row">
+      ${inp('Tanggal',p+'.date',o.date)}
+      ${inp('Waktu',p+'.time',o.time)}
+    </div>
     ${inp('Venue',p+'.venue',o.venue)}
     ${inp('Alamat',p+'.address',o.address,{textarea:true})}
     ${inp('Google Maps URL',p+'.mapsUrl',o.mapsUrl)}`;
-  return`<div class="panel"><h2>📅 Akad Nikah</h2>${blk('event.akad',a)}</div>
-  <div class="panel"><h2>🎉 Resepsi</h2>${blk('event.resepsi',r)}</div>`;}
+  return `
+  <div class="panel"><h2>📅 Akad Nikah</h2>${blk('event.akad',a)}</div>
+  <div class="panel"><h2>🎉 Resepsi</h2>${blk('event.resepsi',r)}</div>`;
+}
 
+/* ============ STORY ============ */
 function renderStory(){
-  const list=content.story||[];
-  return`<div class="panel"><h2>📖 Cerita Cinta</h2>
+  const list = content.story || [];
+  return `<div class="panel"><h2>📖 Cerita Cinta</h2>
     ${list.map((s,i)=>`
       <div class="story-item">
         <button class="btn btn-danger btn-small remove-story" onclick="removeStory(${i})">✕ Hapus</button>
-        <div class="row">${inp('Tahun',`story.${i}.year`,s.year)}${inp('Judul',`story.${i}.title`,s.title)}</div>
+        <div class="row">
+          ${inp('Tahun',`story.${i}.year`,s.year)}
+          ${inp('Judul',`story.${i}.title`,s.title)}
+        </div>
         ${inp('Cerita',`story.${i}.text`,s.text,{textarea:true})}
       </div>`).join('')}
-    <button class="btn btn-secondary" onclick="addStory()">➕ Tambah</button>
-  </div>`;}
-window.addStory=function(){content.story=content.story||[];content.story.push({year:'2026',title:'Cerita Baru',text:''});markDirty();renderTab();};
-window.removeStory=function(i){if(!confirm('Hapus?'))return;content.story.splice(i,1);markDirty();renderTab();};
+    <button class="btn btn-secondary" onclick="addStory()">➕ Tambah Cerita</button>
+  </div>`;
+}
+window.addStory = function(){
+  content.story = content.story || [];
+  content.story.push({year:'2026',title:'Cerita Baru',text:''});
+  markDirty(); renderTab();
+};
+window.removeStory = function(i){
+  if(!confirm('Hapus cerita ini?')) return;
+  content.story.splice(i,1); markDirty(); renderTab();
+};
 
+/* ============ GALLERY ============ */
 function renderGallery(){
-  const list=content.gallery||[];
-  return`<div class="panel"><h2>🖼️ Gallery</h2>
+  const list = content.gallery || [];
+  return `<div class="panel"><h2>🖼️ Gallery Foto</h2>
     <div class="upload-area" onclick="document.getElementById('galleryInput').click()">
       <p class="big">📤 Klik untuk upload foto</p>
-      <p>Auto-resize & upload ke repo</p>
+      <p>Auto-resize 1600px + compress JPEG 85% · Upload ke repo</p>
       <input type="file" id="galleryInput" accept="image/*" multiple style="display:none" onchange="handleUpload(this)">
     </div>
     <div class="gallery-grid">
       ${list.map((g,i)=>`
         <div class="gallery-item">
-          <img src="${g.url}" alt="">
-          <button class="remove" onclick="removeGallery(${i})">✕</button>
+          <img src="${esc(previewUrl(g.url))}" alt="" onerror="this.style.opacity=.3">
+          <button class="remove" onclick="removeGallery(${i})" title="Hapus">✕</button>
         </div>`).join('')}
     </div>
     <p style="font-size:12px;color:#888;margin-top:12px;">Total: ${list.length} foto</p>
-  </div>`;}
-window.handleUpload=async function(input){
-  const files=Array.from(input.files);if(!files.length)return;
-  showStatus(`⏳ Upload ${files.length} foto...`,'info');
-  const added=[];
+  </div>`;
+}
+window.handleUpload = async function(input){
+  const files = Array.from(input.files);
+  if(!files.length) return;
+  showStatus(`⏳ Upload ${files.length} foto...`, 'info');
+  const added = [];
   for(const f of files){
-    try{const url=await uploadImage(f);added.push({url,caption:f.name.replace(/\.[^.]+$/,'')});}
-    catch(e){showStatus('❌ '+f.name+': '+e.message,'error');return;}
+    try{
+      const url = await uploadImage(f);
+      added.push({url, caption:f.name.replace(/\.[^.]+$/,'')});
+    }catch(e){
+      showStatus('❌ '+f.name+': '+e.message, 'error');
+      return;
+    }
   }
-  content.gallery=content.gallery||[];content.gallery.push(...added);
-  markDirty();renderTab();
-  showStatus(`✓ ${added.length} foto diupload. Klik Simpan!`,'success');
+  content.gallery = content.gallery || [];
+  content.gallery.push(...added);
+  markDirty(); renderTab();
+  showStatus(`✓ ${added.length} foto diupload. Klik Simpan Perubahan!`, 'success');
 };
-window.removeGallery=function(i){if(!confirm('Hapus foto?'))return;content.gallery.splice(i,1);markDirty();renderTab();};
+window.removeGallery = function(i){
+  if(!confirm('Hapus foto ini dari gallery?')) return;
+  content.gallery.splice(i,1); markDirty(); renderTab();
+};
 
+/* ============ GIFT ============ */
 function renderGift(){
-  const g=content.gift||{};const acc=g.accounts||[];
-  return`<div class="panel"><h2>🎁 Gift</h2>
-    <div class="form-group"><label><input type="checkbox" ${g.enabled?'checked':''} onchange="updateField('gift.enabled',this.checked)"> Aktifkan</label></div>
+  const g = content.gift || {};
+  const acc = g.accounts || [];
+  return `<div class="panel"><h2>🎁 Gift / Tanda Kasih</h2>
+    <div class="form-group">
+      <label><input type="checkbox" ${g.enabled?'checked':''} onchange="updateField('gift.enabled',this.checked)"> Aktifkan section Gift</label>
+    </div>
     ${inp('Pesan','gift.message',g.message,{textarea:true})}
-    <h3 style="font-size:14px;margin:16px 0 10px;">Rekening</h3>
+    <h3 style="font-size:14px;margin:16px 0 10px;">Rekening Bank</h3>
     ${acc.map((a,i)=>`
       <div class="story-item">
         <button class="btn btn-danger btn-small remove-story" onclick="removeAccount(${i})">✕</button>
-        <div class="row">${inp('Bank',`gift.accounts.${i}.bank`,a.bank)}${inp('No. Rek',`gift.accounts.${i}.number`,a.number)}</div>
+        <div class="row">
+          ${inp('Bank',`gift.accounts.${i}.bank`,a.bank)}
+          ${inp('No. Rekening',`gift.accounts.${i}.number`,a.number)}
+        </div>
         ${inp('Atas Nama',`gift.accounts.${i}.name`,a.name)}
       </div>`).join('')}
     <button class="btn btn-secondary" onclick="addAccount()">➕ Tambah Rekening</button>
     ${inp('Alamat Kirim Kado','gift.address',g.address,{textarea:true})}
-  </div>`;}
-window.addAccount=function(){content.gift=content.gift||{accounts:[]};content.gift.accounts=content.gift.accounts||[];content.gift.accounts.push({bank:'BCA',number:'',name:''});markDirty();renderTab();};
-window.removeAccount=function(i){content.gift.accounts.splice(i,1);markDirty();renderTab();};
-
-function renderClosing(){return`<div class="panel"><h2>🙏 Closing</h2>
-  ${inp('Pesan Penutup','closing.text',content.closing?.text,{textarea:true})}
-</div>`;}
-
-function showStatus(msg,type){const el=document.getElementById('status');el.textContent=msg;el.className=`status show ${type}`;if(type==='success')setTimeout(()=>el.classList.remove('show'),4000);}
-
-window.save=async function(){
-  const btn=document.getElementById('saveBtn');
-  btn.disabled=true;btn.textContent='⏳ Menyimpan...';
-  try{
-    await putFile(CFG.contentPath,JSON.stringify(content,null,2),'Update content via admin');
-    dirty=false;
-    document.getElementById('saveInfo').textContent='✓ Semua perubahan tersimpan';
-    showStatus('✅ Tersimpan! Refresh website untuk lihat perubahan.','success');
-  }catch(e){showStatus('❌ '+e.message,'error');}
-  finally{btn.disabled=false;btn.textContent='💾 Simpan Perubahan';}
+  </div>`;
+}
+window.addAccount = function(){
+  content.gift = content.gift || {accounts:[]};
+  content.gift.accounts = content.gift.accounts || [];
+  content.gift.accounts.push({bank:'BCA', number:'', name:''});
+  markDirty(); renderTab();
+};
+window.removeAccount = function(i){
+  content.gift.accounts.splice(i,1); markDirty(); renderTab();
 };
 
+/* ============ CLOSING ============ */
+function renderClosing(){
+  return `<div class="panel"><h2>🙏 Closing</h2>
+    <div class="note">💡 Di website, nama yang tampil: <b>Suyano 囍 Monica</b> (dari field Hero).</div>
+    ${inp('Pesan Penutup','closing.text',content.closing?.text,{textarea:true})}
+  </div>`;
+}
+
+/* ============ STATUS & SAVE ============ */
+function showStatus(msg, type){
+  const el = document.getElementById('status'); if(!el) return;
+  el.textContent = msg;
+  el.className = `status show ${type}`;
+  if(type === 'success') setTimeout(()=>el.classList.remove('show'), 4000);
+}
+
+window.save = async function(){
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
+  try{
+    // Bersihkan flag internal sebelum disimpan
+    const toSave = JSON.parse(JSON.stringify(content));
+    delete toSave.__isNew;
+    await putFile(CFG.contentPath, JSON.stringify(toSave, null, 2), 'Update content via admin panel');
+    dirty = false;
+    document.getElementById('saveInfo').textContent = '✓ Semua perubahan tersimpan';
+    showStatus('✅ Tersimpan! Refresh website untuk lihat perubahan.', 'success');
+  }catch(e){
+    showStatus('❌ Gagal: '+e.message, 'error');
+  }finally{
+    btn.disabled = false; btn.textContent = '💾 Simpan Perubahan';
+  }
+};
+
+/* ============ INIT ============ */
 (async function init(){
   render();
   if(token){
-    try{await loadContent();render();}
-    catch(e){alert('Session expired');token='';sessionStorage.removeItem('gh_token');render();}
+    try{ await loadContent(); render(); }
+    catch(e){ alert('Session expired'); token=''; sessionStorage.removeItem('gh_token'); render(); }
   }
 })();
 </script>
