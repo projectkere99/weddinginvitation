@@ -188,7 +188,7 @@ window.updateField=function(path,value){
 };
 
 function renderHero(){const h=content.hero||{};return`<div class="panel"><h2>🎯 Hero Section</h2>
-  <div class="row">${inp('Nama Wanita','hero.bride',h.bride)}${inp('Nama Pria','hero.groom',h.groom)}</div>
+  <div class="row">${inp('Nama Pria','hero.groom',h.groom)}${inp('Nama Wanita','hero.bride',h.bride)}</div>
   ${inp('Tanggal (Teks)','hero.dateText',h.dateText)}
   ${inp('Tagline','hero.tagline',h.tagline)}
   ${inp('Background Image URL','hero.bgImage',h.bgImage)}
@@ -205,19 +205,19 @@ function renderQuote(){const q=content.quote||{};return`<div class="panel"><h2>�
 
 function renderCouple(){
   const b=content.couple?.bride||{};const g=content.couple?.groom||{};
-  return`<div class="panel"><h2>💑 Mempelai Wanita</h2>
-    <div class="row">${inp('Nama Panggilan','couple.bride.name',b.name)}${inp('Nama Lengkap','couple.bride.fullName',b.fullName)}</div>
-    ${inp('Orang Tua','couple.bride.parents',b.parents)}
-    ${inp('Instagram (tanpa @)','couple.bride.instagram',b.instagram)}
-    ${inp('URL Foto','couple.bride.photo',b.photo)}
-    ${b.photo?`<img src="${b.photo}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin-top:8px">`:''}
-  </div>
-  <div class="panel"><h2>💑 Mempelai Pria</h2>
+  return`<div class="panel"><h2>💑 Mempelai Pria</h2>
     <div class="row">${inp('Nama Panggilan','couple.groom.name',g.name)}${inp('Nama Lengkap','couple.groom.fullName',g.fullName)}</div>
     ${inp('Orang Tua','couple.groom.parents',g.parents)}
     ${inp('Instagram (tanpa @)','couple.groom.instagram',g.instagram)}
     ${inp('URL Foto','couple.groom.photo',g.photo)}
     ${g.photo?`<img src="${g.photo}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin-top:8px">`:''}
+  </div>
+  <div class="panel"><h2>💑 Mempelai Wanita</h2>
+    <div class="row">${inp('Nama Panggilan','couple.bride.name',b.name)}${inp('Nama Lengkap','couple.bride.fullName',b.fullName)}</div>
+    ${inp('Orang Tua','couple.bride.parents',b.parents)}
+    ${inp('Instagram (tanpa @)','couple.bride.instagram',b.instagram)}
+    ${inp('URL Foto','couple.bride.photo',b.photo)}
+    ${b.photo?`<img src="${b.photo}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;margin-top:8px">`:''}
   </div>`;}
 
 function renderEvent(){
