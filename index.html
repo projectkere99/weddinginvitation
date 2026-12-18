@@ -1321,7 +1321,7 @@
     let lightboxIndex = 0;
     let lightboxFromSlider = false;
     const SLIDE_DURATION = 5500;
-    const galleryAuto = { rafId: null, elapsed: 0, lastTick: 0, hoverPaused: false, userPaused: false, offscreenPaused: true };
+    const galleryAuto = { rafId: null, elapsed: 0, lastTick: 0, hoverPaused: false, userPaused: false, offscreenPaused: true, lightboxPaused: false };
 
     function bindGallery(photos){
       galleryPhotos = photos || [];
@@ -1501,7 +1501,7 @@
       function tick(){
         const activeEl = document.activeElement;
         const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
-        const paused = galleryAuto.hoverPaused || galleryAuto.userPaused || galleryAuto.offscreenPaused || isTyping;
+        const paused = galleryAuto.hoverPaused || galleryAuto.userPaused || galleryAuto.offscreenPaused || galleryAuto.lightboxPaused || isTyping;
 
         if(paused){
           galleryAuto.lastTick = Date.now();
@@ -1583,11 +1583,11 @@
       const lb = ensureLightboxShell();
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
-      galleryAuto.paused = true;
+      galleryAuto.lightboxPaused = true;
 
       const observer = new MutationObserver(()=>{
         if(!lb.classList.contains('open')){
-          galleryAuto.paused = false;
+          galleryAuto.lightboxPaused = false;
           if(lightboxFromSlider) sliderGoTo(lightboxIndex);
           observer.disconnect();
         }
@@ -1689,7 +1689,7 @@
 
       const observer = new MutationObserver(()=>{
         if(!lb.classList.contains('open')){
-          galleryAuto.paused = false;
+          galleryAuto.lightboxPaused = false;
           observer.disconnect();
         }
       });
@@ -1748,7 +1748,7 @@
     },{passive:true});
 
     function initCountdown(){
-      const target = new Date('2026-12-25T10:00:00').getTime();
+      const target = new Date('2027-01-18T10:00:00').getTime();
       const els = {
         d:document.getElementById('cdDays'),
         h:document.getElementById('cdHours'),
