@@ -982,6 +982,77 @@
       transition: transform .08s linear, box-shadow .4s;
       will-change: transform;
     }
+
+        /* ============================================================
+       GLOBAL PAGE BACKGROUND — Transparent Photo Behind All Sections
+       ============================================================ */
+
+    #pageBg{
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      background-size: cover;
+      background-position: center 20%;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+      pointer-events: none;
+      filter: saturate(.94) contrast(.97);
+      will-change: opacity;
+    }
+    body.has-page-bg #pageBg{
+      opacity: var(--page-bg-opacity, 0.35);
+    }
+
+    /* Hero pakai background global — matikan hero-photo sendiri */
+    body.has-page-bg .hero{
+      background: transparent;
+    }
+    body.has-page-bg .hero-photo{
+      opacity: 0 !important;
+      transition: opacity .8s ease;
+    }
+    body.has-page-bg .hero-overlay{
+      background: radial-gradient(ellipse at 50% 42%,
+        rgba(253,249,243,.28) 0%,
+        rgba(253,249,243,.56) 55%,
+        rgba(253,249,243,.92) 100%);
+    }
+
+    /* Sections semi-transparan supaya foto tembus halus */
+    body.has-page-bg .section-alt{
+      background-color: rgba(247,237,224,.78);
+      backdrop-filter: blur(8px) saturate(1.05);
+      -webkit-backdrop-filter: blur(8px) saturate(1.05);
+    }
+    body.has-page-bg section.quote,
+    body.has-page-bg section.closing{
+      background-color: rgba(255,255,255,.80);
+      backdrop-filter: blur(8px) saturate(1.05);
+      -webkit-backdrop-filter: blur(8px) saturate(1.05);
+    }
+    body.has-page-bg .footer{
+      background-color: rgba(247,237,224,.85);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Mobile: blur lebih ringan supaya tetap performa */
+    @media (max-width: 640px){
+      body.has-page-bg .section-alt,
+      body.has-page-bg section.quote,
+      body.has-page-bg section.closing{
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+      }
+      #pageBg{ background-position: center 30%; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      #pageBg{ transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -1541,6 +1612,7 @@
       if(data.meta?.title) document.title = data.meta.title;
 
       setupFloatPhotos(data);
+      initGlobalPageBg(data);
       observeReveals();
     }
 
@@ -2926,6 +2998,39 @@
       document.addEventListener('DOMContentLoaded', initGyroTilt);
     } else {
       initGyroTilt();
+    }
+
+        /* ============================================================
+       GLOBAL PAGE BACKGROUND — Init
+       ============================================================ */
+    function initGlobalPageBg(data){
+      const url = normalizeUrl(data.hero?.bgImage || '');
+      if(!url){
+        // Kalau tidak ada foto hero, jangan aktifkan page bg
+        document.body.classList.remove('has-page-bg');
+        return;
+      }
+      const opacityRaw = Number(data.hero?.bgOpacity ?? 0.35);
+      const safeOpacity = isNaN(opacityRaw) ? 0.35 : Math.max(0.08, Math.min(1, opacityRaw));
+
+      let bg = document.getElementById('pageBg');
+      if(!bg){
+        bg = document.createElement('div');
+        bg.id = 'pageBg';
+        document.body.insertBefore(bg, document.body.firstChild);
+      }
+
+      // Preload → kalau sukses baru aktifkan
+      const test = new Image();
+      test.onload = () => {
+        bg.style.backgroundImage = `url('${url}')`;
+        document.body.style.setProperty('--page-bg-opacity', String(safeOpacity));
+        document.body.classList.add('has-page-bg');
+      };
+      test.onerror = () => {
+        document.body.classList.remove('has-page-bg');
+      };
+      test.src = url;
     }
 
     window.addEventListener('load', ()=>{
