@@ -276,6 +276,107 @@
       .hb-seal{width:62px;height:62px;font-size:26px}
       .hb-flap{height:52%}
     }
+
+        /* ===== GALLERY SLIDER ===== */
+    .gallery-slider{
+      position:relative;max-width:960px;margin:0 auto;aspect-ratio:4/3;
+      border-radius:20px;overflow:hidden;background:#1a1410;
+      box-shadow:0 20px 60px rgba(74,64,54,.3),0 0 0 3px var(--gold),0 0 0 6px rgba(193,39,45,.15);
+      user-select:none;touch-action:pan-y;
+    }
+    .gallery-track{position:absolute;inset:0}
+    .gallery-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;cursor:zoom-in}
+    .gallery-slide.active{opacity:1}
+    .gallery-slide img{width:100%;height:100%;object-fit:contain;display:block;transform:scale(1)}
+    .gallery-slide.active img{animation:slowZoom 8s ease-out forwards}
+    @keyframes slowZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+
+    /* Prev / Next arrows */
+    .slider-btn{
+      position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;
+      border-radius:50%;background:rgba(193,39,45,.85);color:#fff;
+      display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;
+      cursor:pointer;transition:all .3s;z-index:5;border:2px solid var(--gold);
+      backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.4);
+    }
+    .slider-btn:hover{background:var(--red);transform:translateY(-50%) scale(1.1)}
+    .slider-btn:active{transform:translateY(-50%) scale(.95)}
+    .slider-prev{left:16px}
+    .slider-next{right:16px}
+
+    /* Dots */
+    .slider-dots{
+      position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+      display:flex;gap:8px;z-index:4;background:rgba(20,12,8,.6);
+      padding:8px 14px;border-radius:20px;backdrop-filter:blur(8px);
+      border:1px solid rgba(212,165,84,.4);
+    }
+    .slider-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);
+      border:none;cursor:pointer;padding:0;transition:all .3s}
+    .slider-dot.active{background:var(--gold);width:28px;border-radius:4px}
+
+    /* Caption overlay */
+    .slider-caption{
+      position:absolute;top:20px;left:50%;transform:translateX(-50%);
+      background:rgba(20,12,8,.7);color:#fff;padding:8px 20px;border-radius:20px;
+      border:1px solid var(--gold);font-size:13px;letter-spacing:1px;
+      max-width:80%;text-align:center;z-index:4;backdrop-filter:blur(8px);
+      opacity:0;transition:opacity .4s;
+    }
+    .slider-caption.show{opacity:1}
+
+    /* Progress bar */
+    .slider-progress{
+      position:absolute;bottom:0;left:0;right:0;height:4px;
+      background:rgba(255,255,255,.15);z-index:4;
+    }
+    .slider-progress-bar{
+      height:100%;width:0%;
+      background:linear-gradient(90deg,var(--gold),var(--red));
+      transition:width .1s linear;
+    }
+
+    /* Thumbnails */
+    .slider-thumbs{
+      display:flex;gap:8px;justify-content:center;margin:20px auto 0;
+      flex-wrap:wrap;max-width:960px;padding:0 8px;
+    }
+    .slider-thumb{
+      width:74px;height:56px;border-radius:10px;overflow:hidden;cursor:pointer;
+      border:2px solid transparent;opacity:.55;transition:all .3s;padding:0;
+      background:#1a1410;flex-shrink:0;
+    }
+    .slider-thumb:hover{opacity:.9;transform:translateY(-2px)}
+    .slider-thumb.active{opacity:1;border-color:var(--gold);
+      box-shadow:0 0 0 2px rgba(193,39,45,.35),0 6px 16px rgba(74,64,54,.25);
+      transform:scale(1.08)}
+    .slider-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Empty state */
+    .gallery-empty-state{
+      position:absolute;inset:0;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;color:var(--gold);
+      background:linear-gradient(135deg,#1a1410,#2a1f18);
+    }
+    .gallery-empty-state .icon{font-family:var(--serif-cn);font-size:72px;
+      margin-bottom:12px;opacity:.7;font-weight:700}
+    .gallery-empty-state p{font-size:13px;letter-spacing:2px;
+      text-transform:uppercase;opacity:.7}
+
+    /* Hide arrows/dots when only 1 photo */
+    .gallery-slider.single-photo .slider-btn,
+    .gallery-slider.single-photo .slider-dots,
+    .gallery-slider.single-photo .slider-progress{display:none}
+
+    @media(max-width:600px){
+      .slider-btn{width:40px;height:40px;font-size:20px}
+      .slider-prev{left:8px}.slider-next{right:8px}
+      .slider-dots{bottom:16px;padding:6px 10px}
+      .slider-dot{width:6px;height:6px}
+      .slider-dot.active{width:22px}
+      .slider-thumb{width:56px;height:42px}
+      .slider-thumbs{gap:6px}
+    }
   </style>
 </head>
 <body>
@@ -460,7 +561,7 @@
     <div class="story-timeline" id="storyTimeline"></div>
   </section>
 
-  <section id="gallery">
+    <section id="gallery">
     <div class="section-header">
       <div class="section-label">Our Moments</div>
       <h2 class="section-title reveal">Galeri</h2>
@@ -473,7 +574,16 @@
       </div>
       <p class="section-desc reveal reveal-delay-1">Momen-momen berharga yang kami abadikan.</p>
     </div>
-    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <div class="gallery-slider reveal" id="gallerySlider">
+      <div class="gallery-track" id="galleryTrack"></div>
+      <button class="slider-btn slider-prev" type="button" onclick="sliderPrev()" aria-label="Sebelumnya">‹</button>
+      <button class="slider-btn slider-next" type="button" onclick="sliderNext()" aria-label="Selanjutnya">›</button>
+      <div class="slider-caption" id="sliderCaption"></div>
+      <div class="slider-dots" id="sliderDots"></div>
+      <div class="slider-progress"><div class="slider-progress-bar" id="sliderProgress"></div></div>
+    </div>
+    <div class="slider-thumbs" id="sliderThumbs"></div>
   </section>
 
   <section id="gift" class="section-alt">
@@ -744,80 +854,233 @@
       observeReveals();
     }
 
+        /* ============ GALLERY SLIDER ============ */
+    let galleryPhotos = [];
+    let currentSlide = 0;
+    let lightboxPhotos = [];
+    let lightboxIndex = 0;
+    let lightboxFromSlider = false;
+    const SLIDE_DURATION = 5000; // 5 detik per slide (ubah jika perlu)
+    const galleryAuto = { rafId: null, elapsed: 0, lastTick: 0, paused: false };
+
     function bindGallery(photos){
-      const grid = document.getElementById('galleryGrid');
-      if(!grid) return;
-      if(!photos.length){
-        grid.innerHTML = '<div class="gallery-empty">❖ 囍 ❖<br>Foto-foto akan segera hadir</div>';
+      galleryPhotos = photos || [];
+      const slider = document.getElementById('gallerySlider');
+      const track = document.getElementById('galleryTrack');
+      const dots = document.getElementById('sliderDots');
+      const thumbs = document.getElementById('sliderThumbs');
+      const caption = document.getElementById('sliderCaption');
+      if(!slider || !track) return;
+
+      if(!galleryPhotos.length){
+        slider.classList.add('single-photo');
+        track.innerHTML = `
+          <div class="gallery-empty-state">
+            <div class="icon">囍</div>
+            <p>Foto-foto akan segera hadir</p>
+          </div>`;
+        dots.innerHTML = '';
+        thumbs.innerHTML = '';
+        caption.classList.remove('show');
         return;
       }
-      grid.innerHTML = photos.map((p,i)=>`
-        <div class="gallery-item reveal-zoom" data-index="${i}">
-          <img src="${escapeHtml(normalizeUrl(p.url))}" alt="${escapeHtml(p.caption||'')}" loading="lazy">
+
+      slider.classList.toggle('single-photo', galleryPhotos.length <= 1);
+
+      track.innerHTML = galleryPhotos.map((p,i)=>`
+        <div class="gallery-slide ${i===0?'active':''}" data-index="${i}">
+          <img src="${escapeHtml(normalizeUrl(p.url))}" alt="${escapeHtml(p.caption||'')}" loading="${i===0?'eager':'lazy'}">
         </div>
       `).join('');
+
+      dots.innerHTML = galleryPhotos.map((_,i)=>
+        `<button class="slider-dot ${i===0?'active':''}" type="button" onclick="sliderGoTo(${i})" aria-label="Slide ${i+1}"></button>`
+      ).join('');
+
+      thumbs.innerHTML = galleryPhotos.map((p,i)=>`
+        <button class="slider-thumb ${i===0?'active':''}" type="button" onclick="sliderGoTo(${i})" aria-label="Slide ${i+1}">
+          <img src="${escapeHtml(normalizeUrl(p.url))}" alt="" loading="lazy">
+        </button>
+      `).join('');
+
+      currentSlide = 0;
+      updateSliderCaption(0);
+
+      track.querySelectorAll('.gallery-slide').forEach(el=>{
+        el.addEventListener('click', ()=>{
+          openGalleryLightbox(parseInt(el.dataset.index, 10));
+        });
+      });
+
+      if(!slider.dataset.bound){
+        slider.dataset.bound = '1';
+        slider.addEventListener('mouseenter', ()=>{ galleryAuto.paused = true; });
+        slider.addEventListener('mouseleave', ()=>{ galleryAuto.paused = false; });
+        slider.addEventListener('touchstart', ()=>{ galleryAuto.paused = true; }, {passive:true});
+        slider.addEventListener('touchend', ()=>{ galleryAuto.paused = false; }, {passive:true});
+
+        let tStart = 0;
+        slider.addEventListener('touchstart', e=>{ tStart = e.touches[0].clientX; }, {passive:true});
+        slider.addEventListener('touchend', e=>{
+          const dx = e.changedTouches[0].clientX - tStart;
+          if(Math.abs(dx) > 40){
+            if(dx < 0) sliderNext(); else sliderPrev();
+          }
+        });
+
+        document.addEventListener('keydown', e=>{
+          const lb = document.querySelector('.lightbox.open');
+          if(lb) return;
+          if(galleryPhotos.length < 2) return;
+          if(e.key === 'ArrowLeft') sliderPrev();
+          if(e.key === 'ArrowRight') sliderNext();
+        });
+      }
+
+      startGalleryAuto();
       observeReveals();
-      initLightbox(photos);
+    }
+
+    window.sliderGoTo = function(index){
+      if(!galleryPhotos.length) return;
+      const newIdx = ((index % galleryPhotos.length) + galleryPhotos.length) % galleryPhotos.length;
+      if(newIdx === currentSlide) return;
+
+      document.querySelectorAll('#galleryTrack .gallery-slide').forEach((el,i)=>{
+        el.classList.toggle('active', i === newIdx);
+      });
+      document.querySelectorAll('#sliderDots .slider-dot').forEach((el,i)=>{
+        el.classList.toggle('active', i === newIdx);
+      });
+      document.querySelectorAll('#sliderThumbs .slider-thumb').forEach((el,i)=>{
+        el.classList.toggle('active', i === newIdx);
+      });
+
+      currentSlide = newIdx;
+      updateSliderCaption(newIdx);
+
+      galleryAuto.elapsed = 0;
+      galleryAuto.lastTick = Date.now();
+      const bar = document.getElementById('sliderProgress');
+      if(bar) bar.style.width = '0%';
+    };
+
+    window.sliderNext = function(){ sliderGoTo(currentSlide + 1); };
+    window.sliderPrev = function(){ sliderGoTo(currentSlide - 1); };
+
+    function updateSliderCaption(index){
+      const cap = document.getElementById('sliderCaption');
+      if(!cap) return;
+      const photo = galleryPhotos[index];
+      const text = photo?.caption || '';
+      cap.textContent = text;
+      cap.classList.toggle('show', !!text);
+    }
+
+    function startGalleryAuto(){
+      stopGalleryAuto();
+      if(galleryPhotos.length <= 1) return;
+      galleryAuto.elapsed = 0;
+      galleryAuto.lastTick = Date.now();
+      galleryAuto.paused = false;
+
+      function tick(){
+        if(galleryAuto.paused){
+          galleryAuto.lastTick = Date.now();
+        } else {
+          const now = Date.now();
+          galleryAuto.elapsed += now - galleryAuto.lastTick;
+          galleryAuto.lastTick = now;
+
+          const pct = Math.min((galleryAuto.elapsed / SLIDE_DURATION) * 100, 100);
+          const bar = document.getElementById('sliderProgress');
+          if(bar) bar.style.width = pct + '%';
+
+          if(galleryAuto.elapsed >= SLIDE_DURATION){
+            galleryAuto.elapsed = 0;
+            sliderNext();
+          }
+        }
+        galleryAuto.rafId = requestAnimationFrame(tick);
+      }
+      galleryAuto.rafId = requestAnimationFrame(tick);
+    }
+
+    function stopGalleryAuto(){
+      if(galleryAuto.rafId) cancelAnimationFrame(galleryAuto.rafId);
+      galleryAuto.rafId = null;
     }
 
     function ensureLightboxShell(){
       let lb = document.querySelector('.lightbox');
       if(lb) return lb;
+
       lb = document.createElement('div');
       lb.className = 'lightbox';
       lb.innerHTML = `
-        <button class="lightbox-btn lightbox-close" aria-label="Close">✕</button>
-        <button class="lightbox-btn lightbox-prev" aria-label="Prev">‹</button>
+        <button class="lightbox-btn lightbox-close" type="button" aria-label="Close">✕</button>
+        <button class="lightbox-btn lightbox-prev" type="button" aria-label="Prev">‹</button>
         <img class="lightbox-img" src="" alt="">
-        <button class="lightbox-btn lightbox-next" aria-label="Next">›</button>
+        <button class="lightbox-btn lightbox-next" type="button" aria-label="Next">›</button>
         <div class="lightbox-caption"></div>
       `;
       document.body.appendChild(lb);
-      lb.querySelector('.lightbox-close').onclick = ()=>{ lb.classList.remove('open'); document.body.style.overflow=''; };
-      lb.addEventListener('click', e=>{ if(e.target===lb){ lb.classList.remove('open'); document.body.style.overflow=''; } });
-      return lb;
-    }
 
-    function initLightbox(photos){
-      const lb = ensureLightboxShell();
-      let current = 0;
-      const imgEl = lb.querySelector('.lightbox-img');
-      const capEl = lb.querySelector('.lightbox-caption');
-      const prevBtn = lb.querySelector('.lightbox-prev');
-      const nextBtn = lb.querySelector('.lightbox-next');
-      prevBtn.style.display = '';
-      nextBtn.style.display = '';
-
-      function show(i){
-        current = (i+photos.length)%photos.length;
-        imgEl.src = normalizeUrl(photos[current].url);
-        capEl.textContent = photos[current].caption || '';
-      }
-      function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
-
-      document.querySelectorAll('.gallery-item').forEach(el=>{
-        el.onclick = ()=>{
-          show(parseInt(el.dataset.index,10));
-          lb.classList.add('open');
-          document.body.style.overflow='hidden';
-        };
-      });
-      prevBtn.onclick = ()=>show(current-1);
-      nextBtn.onclick = ()=>show(current+1);
+      lb.querySelector('.lightbox-close').onclick = closeLightbox;
+      lb.addEventListener('click', e=>{ if(e.target === lb) closeLightbox(); });
+      lb.querySelector('.lightbox-prev').onclick = ()=>lightboxShow(lightboxIndex - 1);
+      lb.querySelector('.lightbox-next').onclick = ()=>lightboxShow(lightboxIndex + 1);
 
       document.addEventListener('keydown', e=>{
         if(!lb.classList.contains('open')) return;
-        if(e.key==='Escape') close();
-        if(e.key==='ArrowLeft') show(current-1);
-        if(e.key==='ArrowRight') show(current+1);
+        if(e.key === 'Escape') closeLightbox();
+        if(e.key === 'ArrowLeft') lightboxShow(lightboxIndex - 1);
+        if(e.key === 'ArrowRight') lightboxShow(lightboxIndex + 1);
       });
 
-      let tStart=0;
-      lb.addEventListener('touchstart', e=>{tStart=e.touches[0].clientX;},{passive:true});
+      let tStart = 0;
+      lb.addEventListener('touchstart', e=>{ tStart = e.touches[0].clientX; }, {passive:true});
       lb.addEventListener('touchend', e=>{
         const dx = e.changedTouches[0].clientX - tStart;
-        if(Math.abs(dx)>50) show(current + (dx<0?1:-1));
+        if(Math.abs(dx) > 50) lightboxShow(lightboxIndex + (dx < 0 ? 1 : -1));
       });
+
+      return lb;
+    }
+
+    function lightboxShow(index){
+      if(!lightboxPhotos.length) return;
+      lightboxIndex = ((index % lightboxPhotos.length) + lightboxPhotos.length) % lightboxPhotos.length;
+      const lb = ensureLightboxShell();
+      lb.querySelector('.lightbox-img').src = normalizeUrl(lightboxPhotos[lightboxIndex].url);
+      lb.querySelector('.lightbox-caption').textContent = lightboxPhotos[lightboxIndex].caption || '';
+      lb.querySelector('.lightbox-prev').style.display = lightboxPhotos.length > 1 ? '' : 'none';
+      lb.querySelector('.lightbox-next').style.display = lightboxPhotos.length > 1 ? '' : 'none';
+    }
+
+    function openGalleryLightbox(index){
+      lightboxPhotos = galleryPhotos;
+      lightboxFromSlider = true;
+      lightboxShow(index);
+      const lb = ensureLightboxShell();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      galleryAuto.paused = true;
+
+      const observer = new MutationObserver(()=>{
+        if(!lb.classList.contains('open')){
+          galleryAuto.paused = false;
+          if(lightboxFromSlider) sliderGoTo(lightboxIndex);
+          observer.disconnect();
+        }
+      });
+      observer.observe(lb, {attributes:true, attributeFilter:['class']});
+    }
+
+    function closeLightbox(){
+      const lb = ensureLightboxShell();
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
     }
 
     function bindGiftAccounts(accounts){
@@ -898,13 +1161,21 @@
     window.openFloatPhoto = function(){
       const img = document.getElementById('floatPhotoImg');
       if(!img || !img.src) return;
+      lightboxPhotos = [{url: img.src, caption: ''}];
+      lightboxFromSlider = false;
+      lightboxShow(0);
       const lb = ensureLightboxShell();
-      lb.querySelector('.lightbox-img').src = img.src;
-      lb.querySelector('.lightbox-caption').textContent = '';
-      lb.querySelector('.lightbox-prev').style.display = 'none';
-      lb.querySelector('.lightbox-next').style.display = 'none';
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
+      galleryAuto.paused = true;
+
+      const observer = new MutationObserver(()=>{
+        if(!lb.classList.contains('open')){
+          galleryAuto.paused = false;
+          observer.disconnect();
+        }
+      });
+      observer.observe(lb, {attributes:true, attributeFilter:['class']});
     };
 
     window.dismissFloatPhoto = function(){
