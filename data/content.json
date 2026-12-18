@@ -55,9 +55,9 @@
     "enabled": true,
     "message": "Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",
     "accounts": [
-      { "bank": "BCA", "number": "1234567890", "name": "Monica Putri" }
+      { "bank": "BCA", "number": "8305476524", "name": "MONICA" }
     ],
-    "address": "Jl. Merdeka No. 1, Jakarta (a/n Monica)"
+    "address": "Jl. Merdeka No. 1, Jakarta"
   },
   "closing": {
     "text": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."
