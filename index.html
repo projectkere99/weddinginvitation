@@ -509,6 +509,68 @@
       .gallery-corner{width:18px;height:18px}
     }
 
+        /* ===== MUSIC PLAYER FLOATING ===== */
+    .music-btn{
+      position:fixed;bottom:24px;left:24px;z-index:950;
+      width:52px;height:52px;border-radius:50%;
+      background:radial-gradient(circle at 32% 28%,#f2d28b,var(--gold) 55%,var(--gold-dark));
+      border:2px solid var(--red);
+      box-shadow:0 8px 24px rgba(74,64,54,.28),0 0 0 3px rgba(212,165,84,.25);
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;transition:transform .3s,opacity .4s,visibility .4s;
+      padding:0;
+    }
+    .music-btn:hover{transform:scale(1.08)}
+    .music-btn:active{transform:scale(.95)}
+    .music-btn.hidden-ui{opacity:0;visibility:hidden;pointer-events:none}
+
+    /* Piringan hitam mini di dalam tombol */
+    .music-disc{
+      width:36px;height:36px;border-radius:50%;
+      background:radial-gradient(circle at 50% 50%,#3a1f1c 0%,#1f0e0c 70%);
+      border:1px solid rgba(212,165,84,.65);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--gold);font-size:16px;line-height:1;
+      box-shadow:inset 0 0 6px rgba(0,0,0,.6);
+      position:relative;
+    }
+    .music-disc::after{
+      content:'';position:absolute;width:8px;height:8px;border-radius:50%;
+      background:var(--red);border:1px solid var(--gold);
+    }
+
+    /* Berputar saat lagu jalan */
+    .music-btn.playing .music-disc{
+      animation:spinMusic 4s linear infinite;
+    }
+    @keyframes spinMusic{to{transform:rotate(360deg)}}
+
+    /* Ring pulse saat belum bunyi / pause */
+    .music-btn:not(.playing)::before{
+      content:'';position:absolute;inset:-4px;border-radius:50%;
+      border:1.5px solid var(--gold);
+      animation:musicPulse 2s ease-out infinite;
+      pointer-events:none;
+    }
+    @keyframes musicPulse{
+      0%{transform:scale(.92);opacity:.85}
+      100%{transform:scale(1.35);opacity:0}
+    }
+
+    /* Indikator status kecil */
+    .music-btn .music-status{
+      position:absolute;top:-4px;right:-4px;
+      width:18px;height:18px;border-radius:50%;
+      background:var(--red);color:#fff;
+      font-size:9px;display:flex;align-items:center;justify-content:center;
+      border:1.5px solid var(--gold);
+    }
+
+    @media(max-width:768px){
+      .music-btn{width:44px;height:44px;bottom:14px;left:14px}
+      .music-disc{width:30px;height:30px;font-size:14px}
+    }
+
         /* ===== BUKU TAMU / RSVP ===== */
     .gb-wrap{max-width:900px;margin:0 auto}
     .gb-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
@@ -910,6 +972,13 @@
     <button class="float-photo-close" type="button" onclick="event.stopPropagation();dismissFloatPhoto()" aria-label="Tutup">×</button>
   </div>
 
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bgMusic" loop preload="metadata"></audio>
+  <button class="music-btn" id="musicBtn" type="button" onclick="toggleMusic()" aria-label="Putar / Jeda Musik" title="Musik">
+    <span class="music-disc">♪</span>
+    <span class="music-status" id="musicStatus">⏸</span>
+  </button>
+
   <script>
     /* FIREWORKS */
     (function(){
@@ -979,6 +1048,7 @@
     /* DEFAULT DATA */
     const DEFAULT_DATA = {
       meta:{title:"The Wedding of Suyano & Monica"},
+      music:{ enabled:true, url:"images/music.mp3", title:"Wedding Instrumental" },
       hero:{bride:"Monica",groom:"Suyano",tagline:"We are getting married",dateText:"Sabtu, 25 Desember 2026",bgImage:"",bgOpacity:0.35,couplePng:""},
       quote:{text:"True love never changes, hearts are always faithful.",source:"真心相爱，永不变心"},
       couple:{
@@ -1083,6 +1153,7 @@
       initGuestbook(data.guestbook||{});
       bindGallery(data.gallery||[]);
       bindGiftAccounts(data.gift?.accounts||[]);
+      initMusic(data.music || {});
 
       if(data.gift && data.gift.enabled===false){
         const s = document.getElementById('gift');
@@ -1313,6 +1384,72 @@
       const text = `Halo Suyano & Monica, saya ${name}. Konfirmasi kehadiran: ${status}.${msg ? '\n\nUcapan: ' + msg : ''}`;
       waBtn.href = `https://wa.me/${gbState.whatsapp}?text=${encodeURIComponent(text)}`;
     }
+
+        /* ============ BACKGROUND MUSIC ============ */
+    let musicState = { enabled:false, ready:false, userPaused:false, triedAuto:false };
+    let audioEl = null;
+    let musicBtnEl = null;
+
+    function initMusic(cfg){
+      audioEl = document.getElementById('bgMusic');
+      musicBtnEl = document.getElementById('musicBtn');
+      const statusEl = document.getElementById('musicStatus');
+      if(!audioEl || !musicBtnEl) return;
+
+      const enabled = cfg.enabled !== false;
+      const url = (cfg.url || '').trim();
+
+      if(!enabled || !url){
+        musicBtnEl.classList.add('hidden-ui');
+        return;
+      }
+
+      const finalUrl = normalizeUrl(url);
+      audioEl.src = finalUrl;
+      audioEl.volume = 0.85;
+      musicState.enabled = true;
+      musicState.ready = true;
+      musicState.userPaused = false;
+
+      // Kalau file tidak ditemukan / gagal load → sembunyikan tombol
+      audioEl.addEventListener('error', ()=>{
+        musicBtnEl.classList.add('hidden-ui');
+      });
+
+      audioEl.addEventListener('play', ()=>{
+        musicBtnEl.classList.add('playing');
+        if(statusEl) statusEl.textContent = '♫';
+        musicBtnEl.title = cfg.title ? 'Musik: ' + cfg.title : 'Musik';
+      });
+
+      audioEl.addEventListener('pause', ()=>{
+        musicBtnEl.classList.remove('playing');
+        if(statusEl) statusEl.textContent = '⏸';
+      });
+
+      // Coba autoplay saat interaksi pertama tamu (scroll / klik / sentuh)
+      const tryAutoPlay = ()=>{
+        if(!musicState.enabled || musicState.userPaused || audioEl.paused === false) return;
+        if(musicState.triedAuto) return;
+        musicState.triedAuto = true;
+        audioEl.play().catch(()=>{ /* browser blokir, tunggu klik manual */ });
+      };
+
+      ['click','touchstart','scroll','keydown'].forEach(evt=>{
+        window.addEventListener(evt, tryAutoPlay, { once:true, passive:true });
+      });
+    }
+
+    window.toggleMusic = function(){
+      if(!audioEl || !musicState.enabled) return;
+      if(audioEl.paused){
+        musicState.userPaused = false;
+        audioEl.play().catch(()=>{});
+      } else {
+        musicState.userPaused = true;
+        audioEl.pause();
+      }
+    };
 
    /* ============ GALLERY SLIDER ============ */
     let galleryPhotos = [];
