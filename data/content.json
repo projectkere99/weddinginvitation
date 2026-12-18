@@ -64,7 +64,12 @@
       "text": "Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke jenjang pernikahan."
     }
   ],
-  "gallery": [],
+  "gallery": [
+    {
+      "url": "/images/1797566916132-1a.png",
+      "caption": "1a"
+    }
+  ],
   "gift": {
     "enabled": true,
     "message": "Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",
