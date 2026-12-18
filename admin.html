@@ -583,7 +583,7 @@ window.handleUpload = async function(input){
   for(const f of files){
     try{
       const url = await uploadImage(f);
-      added.push({url, caption:f.name.replace(/\.[^.]+$/,'')});
+      added.push({url, caption:''});
     }catch(e){
       showStatus('❌ '+f.name+': '+e.message, 'error');
       return;
