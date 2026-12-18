@@ -291,7 +291,7 @@ function renderTab(){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function inp(label,key,val,opts={}){
   if(opts.textarea) return `<div class="form-group"><label>${label}</label><textarea oninput="updateField('${key}',this.value)">${esc(val||'')}</textarea></div>`;
-  return `<div class="form-group"><label>${label}</label><input type="${opts.type||'text'}" value="${esc(val||'')}" oninput="updateField('${key}',this.value)"></div>`;
+  return `<div class="form-group"><label>${label}</label><input type="${opts.type||'text'}" ${opts.step?`step="${opts.step}"`:''} value="${esc(val||'')}" oninput="updateField('${key}',this.value)"></div>`;
 }
 function previewUrl(u){ return String(u||'').replace(/^\/+/, ''); }
 
@@ -307,15 +307,20 @@ function renderHero(){
   const h = content.hero || {};
   return `
   <div class="panel"><h2>🎯 Hero Section <span class="sub">Tampilan judul utama</span></h2>
-    <div class="note">💡 Di website, nama <b>Pria</b> tampil <b>di atas</b>, lalu 囍, lalu nama <b>Wanita</b> di bawah.</div>
+    <div class="note">💡 Nama <b>Pria</b> tampil di atas, lalu 囍, lalu nama <b>Wanita</b> di bawah.</div>
     <div class="row">
       ${inp('Nama Pria (tampil ATAS)','hero.groom',h.groom)}
       ${inp('Nama Wanita (tampil BAWAH)','hero.bride',h.bride)}
     </div>
     ${inp('Tanggal (Teks)','hero.dateText',h.dateText)}
     ${inp('Tagline','hero.tagline',h.tagline)}
-    ${inp('Background Image URL','hero.bgImage',h.bgImage)}
+    ${inp('Background Image URL (foto cover)','hero.bgImage',h.bgImage)}
+    <div class="row">
+      ${inp('Opacity Background (0.10 - 1.0)','hero.bgOpacity',h.bgOpacity ?? 0.35,{type:'number',step:'0.05'})}
+      ${inp('URL Foto PNG Cutout (opsional)','hero.couplePng',h.couplePng)}
+    </div>
     ${h.bgImage?`<img src="${previewUrl(h.bgImage)}" style="max-width:240px;border-radius:8px;margin-top:8px" onerror="this.style.display='none'">`:''}
+    ${h.couplePng?`<img src="${previewUrl(h.couplePng)}" style="max-width:160px;max-height:200px;margin-top:8px" onerror="this.style.display='none'">`:''}
   </div>
   <div class="panel"><h2>📄 Meta</h2>
     ${inp('Page Title','meta.title',content.meta?.title)}
