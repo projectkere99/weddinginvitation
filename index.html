@@ -975,6 +975,13 @@
       .gate-open-btn::before,.gate-arrow,.gate-symbol{animation:none}
       .couple-card.tilting,.event-card.tilting{transition:transform .3s ease,box-shadow .4s}
     }
+
+    /* --- Gyro tilt active state (mobile) --- */
+    .couple-card.gyro-tilt,
+    .event-card.gyro-tilt{
+      transition: transform .08s linear, box-shadow .4s;
+      will-change: transform;
+    }
   </style>
 </head>
 <body>
@@ -2787,6 +2794,138 @@
       document.addEventListener('DOMContentLoaded', initBundleB);
     } else {
       initBundleB();
+    }
+
+        /* ============================================================
+       OPTION B — GYROSCOPE TILT (Mobile Only)
+       ============================================================ */
+    function initGyroTilt(){
+      if(typeof DeviceOrientationEvent === 'undefined') return;
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // Hanya aktif di perangkat sentuh (HP / tablet)
+      const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      if(!isTouch) return;
+
+      const cards = document.querySelectorAll('.couple-card, .event-card');
+      if(!cards.length) return;
+
+      let enabled = false;
+      let baseline = { beta: null, gamma: null };
+      let current = { rx: 0, ry: 0 };
+      let target = { rx: 0, ry: 0 };
+      let rafId = null;
+      let hasMovement = false;
+
+      const MAX_TILT = 6;     // derajat miring kartu
+      const MAX_DELTA = 30;   // derajat kemiringan HP untuk capai max
+      const LERP = 0.16;      // kehalusan gerakan
+
+      function onOrientation(e){
+        if(!enabled || e.beta === null || e.gamma === null) return;
+        hasMovement = true;
+
+        // Set baseline dari bacaan pertama (posisi HP saat ini)
+        if(baseline.beta === null){
+          baseline.beta = e.beta;
+          baseline.gamma = e.gamma;
+          return;
+        }
+
+        let dBeta  = e.beta  - baseline.beta;
+        let dGamma = e.gamma - baseline.gamma;
+
+        // Swap sumbu kalau HP dalam mode landscape
+        const ang = Math.abs((screen.orientation && screen.orientation.angle) || window.orientation || 0);
+        if(ang === 90){
+          [dBeta, dGamma] = [dGamma, dBeta];
+          dGamma = -dGamma;
+        }
+
+        dBeta  = Math.max(-MAX_DELTA, Math.min(MAX_DELTA, dBeta));
+        dGamma = Math.max(-MAX_DELTA, Math.min(MAX_DELTA, dGamma));
+
+        target.ry = (dGamma / MAX_DELTA) * MAX_TILT;
+        target.rx = -(dBeta  / MAX_DELTA) * MAX_TILT;
+      }
+
+      function loop(){
+        current.rx += (target.rx - current.rx) * LERP;
+        current.ry += (target.ry - current.ry) * LERP;
+        const rx = current.rx.toFixed(2);
+        const ry = current.ry.toFixed(2);
+        cards.forEach(card => {
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        rafId = requestAnimationFrame(loop);
+      }
+
+      async function requestAndStart(){
+        if(enabled) return;
+
+        // iOS 13+ minta izin eksplisit
+        if(typeof DeviceOrientationEvent.requestPermission === 'function'){
+          try{
+            const perm = await DeviceOrientationEvent.requestPermission();
+            if(perm !== 'granted'){
+              console.log('Gyro: izin ditolak');
+              return;
+            }
+          }catch(err){
+            console.log('Gyro: error minta izin', err);
+            return;
+          }
+        }
+
+        cards.forEach(c => c.classList.add('gyro-tilt'));
+        window.addEventListener('deviceorientation', onOrientation, {passive:true});
+        enabled = true;
+        if(!rafId) rafId = requestAnimationFrame(loop);
+
+        // Auto-disable kalau 3 detik tidak ada bacaan (HP tidak punya gyro)
+        setTimeout(()=>{
+          if(!hasMovement){
+            enabled = false;
+            if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+            cards.forEach(c => {
+              c.classList.remove('gyro-tilt');
+              c.style.transform = '';
+            });
+            window.removeEventListener('deviceorientation', onOrientation);
+          }
+        }, 3000);
+      }
+
+      // Trigger 1: klik tombol "Buka Undangan" di gate cover (momen paling natural)
+      const gateBtn = document.querySelector('.gate-open-btn');
+      if(gateBtn){
+        gateBtn.addEventListener('click', requestAndStart, {once:true});
+      }
+
+      // Trigger 2: kalau gate sudah lewat, tap pertama di mana saja
+      const firstTap = () => requestAndStart();
+      document.addEventListener('click', firstTap, {once:true});
+
+      // Pause saat tab tidak aktif (hemat baterai)
+      document.addEventListener('visibilitychange', () => {
+        if(document.hidden){
+          if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+        } else if(enabled && !rafId){
+          rafId = requestAnimationFrame(loop);
+        }
+      });
+
+      // Reset baseline saat HP diputar portrait ↔ landscape
+      window.addEventListener('orientationchange', () => {
+        baseline.beta = null;
+        baseline.gamma = null;
+      });
+    }
+
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', initGyroTilt);
+    } else {
+      initGyroTilt();
     }
 
     window.addEventListener('load', ()=>{
