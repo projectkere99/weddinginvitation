@@ -792,6 +792,189 @@
       .section-divider .xiangyun.flipped{ clip-path: inset(0 0 0 0); transition: none; }
       #petalsCanvas{ display:none; }
     }
+
+        /* ============================================================
+       BUNDLE B — LUXURY INVITATION EXPERIENCE
+       ============================================================ */
+
+    /* --- (2) Xuan Paper Grain --- */
+    body::before{
+      content:'';
+      position:fixed;inset:0;
+      pointer-events:none;z-index:9998;
+      opacity:.055;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      mix-blend-mode:multiply;
+    }
+
+    /* --- (1) Gate Cover --- */
+    .gate-cover{
+      position:fixed;inset:0;z-index:99999;
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;padding:24px;
+      background:radial-gradient(circle at 50% 25%,#fdf9f3 0%,#f7ede0 55%,#ecdcbc 100%);
+      transition:opacity .9s cubic-bezier(.4,0,.2,1),
+                 transform .9s cubic-bezier(.4,0,.2,1),
+                 visibility .9s;
+      overflow:hidden;
+    }
+    .gate-cover.hidden{
+      opacity:0;
+      transform:translateY(-30px) scale(.98);
+      visibility:hidden;
+      pointer-events:none;
+    }
+    .gate-cover::before{
+      content:'囍';
+      position:absolute;top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      font-family:var(--serif-cn);
+      font-size:clamp(220px,42vw,520px);
+      color:var(--red);opacity:.06;font-weight:700;line-height:1;
+      pointer-events:none;z-index:0;
+    }
+    .gate-corner{
+      position:absolute;width:34px;height:34px;
+      border-color:var(--gold);border-style:solid;border-width:0;
+      z-index:2;pointer-events:none;opacity:.85;
+    }
+    .gate-corner.tl{top:24px;left:24px;border-top-width:2px;border-left-width:2px;border-top-left-radius:10px}
+    .gate-corner.tr{top:24px;right:24px;border-top-width:2px;border-right-width:2px;border-top-right-radius:10px}
+    .gate-corner.bl{bottom:24px;left:24px;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:10px}
+    .gate-corner.br{bottom:24px;right:24px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:10px}
+
+    .gate-content{
+      position:relative;z-index:1;max-width:520px;
+      animation:fadeUp 1s .3s both;
+    }
+    .gate-symbol{
+      font-family:var(--serif-cn);
+      font-size:clamp(72px,12vw,110px);
+      color:var(--red);font-weight:700;line-height:1;
+      margin-bottom:18px;
+      text-shadow:0 4px 24px rgba(212,165,84,.35);
+      animation:pulse 2.4s ease-in-out infinite;
+    }
+    .gate-label{
+      font-size:11px;letter-spacing:4px;text-transform:uppercase;
+      color:var(--red);margin-bottom:14px;
+    }
+    .gate-names{
+      font-family:var(--serif);
+      font-size:clamp(32px,6vw,50px);font-weight:500;
+      color:var(--text);line-height:1.2;
+      display:flex;align-items:center;justify-content:center;
+      gap:10px;flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .gate-names .gate-amp{
+      font-family:var(--serif-cn);color:var(--red);
+      font-size:.8em;font-weight:700;
+    }
+    .gate-date{
+      font-size:13px;letter-spacing:3px;text-transform:uppercase;
+      color:var(--text-light);
+      margin-bottom:38px;padding-bottom:22px;
+      border-bottom:1px solid var(--gold-soft);
+    }
+    .gate-open-btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:14px 34px;border-radius:40px;
+      background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);
+      color:#fff;font-family:var(--sans);
+      font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+      cursor:pointer;border:2px solid var(--gold);
+      box-shadow:0 10px 28px rgba(139,30,36,.35),0 0 0 4px rgba(212,165,84,.15);
+      transition:transform .3s,box-shadow .3s;
+      position:relative;
+    }
+    .gate-open-btn::before{
+      content:'';position:absolute;inset:-8px;border-radius:44px;
+      border:1.5px solid var(--gold);opacity:0;
+      animation:gatePulse 2.2s ease-out infinite;
+      pointer-events:none;
+    }
+    @keyframes gatePulse{
+      0%{opacity:.85;transform:scale(.95)}
+      100%{opacity:0;transform:scale(1.28)}
+    }
+    .gate-open-btn:hover{
+      transform:translateY(-2px) scale(1.02);
+      box-shadow:0 14px 36px rgba(139,30,36,.45),0 0 0 4px rgba(212,165,84,.25);
+    }
+    .gate-open-btn:active{transform:translateY(0) scale(.98)}
+    .gate-arrow{font-size:16px;animation:gateArrow 2s ease-in-out infinite}
+    @keyframes gateArrow{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+    @media (max-width:520px){
+      .gate-open-btn{padding:13px 26px;font-size:12px}
+      .gate-names{font-size:30px;gap:6px}
+      .gate-date{font-size:11px;letter-spacing:2px}
+    }
+
+    /* --- (3) 3D Tilt + Spotlight --- */
+    .couple-card, .event-card{
+      --mx:50%; --my:50%;
+      will-change:transform;
+    }
+    .couple-card.tilting, .event-card.tilting{
+      transition:transform .12s ease-out, box-shadow .4s;
+    }
+    .couple-card::after, .event-card::after{
+      content:'';
+      position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(circle at var(--mx) var(--my),
+        rgba(212,165,84,.22) 0%,
+        rgba(212,165,84,.10) 30%,
+        transparent 62%);
+      opacity:0;transition:opacity .3s;
+      pointer-events:none;z-index:2;
+    }
+    .couple-card.tilting::after, .event-card.tilting::after{
+      opacity:1;
+    }
+
+    /* --- (4) Active Navbar --- */
+    .nav-menu a.active{color:var(--red)}
+    .nav-menu a.active::after{width:100%}
+
+    /* --- (5) Add to Calendar button --- */
+    .cal-btn{
+      display:block;margin:12px auto 0;
+      padding:9px 20px;border-radius:24px;
+      background:var(--white);color:var(--red);
+      border:1.5px solid var(--red);
+      font-family:var(--sans);font-size:11px;
+      font-weight:600;letter-spacing:1.2px;text-transform:uppercase;
+      cursor:pointer;transition:all .3s;
+    }
+    .cal-btn:hover{
+      background:var(--red);color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 6px 16px rgba(193,39,45,.3);
+    }
+
+    /* --- (6) Wax seal on Polaroid --- */
+    .float-photo::before{
+      content:'囍';
+      position:absolute;bottom:8px;left:50%;
+      transform:translateX(-50%) rotate(-8deg);
+      width:34px;height:34px;border-radius:50%;
+      background:radial-gradient(circle at 32% 28%,#e23a3f,#c1272d 55%,#8b1e24 100%);
+      color:#f5e7cf;
+      font-family:var(--serif-cn);font-size:16px;font-weight:700;line-height:1;
+      display:flex;align-items:center;justify-content:center;
+      border:2px solid var(--gold);
+      box-shadow:0 4px 12px rgba(139,30,36,.45),
+                 inset 0 -2px 6px rgba(0,0,0,.3);
+      z-index:5;pointer-events:none;
+    }
+
+    /* --- Reduced Motion --- */
+    @media (prefers-reduced-motion: reduce){
+      .gate-open-btn::before,.gate-arrow,.gate-symbol{animation:none}
+      .couple-card.tilting,.event-card.tilting{transition:transform .3s ease,box-shadow .4s}
+    }
   </style>
 </head>
 <body>
@@ -814,6 +997,28 @@
   </div>
 
   <div class="progress-bar" id="progressBar"></div>
+
+  <!-- GATE COVER -->
+  <div class="gate-cover" id="gateCover">
+    <span class="gate-corner tl"></span>
+    <span class="gate-corner tr"></span>
+    <span class="gate-corner bl"></span>
+    <span class="gate-corner br"></span>
+    <div class="gate-content">
+      <div class="gate-symbol">囍</div>
+      <div class="gate-label">The Wedding Of</div>
+      <h1 class="gate-names">
+        <span data-bind="hero.groom">Suyano</span>
+        <span class="gate-amp">囍</span>
+        <span data-bind="hero.bride">Monica</span>
+      </h1>
+      <div class="gate-date" data-bind="hero.dateText">Senin, 18 Januari 2027</div>
+      <button class="gate-open-btn" type="button" onclick="openGateCover()">
+        <span>Buka Undangan</span>
+        <span class="gate-arrow">↓</span>
+      </button>
+    </div>
+  </div>
 
   <nav class="navbar" id="navbar">
     <a href="#hero" class="nav-logo">S<span class="xi">囍</span>M</a>
@@ -2389,6 +2594,199 @@
       }
       tick();
       setInterval(tick,1000);
+    }
+
+        /* ============================================================
+       BUNDLE B — JS
+       ============================================================ */
+
+    /* --- (1) Gate Cover --- */
+    function initGateCover(){
+      const gate = document.getElementById('gateCover');
+      if(!gate) return;
+      const opened = sessionStorage.getItem('gateOpened') === '1';
+      if(opened){
+        gate.classList.add('hidden');
+        gate.style.display = 'none';
+        return;
+      }
+      document.body.style.overflow = 'hidden';
+    }
+    window.openGateCover = function(){
+      const gate = document.getElementById('gateCover');
+      if(!gate) return;
+      gate.classList.add('hidden');
+      sessionStorage.setItem('gateOpened','1');
+      document.body.style.overflow = '';
+      setTimeout(()=>{ gate.style.display = 'none'; }, 1000);
+    };
+
+    /* --- (3) 3D Tilt + Spotlight --- */
+    function initTiltCards(){
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if(window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+
+      const cards = document.querySelectorAll('.couple-card, .event-card');
+      cards.forEach(card => {
+        if(card.dataset.tiltBound) return;
+        card.dataset.tiltBound = '1';
+        const maxTilt = 6;
+
+        card.addEventListener('mousemove', (e)=>{
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const ry = (px - 0.5) * 2 * maxTilt;
+          const rx = -(py - 0.5) * 2 * maxTilt;
+          card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+          card.style.setProperty('--mx', (px*100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py*100).toFixed(1) + '%');
+          card.classList.add('tilting');
+        });
+        card.addEventListener('mouseleave', ()=>{
+          card.style.transform = '';
+          card.classList.remove('tilting');
+        });
+      });
+    }
+
+    /* --- (4) Active Navbar Scroll Spy --- */
+    function initNavbarSpy(){
+      const links = document.querySelectorAll('.nav-menu a[href^="#"]');
+      if(!links.length) return;
+      const map = {};
+      links.forEach(a => {
+        const id = a.getAttribute('href').slice(1);
+        if(id) map[id] = a;
+      });
+      const sections = Object.keys(map)
+        .map(id => ({ id, el: document.getElementById(id) }))
+        .filter(x => x.el);
+      if(!sections.length) return;
+
+      let ticking = false;
+      function update(){
+        const probe = window.innerHeight * 0.4;
+        let current = null;
+        for(const s of sections){
+          const r = s.el.getBoundingClientRect();
+          if(r.top <= probe && r.bottom >= probe){ current = s.id; break; }
+        }
+        links.forEach(a => a.classList.remove('active'));
+        if(current && map[current]) map[current].classList.add('active');
+        ticking = false;
+      }
+      window.addEventListener('scroll', ()=>{
+        if(!ticking){ requestAnimationFrame(update); ticking = true; }
+      }, {passive:true});
+      update();
+    }
+
+    /* --- (5) Save the Date .ics --- */
+    function parseIdDate(dateStr, timeStr){
+      const monthMap = {
+        januari:0,january:0,jan:0,
+        februari:1,february:1,feb:1,
+        maret:2,march:2,mar:2,
+        april:3,apr:3,
+        mei:4,may:4,
+        juni:5,june:5,jun:5,
+        juli:6,july:6,jul:6,
+        agustus:7,august:7,aug:7,
+        september:8,sep:8,sept:8,
+        oktober:9,october:9,oct:9,
+        november:10,nov:10,
+        desember:11,december:11,dec:11
+      };
+      const dm = String(dateStr||'').match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+      if(!dm) return null;
+      const day = parseInt(dm[1],10);
+      const month = monthMap[dm[2].toLowerCase()];
+      const year = parseInt(dm[3],10);
+      if(month === undefined) return null;
+      const tm = String(timeStr||'').match(/(\d{1,2})[:.](\d{2})/);
+      const hours = tm ? parseInt(tm[1],10) : 10;
+      const mins = tm ? parseInt(tm[2],10) : 0;
+      return new Date(Date.UTC(year, month, day, hours - 7, mins, 0));
+    }
+    function fmtICSDate(d){
+      return d.getUTCFullYear()
+        + String(d.getUTCMonth()+1).padStart(2,'0')
+        + String(d.getUTCDate()).padStart(2,'0')
+        + 'T'
+        + String(d.getUTCHours()).padStart(2,'0')
+        + String(d.getUTCMinutes()).padStart(2,'0')
+        + String(d.getUTCSeconds()).padStart(2,'0')
+        + 'Z';
+    }
+    function downloadEventICS(which){
+      const dateEl    = document.querySelector(`[data-bind="event.${which}.date"]`);
+      const timeEl    = document.querySelector(`[data-bind="event.${which}.time"]`);
+      const venueEl   = document.querySelector(`[data-bind="event.${which}.venue"]`);
+      const addressEl = document.querySelector(`[data-bind="event.${which}.address"]`);
+      const titleEl   = document.querySelector(`[data-bind="event.${which}.title"]`);
+      const dt = parseIdDate(dateEl?.textContent || '', timeEl?.textContent || '');
+      if(!dt){ alert('Tanggal acara belum siap'); return; }
+      const end = new Date(dt.getTime() + 2*60*60*1000);
+      const title = (titleEl?.textContent || which) + ' — Suyano & Monica';
+      const loc = [(venueEl?.textContent||''), (addressEl?.textContent||'')].filter(Boolean).join(', ');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Suyano & Monica//Wedding//ID',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:' + which + '-' + dt.getTime() + '@suyano-monica',
+        'DTSTAMP:' + fmtICSDate(new Date()),
+        'DTSTART:' + fmtICSDate(dt),
+        'DTEND:' + fmtICSDate(end),
+        'SUMMARY:' + title,
+        'LOCATION:' + loc.replace(/\n/g,' '),
+        'DESCRIPTION:Wedding of Suyano & Monica',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], {type:'text/calendar;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `suyano-monica-${which}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); }, 150);
+    }
+
+    function initAddToCalendar(){
+      if(document.getElementById('calAkadBtn')) return;
+      const cards = document.querySelectorAll('#event .event-card');
+      if(cards.length < 2) return;
+
+      const addBtn = (card, which, id) => {
+        const mapEl = card.querySelector('.event-map');
+        if(!mapEl) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = id;
+        btn.className = 'cal-btn';
+        btn.textContent = '📅 Tambah ke Kalender';
+        btn.addEventListener('click', ()=> downloadEventICS(which));
+        mapEl.parentNode.insertBefore(btn, mapEl.nextSibling);
+      };
+      addBtn(cards[0], 'akad',    'calAkadBtn');
+      addBtn(cards[1], 'resepsi', 'calResepsiBtn');
+    }
+
+    /* --- Master init Bundle B --- */
+    function initBundleB(){
+      initGateCover();
+      initTiltCards();
+      initNavbarSpy();
+      initAddToCalendar();
+    }
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', initBundleB);
+    } else {
+      initBundleB();
     }
 
     window.addEventListener('load', ()=>{
