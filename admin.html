@@ -63,6 +63,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .save-bar button{background:#fff;color:#1d1d1f;padding:10px 20px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer}
 .save-bar button:disabled{opacity:.6;cursor:not-allowed}
 .note{background:#fffbeb;border-left:3px solid #f59e0b;padding:10px 14px;border-radius:6px;font-size:12px;color:#78350f;margin-bottom:14px;line-height:1.5}
+.code-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;font-family:monospace;font-size:11px;overflow-x:auto;white-space:pre;margin:10px 0;color:#334155}
+.gb-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.gb-stat{padding:12px;border-radius:10px;text-align:center}
+.gb-stat .n{font-size:22px;font-weight:700}
+.gb-stat .l{font-size:11px;opacity:.75;text-transform:uppercase;margin-top:2px}
+.gb-list{max-height:360px;overflow-y:auto;border:1px solid #eee;border-radius:10px}
+.gb-row{padding:12px 14px;border-bottom:1px solid #f0f0f0;font-size:13px}
+.gb-row:last-child{border-bottom:none}
+.gb-row .meta{color:#666;font-size:12px;margin-top:3px}
+.gb-row .msg{margin-top:4px;color:#333}
 </style>
 </head>
 <body>
@@ -118,7 +128,6 @@ async function uploadImage(file){
     })
   });
   if(!r.ok) throw new Error(`Upload gagal: ${await r.text()}`);
-  // PENTING: return path RELATIF (tanpa slash) — konsisten dgn index.html
   return filename;
 }
 function resizeImage(file, maxDim, q){
@@ -146,41 +155,74 @@ function blobToBase64(b){
   });
 }
 
-/* ============ CONTENT ============ */
+/* ============ DEFAULT CONTENT ============ */
 const DEFAULT_CONTENT = {
   meta:{title:"The Wedding of Suyano & Monica"},
-  hero:{bride:"Monica",groom:"Suyano",tagline:"We are getting married",dateText:"Senin, 18 January 2027",bgImage:"",bgOpacity:0.35,couplePng:""},
-  quote:{text:"True love never changes, hearts are always faithful..",source:"真心相爱，永不变心"},
+  hero:{
+    bride:"Monica", groom:"Suyano",
+    tagline:"We are getting married",
+    dateText:"Sabtu, 25 Desember 2026",
+    bgImage:"", bgOpacity:0.35, couplePng:""
+  },
+  quote:{
+    text:"True love never changes, hearts are always faithful.",
+    source:"真心相爱，永不变心"
+  },
   couple:{
-    groom:{name:"Suyano",fullName:"Suyano",parents:"Putra ke -2 dari Tn. Ang kok thai & Ny. Khu sun tiam",instagram:"suyano",instagramUrl:"https://instagram.com/suyano_",photo:""},
-    bride:{name:"Monica",fullName:"Monica",parents:"Putri Sulung dari Tn. Xie sjeh pao & Ny. Fan a gue",instagram:"monica",instagramUrl:"https://instagram.com/xiemomon",photo:""}
+    groom:{
+      name:"Suyano", fullName:"Suyano",
+      parents:"Putra ke -2 dari Tn. Ang kok thai & Ny. Khu sun tiam",
+      instagram:"suyano_", instagramUrl:"https://instagram.com/suyano_", photo:""
+    },
+    bride:{
+      name:"Monica", fullName:"Monica",
+      parents:"Putri Sulung dari Tn. Xie sjeh pao & Ny. Fan a gue",
+      instagram:"xiemomon", instagramUrl:"https://instagram.com/xiemomon", photo:""
+    }
   },
   event:{
-    akad:{title:"Akad Nikah",date:"Senin, 18 January 2027",time:"10:00 - 12:00 WIB",venue:"Grand Liberty Restaurant (Lt.2)",address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",mapsUrl:"https://maps.google.com"},
-    resepsi:{title:"Resepsi",date:"Senin, 18 January 2027",time:"13:00 - 16:00 WIB",venue:"Grand Liberty Restaurant (Lt.2)",address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",mapsUrl:"https://maps.google.com"}
+    akad:{
+      title:"Akad Nikah", date:"Sabtu, 25 Desember 2026", time:"10:00 - 12:00 WIB",
+      venue:"Grand Liberty Restaurant (Lt.2)",
+      address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",
+      mapsUrl:"https://maps.google.com"
+    },
+    resepsi:{
+      title:"Resepsi", date:"Sabtu, 25 Desember 2026", time:"13:00 - 16:00 WIB",
+      venue:"Grand Liberty Restaurant (Lt.2)",
+      address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",
+      mapsUrl:"https://maps.google.com"
+    }
   },
   guestbook:{
-        apiUrl:"",
-        whatsapp:"6281234567890",
-        defaultWishes:[
-          {time:"2027-01-15 10:00",name:"Keluarga Tan",attendance:"Hadir",guests:2,message:"Selamat menempuh hidup baru, semoga menjadi keluarga yang sakinah, mawaddah, warahmah. 百年好合!"},
-          {time:"2027-01-16 15:30",name:"Andi & Sarah",attendance:"Tidak Hadir",guests:1,message:"Mohon maaf belum bisa hadir, doa terbaik selalu menyertai kalian."}
-        ]
-      },
-  ],
+    apiUrl:"",
+    whatsapp:"6281234567890",
+    defaultWishes:[
+      {time:"2026-12-01 10:00",name:"Keluarga Tan",attendance:"Hadir",guests:2,message:"Selamat menempuh hidup baru, semoga menjadi keluarga yang sakinah, mawaddah, warahmah. 百年好合!"},
+      {time:"2026-12-02 15:30",name:"Andi & Sarah",attendance:"Tidak Hadir",guests:1,message:"Mohon maaf belum bisa hadir, doa terbaik selalu menyertai kalian."}
+    ]
+  },
   gallery:[],
-  gift:{enabled:true,message:"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",accounts:[{bank:"BCA",number:"1234567890",name:"MONICA"}],address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234 (Grand Liberty (Lt.2))"},
-  closing:{text:"Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."}
+  gift:{
+    enabled:true,
+    message:"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",
+    accounts:[{bank:"BCA",number:"8305476524",name:"MONICA"}],
+    address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234 (Grand Liberty (Lt.2))"
+  },
+  closing:{
+    text:"Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."
+  }
 };
 
 async function loadContent(){
   try{
     const {content:raw} = await getFile(CFG.contentPath);
     content = JSON.parse(raw);
-    // Pastikan field minimal ada (backward compat)
     content.couple = content.couple || {};
     content.couple.groom = content.couple.groom || {};
     content.couple.bride = content.couple.bride || {};
+    content.guestbook = content.guestbook || {};
+    content.hero = content.hero || {};
   }catch(e){
     console.warn('content.json belum ada, pakai default:', e);
     content = JSON.parse(JSON.stringify(DEFAULT_CONTENT));
@@ -311,7 +353,7 @@ function renderHero(){
   const h = content.hero || {};
   return `
   <div class="panel"><h2>🎯 Hero Section <span class="sub">Tampilan judul utama</span></h2>
-    <div class="note">💡 Nama <b>Pria</b> tampil di atas, lalu 囍, lalu nama <b>Wanita</b> di bawah.</div>
+    <div class="note">💡 Di website, nama <b>Pria</b> tampil <b>di atas</b>, lalu 囍, lalu nama <b>Wanita</b> di bawah.</div>
     <div class="row">
       ${inp('Nama Pria (tampil ATAS)','hero.groom',h.groom)}
       ${inp('Nama Wanita (tampil BAWAH)','hero.bride',h.bride)}
@@ -394,30 +436,124 @@ function renderEvent(){
   <div class="panel"><h2>🎉 Resepsi</h2>${blk('event.resepsi',r)}</div>`;
 }
 
-/* ============ STORY ============ */
-function renderStory(){
-  const list = content.story || [];
-  return `<div class="panel"><h2>📖 Cerita Cinta</h2>
-    ${list.map((s,i)=>`
-      <div class="story-item">
-        <button class="btn btn-danger btn-small remove-story" onclick="removeStory(${i})">✕ Hapus</button>
-        <div class="row">
-          ${inp('Tahun',`story.${i}.year`,s.year)}
-          ${inp('Judul',`story.${i}.title`,s.title)}
-        </div>
-        ${inp('Cerita',`story.${i}.text`,s.text,{textarea:true})}
-      </div>`).join('')}
-    <button class="btn btn-secondary" onclick="addStory()">➕ Tambah Cerita</button>
+/* ============ BUKU TAMU / RSVP ============ */
+function renderGuestbook(){
+  const g = content.guestbook || {};
+  return `
+  <div class="panel"><h2>📖 Buku Tamu &amp; RSVP <span class="sub">Konfirmasi Kehadiran</span></h2>
+    <div class="note">
+      💡 <b>Cara menghubungkan Google Sheet (gratis &amp; permanen):</b><br>
+      1. Buat Google Sheet baru → menu <b>Extensions → Apps Script</b><br>
+      2. Paste kode Apps Script di bawah → <b>Deploy → New deployment → Web app</b><br>
+      3. Execute as: <b>Me</b> · Who has access: <b>Anyone</b><br>
+      4. Copy URL <code>https://script.google.com/macros/s/.../exec</code> → paste ke field di bawah.<br>
+      5. Kosongkan URL jika masih ingin mode demo (tersimpan di browser tamu).
+    </div>
+
+    ${inp('Google Apps Script Web App URL','guestbook.apiUrl',g.apiUrl)}
+    ${inp('Nomor WhatsApp Konfirmasi (format 62xxx)','guestbook.whatsapp',g.whatsapp)}
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn btn-secondary" onclick="loadGuestbookPreview()">🔄 Cek Data Tamu</button>
+      ${g.apiUrl ? `<a class="btn btn-secondary" href="${esc(g.apiUrl)}" target="_blank" rel="noopener">🔗 Buka URL API</a>` : ''}
+    </div>
+
+    <div id="gbAdminPreview" style="margin-top:20px"></div>
+  </div>
+
+  <div class="panel"><h2>📋 Kode Google Apps Script</h2>
+    <div class="note">Copy kode di bawah ini ke editor Apps Script (Extensions → Apps Script di Google Sheet Anda), lalu Deploy sebagai Web App.</div>
+    <div class="code-box">const SHEET_NAME = 'BukuTamu';
+
+function doGet(e) {
+  const sheet = getSheet_();
+  const data = sheet.getDataRange().getValues();
+  const headers = data.shift() || [];
+  const rows = data.map(r => ({
+    time: r[0],
+    name: r[1],
+    attendance: r[2],
+    guests: r[3],
+    message: r[4]
+  })).reverse();
+  return json_({ ok: true, data: rows });
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+    const sheet = getSheet_();
+    const now = new Date();
+    sheet.appendRow([
+      Utilities.formatDate(now, 'Asia/Jakarta', 'yyyy-MM-dd HH:mm'),
+      String(body.name || '').slice(0, 80),
+      body.attendance === 'hadir' ? 'Hadir' : 'Tidak Hadir',
+      Number(body.guests || 1),
+      String(body.message || '').slice(0, 500)
+    ]);
+    return json_({ ok: true });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  }
+}
+
+function getSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(['Tanggal', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan']);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(['Tanggal', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan']);
+  }
+  return sheet;
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</div>
   </div>`;
 }
-window.addStory = function(){
-  content.story = content.story || [];
-  content.story.push({year:'2026',title:'Cerita Baru',text:''});
-  markDirty(); renderTab();
-};
-window.removeStory = function(i){
-  if(!confirm('Hapus cerita ini?')) return;
-  content.story.splice(i,1); markDirty(); renderTab();
+
+window.loadGuestbookPreview = async function(){
+  const el = document.getElementById('gbAdminPreview');
+  if(!el) return;
+  const url = (content.guestbook?.apiUrl || '').trim();
+  if(!url){
+    el.innerHTML = '<p style="color:#991b1b;font-size:13px">URL Google Apps Script belum diisi. Isi dulu di atas lalu klik Cek Data Tamu.</p>';
+    return;
+  }
+  el.innerHTML = '<p style="font-size:13px;color:#666">Memuat data tamu...</p>';
+  try{
+    const res = await fetch(url + (url.includes('?')?'&':'?') + 't=' + Date.now());
+    const json = await res.json();
+    if(!json.ok) throw new Error(json.error || 'Gagal memuat');
+    const rows = json.data || [];
+    const hadir = rows.filter(r=>String(r.attendance).includes('Hadir'));
+    const tidak = rows.filter(r=>!String(r.attendance).includes('Hadir'));
+    el.innerHTML = `
+      <div class="gb-preview">
+        <div class="gb-stat" style="background:#f3f4f6;color:#1d1d1f"><div class="n">${rows.length}</div><div class="l">Total</div></div>
+        <div class="gb-stat" style="background:#d1fae5;color:#065f46"><div class="n">${hadir.length}</div><div class="l">Hadir</div></div>
+        <div class="gb-stat" style="background:#fee2e2;color:#991b1b"><div class="n">${tidak.length}</div><div class="l">Tidak Hadir</div></div>
+      </div>
+      <div class="gb-list">
+        ${rows.map(r=>`
+          <div class="gb-row">
+            <b>${esc(r.name)}</b> ·
+            <span style="color:${String(r.attendance).includes('Hadir')?'#065f46':'#991b1b'};font-weight:600">
+              ${esc(r.attendance)}${String(r.attendance).includes('Hadir')?' ('+esc(r.guests)+' org)':''}
+            </span>
+            <div class="meta">🕒 ${esc(r.time)}</div>
+            ${r.message ? `<div class="msg">"${esc(r.message)}"</div>` : ''}
+          </div>
+        `).join('') || '<p style="padding:14px;color:#666;font-size:13px">Belum ada data tamu.</p>'}
+      </div>`;
+  }catch(e){
+    el.innerHTML = `<p style="color:#991b1b;font-size:13px">Gagal memuat: ${esc(e.message)}</p>`;
+  }
 };
 
 /* ============ GALLERY ============ */
@@ -462,27 +598,6 @@ window.removeGallery = function(i){
   if(!confirm('Hapus foto ini dari gallery?')) return;
   content.gallery.splice(i,1); markDirty(); renderTab();
 };
-
-function renderGuestbook(){
-  const g = content.guestbook || {};
-  return `
-  <div class="panel"><h2>📖 Buku Tamu &amp; RSVP <span class="sub">Konfirmasi Kehadiran</span></h2>
-    <div class="note">
-      💡 <b>Cara menghubungkan Google Sheet:</b><br>
-      1. Buat Google Sheet → Extensions → Apps Script<br>
-      2. Paste kode Apps Script → Deploy sebagai Web App (Anyone)<br>
-      3. Copy URL <code>.../exec</code> dan paste di bawah<br>
-      4. Klik <b>Simpan Perubahan</b>
-    </div>
-    ${inp('Google Apps Script Web App URL','guestbook.apiUrl',g.apiUrl)}
-    ${inp('Nomor WhatsApp Konfirmasi (62xxx)','guestbook.whatsapp',g.whatsapp)}
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-      <button class="btn btn-secondary" onclick="loadGuestbookPreview()">🔄 Cek Data Tamu</button>
-      ${g.apiUrl ? `<a class="btn btn-secondary" href="${esc(g.apiUrl)}" target="_blank" rel="noopener">🔗 Buka API / Sheet</a>` : ''}
-    </div>
-    <div id="gbAdminPreview" style="margin-top:20px"></div>
-  </div>`;
-}
 
 /* ============ GIFT ============ */
 function renderGift(){
@@ -537,7 +652,6 @@ window.save = async function(){
   const btn = document.getElementById('saveBtn');
   btn.disabled = true; btn.textContent = '⏳ Menyimpan...';
   try{
-    // Bersihkan flag internal sebelum disimpan
     const toSave = JSON.parse(JSON.stringify(content));
     delete toSave.__isNew;
     await putFile(CFG.contentPath, JSON.stringify(toSave, null, 2), 'Update content via admin panel');
@@ -548,39 +662,6 @@ window.save = async function(){
     showStatus('❌ Gagal: '+e.message, 'error');
   }finally{
     btn.disabled = false; btn.textContent = '💾 Simpan Perubahan';
-  }
-};
-
-window.loadGuestbookPreview = async function(){
-  const el = document.getElementById('gbAdminPreview');
-  if(!el) return;
-  const url = (content.guestbook?.apiUrl || '').trim();
-  if(!url){ el.innerHTML = '<p style="color:#991b1b;font-size:13px">URL Google Apps Script belum diisi.</p>'; return; }
-  el.innerHTML = '<p style="font-size:13px;color:#666">Memuat data tamu...</p>';
-  try{
-    const res = await fetch(url + (url.includes('?')?'&':'?') + 't=' + Date.now());
-    const json = await res.json();
-    if(!json.ok) throw new Error(json.error || 'Gagal');
-    const rows = json.data || [];
-    const hadir = rows.filter(r=>String(r.attendance).includes('Hadir'));
-    const tidak = rows.filter(r=>!String(r.attendance).includes('Hadir'));
-    el.innerHTML = `
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
-        <div style="background:#f9fafb;padding:12px;border-radius:10px;text-align:center"><div style="font-size:22px;font-weight:700">${rows.length}</div><div style="font-size:11px;color:#666">TOTAL</div></div>
-        <div style="background:#d1fae5;padding:12px;border-radius:10px;text-align:center"><div style="font-size:22px;font-weight:700;color:#065f46">${hadir.length}</div><div style="font-size:11px;color:#065f46">HADIR</div></div>
-        <div style="background:#fee2e2;padding:12px;border-radius:10px;text-align:center"><div style="font-size:22px;font-weight:700;color:#991b1b">${tidak.length}</div><div style="font-size:11px;color:#991b1b">TIDAK HADIR</div></div>
-      </div>
-      <div style="max-height:320px;overflow-y:auto;border:1px solid #eee;border-radius:10px">
-        ${rows.map(r=>`
-          <div style="padding:10px 14px;border-bottom:1px solid #f0f0f0;font-size:13px">
-            <b>${esc(r.name)}</b> · <span style="color:${String(r.attendance).includes('Hadir')?'#065f46':'#991b1b'}">${esc(r.attendance)}${String(r.attendance).includes('Hadir')?' ('+esc(r.guests)+' org)':''}</span>
-            <div style="color:#666;font-size:12px">${esc(r.time)}</div>
-            ${r.message ? `<div style="margin-top:4px;color:#333">"${esc(r.message)}"</div>` : ''}
-          </div>
-        `).join('') || '<p style="padding:14px;color:#666;font-size:13px">Belum ada data.</p>'}
-      </div>`;
-  }catch(e){
-    el.innerHTML = `<p style="color:#991b1b;font-size:13px">Gagal memuat: ${esc(e.message)}</p>`;
   }
 };
 
