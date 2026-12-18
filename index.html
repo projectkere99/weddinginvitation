@@ -1,29 +1,236 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Wedding of Monica & Suyano</title>
-  <meta name="description" content="Undangan pernikahan Monica & Suyano — 18 January 2027">
+  <meta name="description" content="Undangan pernikahan Monica & Suyano">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#fdf9f3; --bg-alt:#f7ede0; --white:#fff;
+      --text:#3a2e26; --text-light:#8a7f72;
+      --gold:#d4a554; --gold-dark:#b88a3e; --gold-soft:#ecdcbc;
+      --red:#c1272d; --red-dark:#8b1e24; --red-soft:#f5d8d6;
+      --shadow-sm:0 2px 12px rgba(74,64,54,.06);
+      --shadow:0 6px 24px rgba(74,64,54,.10);
+      --shadow-lg:0 16px 48px rgba(74,64,54,.16);
+      --serif:'Cormorant Garamond',Georgia,serif;
+      --serif-cn:'Noto Serif SC','Songti SC','SimSun',serif;
+      --sans:'Poppins',-apple-system,BlinkMacSystemFont,sans-serif;
+    }
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;font-weight:300}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+    /* LOADER — 囍 berputar */
+    .loader{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s,visibility .6s}
+    .loader.hidden{opacity:0;visibility:hidden}
+    .loader-symbol{font-family:var(--serif-cn);font-size:80px;color:var(--red);animation:pulse 1.4s ease-in-out infinite;user-select:none}
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+
+    /* PROGRESS */
+    .progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red));width:0%;z-index:1000;transition:width .1s}
+
+    /* NAVBAR */
+    .navbar{position:fixed;top:0;left:0;right:0;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;z-index:999;transition:all .3s;background:transparent}
+    .navbar.scrolled{background:rgba(253,249,243,.92);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(74,64,54,.06);padding:12px 32px}
+    .nav-logo{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--text);letter-spacing:1px;display:flex;align-items:center;gap:6px}
+    .nav-logo .xi{font-family:var(--serif-cn);color:var(--red);font-weight:700;font-size:.85em}
+    .nav-menu{display:flex;gap:32px;list-style:none}
+    .nav-menu a{font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text);position:relative;transition:color .3s}
+    .nav-menu a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:var(--red);transition:width .3s}
+    .nav-menu a:hover{color:var(--red)}
+    .nav-menu a:hover::after{width:100%}
+    .nav-toggle{display:none;font-size:24px;color:var(--text)}
+
+    /* HERO */
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:100px 24px 60px}
+    .hero-bg{position:absolute;inset:-80px 0;background:linear-gradient(135deg,#f7ede0 0%,#fdf9f3 50%,#ecdcbc 100%);background-size:cover;background-position:center;z-index:-2;will-change:transform}
+    .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(253,249,243,.88) 0%,rgba(253,249,243,.72) 50%,rgba(253,249,243,.95) 100%)}
+
+    /* 囍 watermark besar di belakang */
+    .hero-symbol{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--serif-cn);font-size:clamp(200px,38vw,460px);color:var(--red);opacity:.05;pointer-events:none;user-select:none;font-weight:700;line-height:1;z-index:0}
+
+    /* Lampion */
+    .lantern{position:absolute;top:0;width:64px;height:150px;z-index:1;transform-origin:top center;filter:drop-shadow(0 6px 12px rgba(139,30,36,.25));pointer-events:none}
+    .lantern-left{left:32px;animation:sway 3.5s ease-in-out infinite}
+    .lantern-right{right:32px;animation:sway 3.5s ease-in-out infinite;animation-delay:-1.75s}
+    @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+    .hero-content{position:relative;z-index:2;max-width:720px}
+    .hero-label{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:24px;opacity:0;animation:fadeUp 1s .3s forwards;display:flex;align-items:center;justify-content:center;gap:10px}
+    .hero-label .dot{font-family:var(--serif-cn);font-size:14px;color:var(--gold)}
+    .hero-title{font-family:var(--serif);font-size:clamp(48px,10vw,96px);font-weight:400;line-height:1.1;color:var(--text);margin-bottom:8px}
+    .hero-amp{font-family:var(--serif-cn);font-size:clamp(40px,7vw,64px);color:var(--red);display:block;margin:6px 0;font-weight:600;opacity:0;animation:fadeUp 1s .6s forwards}
+    .hero-name{display:block;opacity:0;animation:fadeUp 1s forwards}
+    .hero-name.bride{animation-delay:.4s}
+    .hero-name.groom{animation-delay:.8s}
+    .hero-date{margin-top:32px;font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);opacity:0;animation:fadeUp 1s 1.2s forwards}
+    .hero-divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto 0;opacity:0;animation:fadeUp 1s 1.4s forwards}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:var(--red);text-transform:uppercase;opacity:0;animation:fadeInOpacity 1s 1.8s forwards,bounce 2s 2.8s infinite}
+    @keyframes fadeInOpacity{from{opacity:0}to{opacity:1}}
+    @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+    /* COUNTDOWN */
+    .countdown{display:flex;gap:14px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+    .countdown-item{background:rgba(255,255,255,.8);border:1px solid var(--gold-soft);padding:14px 18px;border-radius:12px;min-width:76px;backdrop-filter:blur(4px);opacity:0;animation:fadeUp 1s 1.6s forwards;position:relative}
+    .countdown-item::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:20px;height:2px;background:var(--red);border-radius:0 0 2px 2px}
+    .countdown-item .num{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--red);line-height:1}
+    .countdown-item .lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-top:6px}
+
+    /* SECTIONS */
+    section{padding:100px 24px;position:relative}
+    .section-alt{background:var(--bg-alt)}
+    .section-header{text-align:center;margin-bottom:64px}
+    .section-label{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+    .section-title{font-family:var(--serif);font-size:clamp(36px,6vw,56px);font-weight:400;color:var(--text);line-height:1.2}
+    .section-desc{color:var(--text-light);font-size:15px;max-width:560px;margin:16px auto 0}
+
+    /* Section divider */
+    .section-divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;max-width:260px}
+    .section-divider .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .section-divider .motif{font-family:var(--serif-cn);color:var(--red);font-size:18px;font-weight:600;line-height:1}
+
+    /* QUOTE */
+    .quote{text-align:center;padding:120px 24px;background:var(--white);position:relative}
+    .quote-symbol{font-family:var(--serif-cn);font-size:56px;color:var(--red);margin-bottom:24px;line-height:1;font-weight:700}
+    .quote-text{font-family:var(--serif);font-size:clamp(22px,3vw,32px);font-style:italic;line-height:1.6;color:var(--text);max-width:780px;margin:0 auto 24px}
+    .quote-source{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+
+    /* COUPLE */
+    .couple-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:40px;align-items:center;max-width:900px;margin:0 auto}
+    .couple-card{text-align:center;background:var(--white);padding:44px 28px 36px;border-radius:20px;box-shadow:var(--shadow);transition:transform .4s,box-shadow .4s;position:relative;border:1px solid var(--gold-soft)}
+    .couple-card::before{content:'';position:absolute;inset:6px;border:1px solid rgba(193,39,45,.14);border-radius:14px;pointer-events:none}
+    .couple-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+    .couple-photo{width:160px;height:160px;border-radius:50%;object-fit:cover;margin:0 auto 22px;border:4px solid var(--gold);box-shadow:0 0 0 2px var(--red-soft),0 8px 24px rgba(74,64,54,.15);background:var(--bg-alt)}
+    .couple-name{font-family:var(--serif);font-size:32px;font-weight:500;color:var(--text);margin-bottom:6px}
+    .couple-fullname{font-size:13px;letter-spacing:1px;color:var(--text-light);margin-bottom:16px}
+    .couple-parents{font-size:13px;color:var(--text-light);line-height:1.6}
+    .couple-ig{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:1px;color:var(--red);padding:6px 14px;border:1px solid var(--red-soft);border-radius:20px;transition:all .3s}
+    .couple-ig:hover{background:var(--red);color:#fff;border-color:var(--red)}
+    .couple-amp{font-family:var(--serif-cn);font-size:72px;color:var(--red);text-align:center;font-weight:700;line-height:1}
+
+    /* EVENT */
+    .event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:900px;margin:0 auto}
+    .event-card{background:var(--white);padding:44px 28px 40px;border-radius:20px;text-align:center;box-shadow:var(--shadow);transition:transform .4s,box-shadow .4s;position:relative;overflow:hidden;border:1px solid var(--gold-soft)}
+    .event-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
+    .event-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+    .event-icon{font-size:36px;margin-bottom:16px;width:70px;height:70px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:var(--red-soft);border-radius:50%;border:2px solid var(--red)}
+    .event-title{font-family:var(--serif);font-size:30px;margin-bottom:20px;color:var(--text)}
+    .event-date{font-size:15px;font-weight:500;letter-spacing:2px;color:var(--red);margin-bottom:4px}
+    .event-time{font-size:14px;color:var(--text-light);margin-bottom:20px}
+    .event-venue{font-family:var(--serif);font-size:20px;margin-bottom:6px}
+    .event-address{font-size:13px;color:var(--text-light);margin-bottom:20px;line-height:1.6}
+    .event-map{display:inline-block;padding:10px 24px;background:var(--red);color:#fff;border-radius:24px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;transition:all .3s}
+    .event-map:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 6px 16px rgba(193,39,45,.3)}
+
+    /* STORY */
+    .story-timeline{max-width:780px;margin:0 auto;position:relative}
+    .story-timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--gold) 15%,var(--gold) 85%,transparent);transform:translateX(-50%)}
+    .story-item{display:grid;grid-template-columns:1fr 60px 1fr;gap:24px;align-items:center;margin-bottom:48px}
+    .story-dot{width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--bg-alt);margin:0 auto;box-shadow:0 0 0 4px var(--gold-soft);position:relative;z-index:1;grid-column:2}
+    .story-content{background:var(--white);padding:24px 28px;border-radius:16px;box-shadow:var(--shadow);transition:transform .4s,box-shadow .4s;border-top:3px solid var(--red)}
+    .story-content:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .story-item:nth-child(odd) .story-content{grid-column:1;text-align:right}
+    .story-item:nth-child(even) .story-content{grid-column:3;text-align:left}
+    .story-year{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--red);line-height:1;margin-bottom:6px}
+    .story-title{font-family:var(--serif);font-size:22px;margin-bottom:10px;color:var(--text)}
+    .story-text{font-size:14px;color:var(--text-light);line-height:1.7}
+
+    /* GALLERY — frame gradient gold→red */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+    .gallery-item{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;cursor:zoom-in;box-shadow:var(--shadow-sm);transition:transform .4s,box-shadow .4s;padding:3px;background:linear-gradient(135deg,var(--gold),var(--red-soft) 50%,var(--gold))}
+    .gallery-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;border-radius:13px;display:block;transition:transform .6s}
+    .gallery-item:hover img{transform:scale(1.08)}
+    .gallery-empty{text-align:center;color:var(--text-light);padding:40px;grid-column:1/-1;font-size:14px;font-family:var(--serif-cn)}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;inset:0;background:rgba(20,12,8,.95);display:none;align-items:center;justify-content:center;z-index:10000;padding:20px;opacity:0;transition:opacity .3s}
+    .lightbox.open{display:flex;opacity:1}
+    .lightbox-img{max-width:92vw;max-height:85vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);border:3px solid var(--gold);user-select:none}
+    .lightbox-btn{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(193,39,45,.7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;backdrop-filter:blur(6px);transition:background .2s}
+    .lightbox-btn:hover{background:var(--red)}
+    .lightbox-close{top:20px;right:20px}
+    .lightbox-prev{left:20px;top:50%;transform:translateY(-50%)}
+    .lightbox-next{right:20px;top:50%;transform:translateY(-50%)}
+    .lightbox-caption{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;background:rgba(139,30,36,.8);padding:8px 20px;border-radius:20px;max-width:80vw;text-align:center;border:1px solid var(--gold)}
+
+    /* GIFT */
+    .gift-container{max-width:640px;margin:0 auto;text-align:center}
+    .gift-message{color:var(--text-light);margin-bottom:32px;font-size:15px}
+    .gift-accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:24px}
+    .gift-account{background:var(--white);padding:24px;border-radius:16px;box-shadow:var(--shadow);text-align:left;border-left:4px solid var(--red);position:relative}
+    .gift-bank{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:12px;font-weight:600}
+    .gift-number{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--text);letter-spacing:1px;margin-bottom:6px;user-select:all;cursor:pointer}
+    .gift-name{font-size:13px;color:var(--text-light)}
+    .gift-address{background:var(--white);padding:20px 24px;border-radius:16px;box-shadow:var(--shadow);font-size:14px;color:var(--text-light);line-height:1.7;border:1px solid var(--gold-soft)}
+
+    /* CLOSING */
+    .closing{text-align:center;background:var(--white);padding:120px 24px 100px}
+    .closing-symbol{font-family:var(--serif-cn);font-size:90px;color:var(--red);margin-bottom:32px;line-height:1;font-weight:700}
+    .closing-text{font-family:var(--serif);font-size:clamp(20px,2.5vw,26px);line-height:1.7;max-width:720px;margin:0 auto 40px;color:var(--text);font-style:italic}
+    .closing-names{font-family:var(--serif);font-size:36px;color:var(--text);margin-bottom:8px}
+    .closing-names .xi{font-family:var(--serif-cn);color:var(--red);font-weight:600;margin:0 8px}
+    .closing-blessing{font-family:var(--serif-cn);font-size:22px;color:var(--red);letter-spacing:8px;margin:24px 0 12px;font-weight:600}
+    .closing-thanks{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--text-light);margin-top:32px}
+
+    /* FOOTER */
+    .footer{text-align:center;padding:36px 24px;background:var(--bg-alt);font-size:12px;color:var(--text-light);letter-spacing:1px}
+    .footer .blessing{font-family:var(--serif-cn);font-size:16px;color:var(--red);letter-spacing:6px;margin-bottom:10px;font-weight:600}
+    .footer a{color:var(--red)}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-delay-1{transition-delay:.1s}
+    .reveal-delay-2{transition-delay:.2s}
+    .reveal-delay-3{transition-delay:.3s}
+    .reveal-delay-4{transition-delay:.4s}
+    .reveal-zoom{opacity:0;transform:scale(.92);transition:opacity .8s,transform .8s}
+    .reveal-zoom.visible{opacity:1;transform:scale(1)}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .nav-menu{position:fixed;top:0;right:-100%;width:260px;height:100vh;flex-direction:column;background:var(--white);padding:80px 32px;box-shadow:-4px 0 20px rgba(0,0,0,.1);transition:right .3s;gap:24px;z-index:998}
+      .nav-menu.open{right:0}
+      .nav-toggle{display:block;z-index:1000;position:relative}
+      .navbar{padding:14px 20px}
+      section{padding:70px 20px}
+      .couple-grid{grid-template-columns:1fr;gap:20px}
+      .couple-amp{font-size:48px}
+      .story-timeline::before{left:20px}
+      .story-item{grid-template-columns:40px 1fr;gap:16px}
+      .story-item:nth-child(odd) .story-content,.story-item:nth-child(even) .story-content{grid-column:2;text-align:left}
+      .story-dot{grid-column:1;grid-row:1}
+      .hero-title{font-size:56px}
+      .lightbox-btn{width:40px;height:40px;font-size:18px}
+      .lightbox-prev{left:8px}.lightbox-next{right:8px}
+      .lantern{width:44px;height:100px}
+      .lantern-left{left:8px}
+      .lantern-right{right:8px}
+      .hero-symbol{font-size:clamp(140px,55vw,260px)}
+      .closing-symbol{font-size:64px}
+      .closing-blessing{font-size:18px;letter-spacing:5px}
+    }
+  </style>
 </head>
 <body>
 
-  <!-- LOADER -->
-  <div class="loader" id="loader">
-    <div class="loader-ring"></div>
-  </div>
-
-  <!-- PROGRESS BAR -->
+  <div class="loader" id="loader"><div class="loader-symbol">囍</div></div>
   <div class="progress-bar" id="progressBar"></div>
 
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
-    <a href="#hero" class="nav-logo" id="navLogo">M & S</a>
-    <button class="nav-toggle" id="navToggle">☰</button>
+    <a href="#hero" class="nav-logo">M<span class="xi">囍</span>S</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
     <ul class="nav-menu" id="navMenu">
       <li><a href="#couple">Mempelai</a></li>
       <li><a href="#event">Acara</a></li>
@@ -35,17 +242,57 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="hero-bg" id="heroBg" data-bind-bg="hero.bgImage"></div>
+    <div class="hero-bg" id="heroBg"></div>
+
+    <!-- 囍 watermark -->
+    <div class="hero-symbol" aria-hidden="true">囍</div>
+
+    <!-- Lampion kiri -->
+    <svg class="lantern lantern-left" viewBox="0 0 60 150" aria-hidden="true">
+      <defs>
+        <radialGradient id="lgrad">
+          <stop offset="0%" stop-color="#e8443c"/>
+          <stop offset="70%" stop-color="#c1272d"/>
+          <stop offset="100%" stop-color="#8b1e24"/>
+        </radialGradient>
+      </defs>
+      <line x1="30" y1="0" x2="30" y2="18" stroke="#8b1e24" stroke-width="1.5"/>
+      <rect x="22" y="16" width="16" height="6" rx="1" fill="#d4a554"/>
+      <ellipse cx="30" cy="62" rx="26" ry="38" fill="url(#lgrad)"/>
+      <ellipse cx="30" cy="62" rx="26" ry="38" fill="none" stroke="#d4a554" stroke-width="1"/>
+      <line x1="30" y1="24" x2="30" y2="100" stroke="#8b1e24" stroke-width="1" opacity=".3"/>
+      <line x1="14" y1="30" x2="14" y2="94" stroke="#d4a554" stroke-width=".7" opacity=".5"/>
+      <line x1="46" y1="30" x2="46" y2="94" stroke="#d4a554" stroke-width=".7" opacity=".5"/>
+      <text x="30" y="72" text-anchor="middle" font-size="20" fill="#d4a554" font-family="'Noto Serif SC',serif" font-weight="700">囍</text>
+      <rect x="22" y="100" width="16" height="6" rx="1" fill="#d4a554"/>
+      <line x1="30" y1="106" x2="30" y2="118" stroke="#d4a554" stroke-width="1.5"/>
+      <circle cx="30" cy="122" r="3" fill="#d4a554"/>
+    </svg>
+
+    <!-- Lampion kanan -->
+    <svg class="lantern lantern-right" viewBox="0 0 60 150" aria-hidden="true">
+      <line x1="30" y1="0" x2="30" y2="18" stroke="#8b1e24" stroke-width="1.5"/>
+      <rect x="22" y="16" width="16" height="6" rx="1" fill="#d4a554"/>
+      <ellipse cx="30" cy="62" rx="26" ry="38" fill="url(#lgrad)"/>
+      <ellipse cx="30" cy="62" rx="26" ry="38" fill="none" stroke="#d4a554" stroke-width="1"/>
+      <line x1="30" y1="24" x2="30" y2="100" stroke="#8b1e24" stroke-width="1" opacity=".3"/>
+      <line x1="14" y1="30" x2="14" y2="94" stroke="#d4a554" stroke-width=".7" opacity=".5"/>
+      <line x1="46" y1="30" x2="46" y2="94" stroke="#d4a554" stroke-width=".7" opacity=".5"/>
+      <text x="30" y="72" text-anchor="middle" font-size="20" fill="#d4a554" font-family="'Noto Serif SC',serif" font-weight="700">囍</text>
+      <rect x="22" y="100" width="16" height="6" rx="1" fill="#d4a554"/>
+      <line x1="30" y1="106" x2="30" y2="118" stroke="#d4a554" stroke-width="1.5"/>
+      <circle cx="30" cy="122" r="3" fill="#d4a554"/>
+    </svg>
+
     <div class="hero-content">
-      <div class="hero-label">We Are Getting Married</div>
+      <div class="hero-label"><span class="dot">❖</span> We Are Getting Married <span class="dot">❖</span></div>
       <h1 class="hero-title">
         <span class="hero-name bride" data-bind="hero.bride">Monica</span>
-        <span class="hero-amp">&</span>
+        <span class="hero-amp">囍</span>
         <span class="hero-name groom" data-bind="hero.groom">Suyano</span>
       </h1>
       <div class="hero-date" data-bind="hero.dateText">Sabtu, 25 Desember 2026</div>
       <div class="hero-divider"></div>
-
       <div class="countdown">
         <div class="countdown-item"><div class="num" id="cdDays">0</div><div class="lbl">Hari</div></div>
         <div class="countdown-item"><div class="num" id="cdHours">0</div><div class="lbl">Jam</div></div>
@@ -58,7 +305,8 @@
 
   <!-- QUOTE -->
   <section class="quote">
-    <p class="quote-text reveal" data-bind="quote.text"></p>
+    <div class="quote-symbol reveal">囍</div>
+    <p class="quote-text reveal reveal-delay-1" data-bind="quote.text"></p>
     <div class="quote-source reveal reveal-delay-2" data-bind="quote.source"></div>
   </section>
 
@@ -67,24 +315,25 @@
     <div class="section-header">
       <div class="section-label">The Happy Couple</div>
       <h2 class="section-title reveal">Mempelai</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <span class="line"></span><span class="motif">囍</span><span class="line"></span>
+      </div>
     </div>
     <div class="couple-grid">
       <div class="couple-card reveal">
-        <img class="couple-photo" data-bind-src="couple.bride.photo" alt="Bride" 
-             onerror="this.style.background='var(--accent-soft)';this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext x=%2250%22 y=%2255%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23b8956a%22%3E👰%3C/text%3E%3C/svg%3E'">
+        <img class="couple-photo" id="bridePhoto" alt="Bride">
         <div class="couple-name" data-bind="couple.bride.name">Monica</div>
         <div class="couple-fullname" data-bind="couple.bride.fullName"></div>
         <div class="couple-parents" data-bind="couple.bride.parents"></div>
-        <a class="couple-ig" data-bind="couple.bride.instagram" data-bind-attr="href:https://instagram.com/__TEMP__">@</a>
+        <a class="couple-ig" id="brideIg" target="_blank" rel="noopener">@</a>
       </div>
-      <div class="couple-amp reveal reveal-delay-2">&</div>
+      <div class="couple-amp reveal reveal-delay-2">囍</div>
       <div class="couple-card reveal reveal-delay-3">
-        <img class="couple-photo" data-bind-src="couple.groom.photo" alt="Groom"
-             onerror="this.style.background='var(--accent-soft)';this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext x=%2250%22 y=%2255%22 font-size=%2240%22 text-anchor=%22middle%22 fill=%22%23b8956a%22%3E🤵%3C/text%3E%3C/svg%3E'">
+        <img class="couple-photo" id="groomPhoto" alt="Groom">
         <div class="couple-name" data-bind="couple.groom.name">Suyano</div>
         <div class="couple-fullname" data-bind="couple.groom.fullName"></div>
         <div class="couple-parents" data-bind="couple.groom.parents"></div>
-        <a class="couple-ig" data-bind="couple.groom.instagram">@</a>
+        <a class="couple-ig" id="groomIg" target="_blank" rel="noopener">@</a>
       </div>
     </div>
   </section>
@@ -92,8 +341,11 @@
   <!-- EVENT -->
   <section id="event">
     <div class="section-header">
-      <div class="section-label">When & Where</div>
+      <div class="section-label">When &amp; Where</div>
       <h2 class="section-title reveal">Acara</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <span class="line"></span><span class="motif">囍</span><span class="line"></span>
+      </div>
       <p class="section-desc reveal reveal-delay-1">Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari istimewa kami.</p>
     </div>
     <div class="event-grid">
@@ -104,7 +356,7 @@
         <div class="event-time" data-bind="event.akad.time"></div>
         <div class="event-venue" data-bind="event.akad.venue"></div>
         <div class="event-address" data-bind="event.akad.address"></div>
-        <a class="event-map" data-bind-attr="href:event.akad.mapsUrl" target="_blank" rel="noopener">📍 Lihat Lokasi</a>
+        <a class="event-map" id="akadMap" target="_blank" rel="noopener">📍 Lihat Lokasi</a>
       </div>
       <div class="event-card reveal reveal-delay-2">
         <div class="event-icon">🎉</div>
@@ -113,7 +365,7 @@
         <div class="event-time" data-bind="event.resepsi.time"></div>
         <div class="event-venue" data-bind="event.resepsi.venue"></div>
         <div class="event-address" data-bind="event.resepsi.address"></div>
-        <a class="event-map" data-bind-attr="href:event.resepsi.mapsUrl" target="_blank" rel="noopener">📍 Lihat Lokasi</a>
+        <a class="event-map" id="resepsiMap" target="_blank" rel="noopener">📍 Lihat Lokasi</a>
       </div>
     </div>
   </section>
@@ -123,6 +375,9 @@
     <div class="section-header">
       <div class="section-label">Our Journey</div>
       <h2 class="section-title reveal">Cerita Cinta</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <span class="line"></span><span class="motif">囍</span><span class="line"></span>
+      </div>
     </div>
     <div class="story-timeline" id="storyTimeline"></div>
   </section>
@@ -132,6 +387,9 @@
     <div class="section-header">
       <div class="section-label">Our Moments</div>
       <h2 class="section-title reveal">Galeri</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <span class="line"></span><span class="motif">囍</span><span class="line"></span>
+      </div>
       <p class="section-desc reveal reveal-delay-1">Momen-momen berharga yang kami abadikan.</p>
     </div>
     <div class="gallery-grid" id="galleryGrid"></div>
@@ -142,6 +400,9 @@
     <div class="section-header">
       <div class="section-label">Wedding Gift</div>
       <h2 class="section-title reveal">Tanda Kasih</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <span class="line"></span><span class="motif">囍</span><span class="line"></span>
+      </div>
     </div>
     <div class="gift-container">
       <p class="gift-message reveal" data-bind="gift.message"></p>
@@ -155,18 +416,304 @@
 
   <!-- CLOSING -->
   <section class="closing">
-    <p class="closing-text reveal" data-bind="closing.text"></p>
+    <div class="closing-symbol reveal">囍</div>
+    <p class="closing-text reveal reveal-delay-1" data-bind="closing.text"></p>
     <div class="closing-names reveal reveal-delay-2">
-      <span data-bind="hero.bride"></span> & <span data-bind="hero.groom"></span>
+      <span data-bind="hero.bride"></span><span class="xi">囍</span><span data-bind="hero.groom"></span>
     </div>
-    <div class="closing-thanks reveal reveal-delay-3">Thank You</div>
+    <div class="closing-blessing reveal reveal-delay-3">百年好合</div>
+    <div class="closing-thanks reveal reveal-delay-4">Thank You</div>
   </section>
 
   <!-- FOOTER -->
   <footer class="footer">
+    <div class="blessing">永结同心</div>
     <p>Made with 🤍 · <a href="admin.html">Admin</a></p>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script>
+    /* ===== FALLBACK DATA ===== */
+    const DEFAULT_DATA = {
+      meta:{title:"The Wedding of Monica & Suyano"},
+      hero:{bride:"Monica",groom:"Suyano",tagline:"We are getting married",dateText:"Sabtu, 25 Desember 2026",bgImage:""},
+      quote:{text:"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu mendapat ketenangan dan ketentraman hati.",source:"QS. Ar-Rum: 21"},
+      couple:{
+        bride:{name:"Monica",fullName:"Monica Putri",parents:"Putri dari Bapak X & Ibu Y",instagram:"monica",instagramUrl:"https://instagram.com/monica",photo:""},
+        groom:{name:"Suyano",fullName:"Suyano Pratama",parents:"Putra dari Bapak A & Ibu B",instagram:"suyano",instagramUrl:"https://instagram.com/suyano",photo:""}
+      },
+      event:{
+        akad:{title:"Akad Nikah",date:"Sabtu, 25 Desember 2026",time:"10:00 - 12:00 WIB",venue:"Masjid Al-Ikhlas",address:"Jl. Merdeka No. 1, Jakarta",mapsUrl:"https://maps.google.com"},
+        resepsi:{title:"Resepsi",date:"Sabtu, 25 Desember 2026",time:"13:00 - 16:00 WIB",venue:"Gedung Serbaguna",address:"Jl. Merdeka No. 2, Jakarta",mapsUrl:"https://maps.google.com"}
+      },
+      story:[
+        {year:"2019",title:"Pertama Bertemu",text:"Kami bertemu pertama kali di kampus, tanpa pernah menyangka akan menjadi pasangan."},
+        {year:"2022",title:"Mulai Serius",text:"Setelah 3 tahun berteman, kami memutuskan untuk menjalani hubungan yang lebih serius."},
+        {year:"2025",title:"Lamaran",text:"Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke jenjang pernikahan."}
+      ],
+      gallery:[],
+      gift:{enabled:true,message:"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",accounts:[{bank:"BCA",number:"1234567890",name:"Monica Putri"}],address:"Jl. Merdeka No. 1, Jakarta (a/n Monica)"},
+      closing:{text:"Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."}
+    };
+
+    function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function normalizeUrl(u){if(!u)return'';return u.startsWith('/')?u.slice(1):u;}
+    function getPath(o,p){return p.split('.').reduce((a,k)=>a?.[k],o);}
+    function placeholderAvatar(emoji){
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ecdcbc"/><text x="50" y="62" font-size="42" text-anchor="middle">${emoji}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    }
+
+    let contentData = DEFAULT_DATA;
+
+    async function loadContent(){
+      try{
+        const res = await fetch('data/content.json?t='+Date.now());
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        const json = await res.json();
+        contentData = {...DEFAULT_DATA, ...json};
+        contentData.couple = {...DEFAULT_DATA.couple, ...(json.couple||{})};
+        contentData.couple.bride = {...DEFAULT_DATA.couple.bride, ...(json.couple?.bride||{})};
+        contentData.couple.groom = {...DEFAULT_DATA.couple.groom, ...(json.couple?.groom||{})};
+        contentData.event = {...DEFAULT_DATA.event, ...(json.event||{})};
+        contentData.gift = {...DEFAULT_DATA.gift, ...(json.gift||{})};
+      }catch(e){console.warn('content.json fallback:',e);}
+      bindContent(contentData);
+    }
+
+    function bindContent(data){
+      document.querySelectorAll('[data-bind]').forEach(el=>{
+        const v = getPath(data, el.dataset.bind);
+        if(v!==undefined && v!==null) el.textContent = v;
+      });
+      const heroBg = document.getElementById('heroBg');
+      if(heroBg && data.hero?.bgImage){
+        const url = normalizeUrl(data.hero.bgImage);
+        const t = new Image();
+        t.onload = ()=>{ heroBg.style.backgroundImage = `url('${url}')`; };
+        t.src = url;
+      }
+      setupCouple('bride', data.couple?.bride, '👰');
+      setupCouple('groom', data.couple?.groom, '🤵');
+      const akadMap = document.getElementById('akadMap');
+      if(akadMap && data.event?.akad?.mapsUrl) akadMap.href = data.event.akad.mapsUrl;
+      const resepsiMap = document.getElementById('resepsiMap');
+      if(resepsiMap && data.event?.resepsi?.mapsUrl) resepsiMap.href = data.event.resepsi.mapsUrl;
+      bindStory(data.story||[]);
+      bindGallery(data.gallery||[]);
+      bindGiftAccounts(data.gift?.accounts||[]);
+      if(data.gift && data.gift.enabled===false){
+        const s = document.getElementById('gift');
+        if(s) s.style.display='none';
+      }
+      if(data.meta?.title) document.title = data.meta.title;
+      observeReveals();
+    }
+
+    function setupCouple(who, person, emoji){
+      if(!person) return;
+      const img = document.getElementById(who+'Photo');
+      if(img){
+        const url = normalizeUrl(person.photo);
+        img.onerror = ()=>{ img.onerror=null; img.src = placeholderAvatar(emoji); };
+        img.src = url ? url : placeholderAvatar(emoji);
+      }
+      const ig = document.getElementById(who+'Ig');
+      if(ig){
+        const uname = person.instagram || '';
+        const igUrl = person.instagramUrl || (uname ? 'https://instagram.com/'+uname : '#');
+        ig.href = igUrl;
+        ig.textContent = uname ? '@'+uname : 'Instagram';
+      }
+    }
+
+    function bindStory(stories){
+      const c = document.getElementById('storyTimeline');
+      if(!c) return;
+      if(!stories.length){ c.innerHTML='<p style="text-align:center;color:var(--text-light)">Belum ada cerita.</p>'; return; }
+      c.innerHTML = stories.map(s=>`
+        <div class="story-item reveal">
+          <div class="story-content">
+            <div class="story-year">${escapeHtml(s.year)}</div>
+            <div class="story-title">${escapeHtml(s.title)}</div>
+            <div class="story-text">${escapeHtml(s.text)}</div>
+          </div>
+          <div class="story-dot"></div>
+        </div>
+      `).join('');
+      observeReveals();
+    }
+
+    function bindGallery(photos){
+      const grid = document.getElementById('galleryGrid');
+      if(!grid) return;
+      if(!photos.length){
+        grid.innerHTML = '<div class="gallery-empty">❖ 囍 ❖<br>Foto-foto akan segera hadir</div>';
+        return;
+      }
+      grid.innerHTML = photos.map((p,i)=>`
+        <div class="gallery-item reveal-zoom" data-index="${i}">
+          <img src="${escapeHtml(normalizeUrl(p.url))}" alt="${escapeHtml(p.caption||'')}" loading="lazy">
+        </div>
+      `).join('');
+      observeReveals();
+      initLightbox(photos);
+    }
+
+    function initLightbox(photos){
+      let lb = document.querySelector('.lightbox');
+      if(!lb){
+        lb = document.createElement('div');
+        lb.className='lightbox';
+        lb.innerHTML=`
+          <button class="lightbox-btn lightbox-close" aria-label="Close">✕</button>
+          <button class="lightbox-btn lightbox-prev" aria-label="Prev">‹</button>
+          <img class="lightbox-img" src="" alt="">
+          <button class="lightbox-btn lightbox-next" aria-label="Next">›</button>
+          <div class="lightbox-caption"></div>
+        `;
+        document.body.appendChild(lb);
+      }
+      let current = 0;
+      const imgEl = lb.querySelector('.lightbox-img');
+      const capEl = lb.querySelector('.lightbox-caption');
+      function show(i){
+        current = (i+photos.length)%photos.length;
+        imgEl.src = normalizeUrl(photos[current].url);
+        capEl.textContent = photos[current].caption || '';
+      }
+      function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+      document.querySelectorAll('.gallery-item').forEach(el=>{
+        el.addEventListener('click', ()=>{
+          show(parseInt(el.dataset.index,10));
+          lb.classList.add('open');
+          document.body.style.overflow='hidden';
+        });
+      });
+      lb.querySelector('.lightbox-close').onclick = close;
+      lb.querySelector('.lightbox-prev').onclick = ()=>show(current-1);
+      lb.querySelector('.lightbox-next').onclick = ()=>show(current+1);
+      lb.addEventListener('click', e=>{ if(e.target===lb) close(); });
+      document.addEventListener('keydown', e=>{
+        if(!lb.classList.contains('open')) return;
+        if(e.key==='Escape') close();
+        if(e.key==='ArrowLeft') show(current-1);
+        if(e.key==='ArrowRight') show(current+1);
+      });
+      let tStart=0;
+      lb.addEventListener('touchstart', e=>{tStart=e.touches[0].clientX;},{passive:true});
+      lb.addEventListener('touchend', e=>{
+        const dx = e.changedTouches[0].clientX - tStart;
+        if(Math.abs(dx)>50) show(current + (dx<0?1:-1));
+      });
+    }
+
+    function bindGiftAccounts(accounts){
+      const c = document.getElementById('giftAccounts');
+      if(!c) return;
+      if(!accounts.length){ c.innerHTML=''; return; }
+      c.innerHTML = accounts.map(a=>`
+        <div class="gift-account reveal">
+          <div class="gift-bank">${escapeHtml(a.bank)}</div>
+          <div class="gift-number" title="Klik untuk copy">${escapeHtml(a.number)}</div>
+          <div class="gift-name">a/n ${escapeHtml(a.name)}</div>
+        </div>
+      `).join('');
+      c.querySelectorAll('.gift-number').forEach(el=>{
+        el.addEventListener('click', ()=>{
+          const t = el.textContent.trim();
+          if(navigator.clipboard) navigator.clipboard.writeText(t);
+          const orig = t;
+          el.textContent='✓ Tersalin!';
+          el.style.color='var(--red)';
+          setTimeout(()=>{ el.textContent=orig; el.style.color=''; },1500);
+        });
+      });
+      observeReveals();
+    }
+
+    function observeReveals(){
+      const els = document.querySelectorAll('.reveal:not(.visible), .reveal-zoom:not(.visible)');
+      if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('visible')); return; }
+      const io = new IntersectionObserver(entries=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+        });
+      },{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+      els.forEach(el=>io.observe(el));
+    }
+
+    function updateProgressBar(){
+      const b = document.getElementById('progressBar');
+      if(!b) return;
+      const st = window.scrollY;
+      const dh = document.documentElement.scrollHeight - window.innerHeight;
+      b.style.width = (dh>0?(st/dh)*100:0)+'%';
+    }
+    function updateNavbar(){
+      const n = document.getElementById('navbar');
+      if(!n) return;
+      n.classList.toggle('scrolled', window.scrollY>60);
+    }
+    function updateParallax(){
+      const hb = document.getElementById('heroBg');
+      if(!hb) return;
+      if(window.scrollY < window.innerHeight) hb.style.transform = `translateY(${window.scrollY*0.35}px)`;
+    }
+    let ticking=false;
+    window.addEventListener('scroll', ()=>{
+      if(!ticking){
+        requestAnimationFrame(()=>{
+          updateProgressBar(); updateNavbar(); updateParallax();
+          ticking=false;
+        });
+        ticking=true;
+      }
+    },{passive:true});
+
+    function initCountdown(){
+      const target = new Date('2027-01-18T10:00:00').getTime();
+      const els = {
+        d:document.getElementById('cdDays'),
+        h:document.getElementById('cdHours'),
+        m:document.getElementById('cdMinutes'),
+        s:document.getElementById('cdSeconds')
+      };
+      if(!els.d) return;
+      function tick(){
+        const diff = target - Date.now();
+        if(diff<=0){
+          Object.values(els).forEach(e=>e&&(e.textContent='0'));
+          return;
+        }
+        els.d.textContent = Math.floor(diff/86400000);
+        els.h.textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+        els.m.textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+        els.s.textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+      }
+      tick();
+      setInterval(tick,1000);
+    }
+
+    window.addEventListener('load', ()=>{
+      setTimeout(()=>document.getElementById('loader')?.classList.add('hidden'), 500);
+    });
+
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const toggle = document.getElementById('navToggle');
+      const menu = document.getElementById('navMenu');
+      if(toggle && menu){
+        toggle.addEventListener('click', ()=>menu.classList.toggle('open'));
+        menu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>menu.classList.remove('open')));
+      }
+      initCountdown();
+      observeReveals();
+      loadContent();
+      // Safety fallback: kalau ada error, pastikan elemen reveal tetap muncul
+      setTimeout(()=>{
+        document.querySelectorAll('.reveal:not(.visible), .reveal-zoom:not(.visible)').forEach(e=>e.classList.add('visible'));
+        document.getElementById('loader')?.classList.add('hidden');
+      }, 4000);
+    });
+  </script>
 </body>
 </html>
