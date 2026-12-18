@@ -470,7 +470,7 @@
     <ul class="nav-menu" id="navMenu">
       <li><a href="#couple">Mempelai</a></li>
       <li><a href="#event">Acara</a></li>
-      <li><a href="#story">Cerita</a></li>
+      <li><a href="#guestbook">Buku Tamu</a></li>
       <li><a href="#gallery">Galeri</a></li>
       <li><a href="#gift">Gift</a></li>
     </ul>
@@ -610,10 +610,11 @@
     </div>
   </section>
 
-  <section id="story" class="section-alt">
+    <!-- BUKU TAMU / RSVP -->
+  <section id="guestbook" class="section-alt">
     <div class="section-header">
-      <div class="section-label">Our Journey</div>
-      <h2 class="section-title reveal">Cerita Cinta</h2>
+      <div class="section-label">RSVP &amp; Wishes</div>
+      <h2 class="section-title reveal">Buku Tamu</h2>
       <div class="section-divider reveal reveal-delay-1">
         <span class="line"></span>
         <svg class="xiangyun"><use href="#xiangyun"/></svg>
@@ -621,8 +622,65 @@
         <svg class="xiangyun flipped"><use href="#xiangyun"/></svg>
         <span class="line"></span>
       </div>
+      <p class="section-desc reveal reveal-delay-1">Konfirmasi kehadiran dan tinggalkan doa &amp; ucapan terbaik Anda untuk kami.</p>
     </div>
-    <div class="story-timeline" id="storyTimeline"></div>
+
+    <div class="gb-wrap">
+      <div class="gb-stats reveal">
+        <div class="gb-stat"><div class="n" id="gbStatTotal">0</div><div class="l">Total Ucapan</div></div>
+        <div class="gb-stat"><div class="n" id="gbStatHadir">0</div><div class="l">Hadir</div></div>
+        <div class="gb-stat"><div class="n" id="gbStatTidak">0</div><div class="l">Tidak Hadir</div></div>
+      </div>
+
+      <form class="gb-form-card reveal reveal-delay-1" id="gbForm" novalidate>
+        <div class="gb-field">
+          <label for="gbName">Nama Anda *</label>
+          <input type="text" id="gbName" maxlength="80" placeholder="Contoh: Budi Santoso" required>
+        </div>
+
+        <div class="gb-field">
+          <label>Konfirmasi Kehadiran *</label>
+          <div class="gb-attend">
+            <label class="gb-attend-opt">
+              <input type="radio" name="gbAttendance" value="hadir" checked>
+              <span>🎉 Hadir</span>
+            </label>
+            <label class="gb-attend-opt">
+              <input type="radio" name="gbAttendance" value="tidak">
+              <span>🙏 Tidak Hadir</span>
+            </label>
+          </div>
+          <div class="gb-guests-row show" id="gbGuestsRow">
+            <label style="margin-top:10px">Jumlah Tamu</label>
+            <div class="gb-guests-pills">
+              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="1" checked><span>1</span></label>
+              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="2"><span>2</span></label>
+              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="3"><span>3</span></label>
+              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="4"><span>4</span></label>
+              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="5"><span>5+</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="gb-field">
+          <label for="gbMessage">Ucapan &amp; Doa</label>
+          <textarea id="gbMessage" maxlength="500" placeholder="Tuliskan ucapan terbaik Anda..."></textarea>
+        </div>
+
+        <div class="gb-actions">
+          <button type="submit" class="gb-submit" id="gbSubmitBtn">Kirim Konfirmasi</button>
+          <a class="gb-wa" id="gbWaBtn" href="#" target="_blank" rel="noopener">💬 Kirim via WA</a>
+        </div>
+        <div class="gb-msg" id="gbFormMsg"></div>
+      </form>
+
+      <div class="gb-filters reveal">
+        <button type="button" class="gb-filter active" data-filter="all">Semua</button>
+        <button type="button" class="gb-filter" data-filter="hadir">Hadir</button>
+        <button type="button" class="gb-filter" data-filter="tidak">Tidak Hadir</button>
+      </div>
+      <div class="gb-list reveal" id="gbList"></div>
+    </div>
   </section>
 
     <section id="gallery">
@@ -779,14 +837,17 @@
         bride:{name:"Monica",fullName:"Monica",parents:"Putri Sulung dari Tn. Xie sjeh pao & Ny. Fan a gue",instagram:"monica",instagramUrl:"https://instagram.com/xiemomon",photo:""}
       },
       event:{
-        akad:{title:"Akad Nikah",date:"Sabtu, 25 Desember 2026",time:"10:00 - 12:00 WIB",venue:"Grand Liberty Restaurant (Lt.2)",address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",mapsUrl:"https://maps.google.com"},
-        resepsi:{title:"Resepsi",date:"Sabtu, 25 Desember 2026",time:"13:00 - 16:00 WIB",venue:"Grand Liberty Restaurant (Lt.2)",address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",mapsUrl:"https://maps.google.com"}
+        akad:{title:"Akad Nikah",date:"Senin, 18 January 2027",time:"10:00 - 12:00 WIB",venue:"Grand Liberty Restaurant (Lt.2)",address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",mapsUrl:"https://maps.google.com"},
+        resepsi:{title:"Resepsi",date:"Senin, 18 January 2027",time:"13:00 - 16:00 WIB",venue:"Grand Liberty Restaurant (Lt.2)",address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",mapsUrl:"https://maps.google.com"}
       },
-      story:[
-        {year:"2019",title:"Pertama Bertemu",text:"Kami bertemu pertama kali di kampus, tanpa pernah menyangka akan menjadi pasangan."},
-        {year:"2022",title:"Mulai Serius",text:"Setelah 3 tahun berteman, kami memutuskan untuk menjalani hubungan yang lebih serius."},
-        {year:"2025",title:"Lamaran",text:"Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke jenjang pernikahan."}
-      ],
+      guestbook:{
+        apiUrl:"",
+        whatsapp:"6281234567890",
+        defaultWishes:[
+          {time:"2027-01-15 10:00",name:"Keluarga Tan",attendance:"Hadir",guests:2,message:"Selamat menempuh hidup baru, semoga menjadi keluarga yang sakinah, mawaddah, warahmah. 百年好合!"},
+          {time:"2027-01-16 15:30",name:"Andi & Sarah",attendance:"Tidak Hadir",guests:1,message:"Mohon maaf belum bisa hadir, doa terbaik selalu menyertai kalian."}
+        ]
+      },
       gallery:[],
       gift:{enabled:true,message:"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",accounts:[{bank:"BCA",number:"8305476524",name:"MONICA"}],address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234 (Grand Liberty (Lt.2))"},
       closing:{text:"Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."}
@@ -870,7 +931,7 @@
       const resepsiMap = document.getElementById('resepsiMap');
       if(resepsiMap && data.event?.resepsi?.mapsUrl) resepsiMap.href = data.event.resepsi.mapsUrl;
 
-      bindStory(data.story||[]);
+      initGuestbook(data.guestbook||{});
       bindGallery(data.gallery||[]);
       bindGiftAccounts(data.gift?.accounts||[]);
 
@@ -901,21 +962,207 @@
       }
     }
 
-    function bindStory(stories){
-      const c = document.getElementById('storyTimeline');
-      if(!c) return;
-      if(!stories.length){ c.innerHTML='<p style="text-align:center;color:var(--text-light)">Belum ada cerita.</p>'; return; }
-      c.innerHTML = stories.map(s=>`
-        <div class="story-item reveal">
-          <div class="story-content">
-            <div class="story-year">${escapeHtml(s.year)}</div>
-            <div class="story-title">${escapeHtml(s.title)}</div>
-            <div class="story-text">${escapeHtml(s.text)}</div>
+        /* ============ BUKU TAMU / RSVP ============ */
+    let gbState = { apiUrl:'', whatsapp:'', wishes:[], filter:'all' };
+
+    function initGuestbook(config){
+      gbState.apiUrl = (config.apiUrl || '').trim();
+      gbState.whatsapp = (config.whatsapp || '').replace(/[^0-9]/g, '');
+
+      // Initial data: local cache / default
+      let initial = [];
+      try{
+        const cached = localStorage.getItem('gb_wishes_cache');
+        if(cached) initial = JSON.parse(cached);
+      }catch(e){}
+      if(!initial.length){
+        initial = (config.defaultWishes || []).map(w=>({
+          time: w.time || '', name: w.name || 'Tamu', attendance: w.attendance || 'Hadir',
+          guests: Number(w.guests||1), message: w.message || ''
+        }));
+      }
+      gbState.wishes = initial;
+
+      bindGuestbookForm();
+      renderGuestbookList();
+      if(gbState.apiUrl) fetchGuestbook();
+      updateWhatsappLink();
+    }
+
+    async function fetchGuestbook(){
+      try{
+        const res = await fetch(gbState.apiUrl + (gbState.apiUrl.includes('?')?'&':'?') + 't=' + Date.now());
+        const json = await res.json();
+        if(json && json.ok && Array.isArray(json.data)){
+          gbState.wishes = json.data.map(w=>({
+            time: w.time || '',
+            name: w.name || 'Tamu',
+            attendance: w.attendance || 'Hadir',
+            guests: Number(w.guests||1),
+            message: w.message || ''
+          }));
+          try{ localStorage.setItem('gb_wishes_cache', JSON.stringify(gbState.wishes)); }catch(e){}
+          renderGuestbookList();
+        }
+      }catch(e){ console.warn('Gagal memuat buku tamu:', e); }
+    }
+
+    function bindGuestbookForm(){
+      const form = document.getElementById('gbForm');
+      if(!form || form.dataset.bound) return;
+      form.dataset.bound = '1';
+
+      const radioHadir = form.querySelector('input[name="gbAttendance"][value="hadir"]');
+      const radioTidak = form.querySelector('input[name="gbAttendance"][value="tidak"]');
+      const guestsRow = document.getElementById('gbGuestsRow');
+
+      function toggleGuests(){
+        const isHadir = radioHadir && radioHadir.checked;
+        if(guestsRow) guestsRow.classList.toggle('show', isHadir);
+      }
+      radioHadir?.addEventListener('change', toggleGuests);
+      radioTidak?.addEventListener('change', toggleGuests);
+      toggleGuests();
+
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        const nameEl = document.getElementById('gbName');
+        const msgEl = document.getElementById('gbMessage');
+        const btn = document.getElementById('gbSubmitBtn');
+        const feedback = document.getElementById('gbFormMsg');
+
+        const name = (nameEl.value || '').trim();
+        const message = (msgEl.value || '').trim();
+        const attendance = radioHadir && radioHadir.checked ? 'hadir' : 'tidak';
+        const guestsRadio = form.querySelector('input[name="gbGuests"]:checked');
+        const guests = attendance === 'hadir' ? Number(guestsRadio?.value || 1) : 1;
+
+        if(!name){
+          showGbMsg('Nama wajib diisi ya 😊', 'err');
+          nameEl.focus();
+          return;
+        }
+
+        btn.disabled = true; btn.textContent = '⏳ Mengirim...';
+        const payload = { name, attendance, guests, message };
+
+        try{
+          if(gbState.apiUrl){
+            const res = await fetch(gbState.apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            const json = await res.json();
+            if(!json || !json.ok) throw new Error(json?.error || 'Gagal menyimpan');
+            // reload live list
+            await fetchGuestbook();
+            showGbMsg('✅ Terima kasih! Konfirmasi & ucapan Anda sudah tersimpan.', 'ok');
+          } else {
+            // Demo/local mode (belum konek Google Sheets)
+            const now = new Date();
+            const timeStr = now.getFullYear() + '-' +
+              String(now.getMonth()+1).padStart(2,'0') + '-' +
+              String(now.getDate()).padStart(2,'0') + ' ' +
+              String(now.getHours()).padStart(2,'0') + ':' +
+              String(now.getMinutes()).padStart(2,'0');
+            gbState.wishes.unshift({
+              time: timeStr, name,
+              attendance: attendance === 'hadir' ? 'Hadir' : 'Tidak Hadir',
+              guests, message
+            });
+            try{ localStorage.setItem('gb_wishes_cache', JSON.stringify(gbState.wishes)); }catch(e){}
+            renderGuestbookList();
+            showGbMsg('✅ Tersimpan di perangkat ini (mode demo). Hubungkan Google Sheet di Admin agar tersimpan permanen untuk semua tamu.', 'info');
+          }
+          form.reset();
+          radioHadir.checked = true;
+          toggleGuests();
+          updateWhatsappLink();
+        }catch(err){
+          showGbMsg('❌ Gagal mengirim: ' + err.message, 'err');
+        }finally{
+          btn.disabled = false; btn.textContent = 'Kirim Konfirmasi';
+        }
+      });
+
+      // Filters
+      document.querySelectorAll('.gb-filter').forEach(f=>{
+        f.addEventListener('click', ()=>{
+          document.querySelectorAll('.gb-filter').forEach(x=>x.classList.remove('active'));
+          f.classList.add('active');
+          gbState.filter = f.dataset.filter;
+          renderGuestbookList();
+        });
+      });
+
+      // Realtime WA preview
+      ['gbName','gbMessage'].forEach(id=>{
+        document.getElementById(id)?.addEventListener('input', updateWhatsappLink);
+      });
+      form.querySelectorAll('input[name="gbAttendance"], input[name="gbGuests"]').forEach(r=>{
+        r.addEventListener('change', updateWhatsappLink);
+      });
+    }
+
+    function showGbMsg(text, type){
+      const el = document.getElementById('gbFormMsg');
+      if(!el) return;
+      el.textContent = text;
+      el.className = 'gb-msg show ' + type;
+      if(type === 'ok') setTimeout(()=>el.classList.remove('show'), 5000);
+    }
+
+    function renderGuestbookList(){
+      const list = document.getElementById('gbList');
+      if(!list) return;
+      const all = gbState.wishes || [];
+      const hadir = all.filter(w=>String(w.attendance).toLowerCase().includes('hadir'));
+      const tidak = all.filter(w=>!String(w.attendance).toLowerCase().includes('hadir'));
+
+      document.getElementById('gbStatTotal').textContent = all.length;
+      document.getElementById('gbStatHadir').textContent = hadir.length;
+      document.getElementById('gbStatTidak').textContent = tidak.length;
+
+      let filtered = all;
+      if(gbState.filter === 'hadir') filtered = hadir;
+      if(gbState.filter === 'tidak') filtered = tidak;
+
+      if(!filtered.length){
+        list.innerHTML = '<div class="gb-empty">Belum ada ucapan untuk kategori ini. Jadilah yang pertama! ✨</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(w=>{
+        const isHadir = String(w.attendance).toLowerCase().includes('hadir');
+        const badge = isHadir
+          ? `<span class="gb-badge hadir">Hadir${w.guests>1?' · '+w.guests+' org':''}</span>`
+          : `<span class="gb-badge tidak">Tidak Hadir</span>`;
+        return `
+          <div class="gb-card ${isHadir?'':'away'}">
+            <div class="gb-card-head">
+              <div class="gb-card-name">${escapeHtml(w.name)}</div>
+              ${badge}
+            </div>
+            <div class="gb-card-meta">${w.time ? '🕒 '+escapeHtml(w.time) : ''}</div>
+            ${w.message ? `<div class="gb-card-text">${escapeHtml(w.message)}</div>` : ''}
           </div>
-          <div class="story-dot"></div>
-        </div>
-      `).join('');
-      observeReveals();
+        `;
+      }).join('');
+    }
+
+    function updateWhatsappLink(){
+      const waBtn = document.getElementById('gbWaBtn');
+      if(!waBtn) return;
+      if(!gbState.whatsapp){ waBtn.style.display = 'none'; return; }
+      waBtn.style.display = '';
+      const name = (document.getElementById('gbName')?.value || '').trim() || '[Nama]';
+      const msg = (document.getElementById('gbMessage')?.value || '').trim();
+      const hadir = document.querySelector('input[name="gbAttendance"]:checked')?.value === 'hadir';
+      const guests = document.querySelector('input[name="gbGuests"]:checked')?.value || '1';
+      const status = hadir ? `Hadir (${guests} orang)` : 'Tidak Bisa Hadir';
+      const text = `Halo Suyano & Monica, saya ${name}. Konfirmasi kehadiran: ${status}.${msg ? '\n\nUcapan: ' + msg : ''}`;
+      waBtn.href = `https://wa.me/${gbState.whatsapp}?text=${encodeURIComponent(text)}`;
     }
 
         /* ============ GALLERY SLIDER ============ */
