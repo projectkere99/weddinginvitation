@@ -419,7 +419,7 @@
     <div class="closing-symbol reveal">囍</div>
     <p class="closing-text reveal reveal-delay-1" data-bind="closing.text"></p>
     <div class="closing-names reveal reveal-delay-2">
-      <span data-bind="hero.bride"></span><span class="xi">囍</span><span data-bind="hero.groom"></span>
+      <span data-bind="hero.groom"></span><span class="xi">囍</span><span data-bind="hero.bride"></span>
     </div>
     <div class="closing-blessing reveal reveal-delay-3">百年好合</div>
     <div class="closing-thanks reveal reveal-delay-4">Thank You</div>
@@ -451,7 +451,7 @@
         {year:"2025",title:"Lamaran",text:"Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke jenjang pernikahan."}
       ],
       gallery:[],
-      gift:{enabled:true,message:"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",accounts:[{bank:"BCA",number:"8305476524",name:"MONICA"}],address:"Jl. Merdeka No. 1, Jakarta (a/n Monica)"},
+      gift:{enabled:true,message:"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",accounts:[{bank:"BCA",number:"8305476524",name:"MONICA"}],address:"Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234"},
       closing:{text:"Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."}
     };
 
@@ -472,8 +472,8 @@
         const json = await res.json();
         contentData = {...DEFAULT_DATA, ...json};
         contentData.couple = {...DEFAULT_DATA.couple, ...(json.couple||{})};
-        contentData.couple.bride = {...DEFAULT_DATA.couple.bride, ...(json.couple?.bride||{})};
         contentData.couple.groom = {...DEFAULT_DATA.couple.groom, ...(json.couple?.groom||{})};
+        contentData.couple.bride = {...DEFAULT_DATA.couple.bride, ...(json.couple?.bride||{})};
         contentData.event = {...DEFAULT_DATA.event, ...(json.event||{})};
         contentData.gift = {...DEFAULT_DATA.gift, ...(json.gift||{})};
       }catch(e){console.warn('content.json fallback:',e);}
