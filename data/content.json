@@ -1,8 +1,8 @@
 {
-  "meta": { "title": "The Wedding of Monica & Suyano" },
+  "meta": { "title": "The Wedding of Suyano & Monica" },
   "hero": {
-    "bride": "Monica",
     "groom": "Suyano",
+    "bride": "Monica",
     "tagline": "We are getting married",
     "dateText": "Senin, 18 January 2027",
     "bgImage": "/images/hero-bg.jpg"
@@ -12,18 +12,18 @@
     "source": "QS. Ar-Rum: 21"
   },
   "couple": {
-    "bride": {
-      "name": "Monica",
-      "fullName": "Monica",
-      "parents": "Putri dari Bapak X & Ibu Y",
-      "instagram": "monica",
-      "photo": ""
-    },
     "groom": {
       "name": "Suyano",
       "fullName": "Suyano",
       "parents": "Putra dari Bapak Tony Christian/Kok Thai & Ibu Leviana",
       "instagram": "suyano",
+      "photo": ""
+    },
+    "bride": {
+      "name": "Monica",
+      "fullName": "Monica",
+      "parents": "Putri dari Bapak X & Ibu Y",
+      "instagram": "monica",
       "photo": ""
     }
   },
@@ -32,17 +32,17 @@
       "title": "Akad Nikah",
       "date": "Senin, 18 January 2027",
       "time": "10:00 - 12:00 WIB",
-      "venue": "Masjid Al-Ikhlas",
-      "address": "Jl. Merdeka No. 1, Jakarta",
-      "mapsUrl": "https://maps.google.com/?q=Monas"
+      "venue": "Grand Liberty Restaurant",
+      "address": "Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",
+      "mapsUrl": "https://maps.google.com/?q=Grand Liberty Restaurant"
     },
     "resepsi": {
       "title": "Resepsi",
       "date": "Senin, 18 January 2027",
       "time": "13:00 - 16:00 WIB",
-      "venue": "Gedung Serbaguna",
-      "address": "Jl. Merdeka No. 2, Jakarta",
-      "mapsUrl": "https://maps.google.com/?q=Monas"
+      "venue": "Grand Liberty Restaurant",
+      "address": "Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",
+      "mapsUrl": "https://maps.google.com/?q=Grand Liberty Restaurant"
     }
   },
   "story": [
@@ -57,7 +57,7 @@
     "accounts": [
       { "bank": "BCA", "number": "8305476524", "name": "MONICA" }
     ],
-    "address": "Jl. Merdeka No. 1, Jakarta"
+    "address": "Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234 (Grand Liberty Restaurant)"
   },
   "closing": {
     "text": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."
