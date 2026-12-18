@@ -158,6 +158,13 @@ function blobToBase64(b){
 /* ============ DEFAULT CONTENT ============ */
 const DEFAULT_CONTENT = {
   meta:{title:"The Wedding of Suyano & Monica"},
+        music:{
+        enabled:true,
+        url:"images/music.mp3",
+        title:"Wedding Instrumental",
+        source:"Bensound.com — Love",
+        sourceUrl:"https://www.bensound.com/"
+      },
   hero:{
     bride:"Monica", groom:"Suyano",
     tagline:"We are getting married",
@@ -249,6 +256,7 @@ function render(){
     ['guestbook','📖 Buku Tamu'],
     ['gallery','🖼️ Galeri'],
     ['gift','🎁 Gift'],
+    ['music','🎵 Musik'],
     ['closing','🙏 Closing']
   ];
   app.innerHTML = `
@@ -328,7 +336,7 @@ function renderTab(){
   const m = {
     hero:renderHero, quote:renderQuote, couple:renderCouple,
     event:renderEvent, guestbook:renderGuestbook, gallery:renderGallery,
-    gift:renderGift, closing:renderClosing
+    gift:renderGift, music:renderMusic, closing:renderClosing
   };
   el.innerHTML = m[activeTab]();
 }
@@ -630,6 +638,64 @@ window.addAccount = function(){
 };
 window.removeAccount = function(i){
   content.gift.accounts.splice(i,1); markDirty(); renderTab();
+};
+
+/* ============ MUSIC ============ */
+function renderMusic(){
+  const m = content.music || {};
+  return `
+  <div class="panel"><h2>🎵 Lagu Latar (Background Music)</h2>
+    <div class="note">
+      💡 Upload file <code>.mp3</code> langsung ke folder <code>images/</code> di GitHub (disarankan &lt; 1.5 MB, potong 60–90 detik), lalu isi URL di bawah dengan <code>images/music.mp3</code>.<br>
+      Jika ukuran &lt; 900 KB, bisa juga upload lewat tombol di bawah ini.
+    </div>
+    <div class="form-group">
+      <label><input type="checkbox" ${m.enabled!==false?'checked':''} onchange="updateField('music.enabled',this.checked)"> Aktifkan Musik Latar</label>
+    </div>
+    ${inp('URL File Lagu (MP3)','music.url',m.url)}
+    ${inp('Judul Lagu (opsional)','music.title',m.title)}
+    <div style="margin-top:12px">
+      <input type="file" id="musicFile" accept="audio/*" style="display:none" onchange="handleMusicUpload(this)">
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('musicFile').click()">📤 Upload MP3 (&lt; 900 KB)</button>
+    </div>
+    ${m.url ? `<div style="margin-top:16px">
+      <div style="font-size:12px;color:#666;margin-bottom:6px">Preview:</div>
+      <audio controls src="${esc(previewUrl(m.url))}" style="width:100%;max-width:400px"></audio>
+    </div>` : ''}
+  </div>`;
+}
+
+window.handleMusicUpload = async function(input){
+  const f = input.files && input.files[0];
+  if(!f) return;
+  if(f.size > 900 * 1024){
+    alert('File lebih dari 900 KB. GitHub API membatasi upload lewat panel ke < 1MB. Silakan kompres dulu atau upload manual ke folder images/ lewat GitHub.');
+    input.value = '';
+    return;
+  }
+  const safe = f.name.replace(/[^a-z0-9.]/gi,'-').toLowerCase();
+  const filename = `images/${Date.now()}-${safe}`;
+  showStatus('⏳ Mengupload file musik...', 'info');
+  try{
+    const b64 = await blobToBase64(f);
+    const r = await api(`contents/${filename}`, {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        message:`Upload music ${filename}`,
+        content: b64,
+        branch: CFG.branch
+      })
+    });
+    if(!r.ok) throw new Error(await r.text());
+    content.music = content.music || {};
+    content.music.url = filename;
+    markDirty();
+    renderTab();
+    showStatus('✓ Musik diupload. Klik Simpan Perubahan!', 'success');
+  }catch(e){
+    showStatus('❌ Gagal upload: ' + e.message, 'error');
+  }
 };
 
 /* ============ CLOSING ============ */
