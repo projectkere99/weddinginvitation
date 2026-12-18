@@ -1015,7 +1015,7 @@
   </div>
 
   <!-- BACKGROUND MUSIC + SOURCE -->
-  <audio id="bgMusic" loop preload="metadata"></audio>
+    <audio id="bgMusic" loop preload="auto" playsinline></audio>
   <div class="music-widget" id="musicWidget">
     <button class="music-btn" id="musicBtn" type="button" onclick="toggleMusic()" aria-label="Putar / Jeda Musik" title="Musik">
       <span class="music-disc">♪</span>
@@ -1436,10 +1436,58 @@
       waBtn.href = `https://wa.me/${gbState.whatsapp}?text=${encodeURIComponent(text)}`;
     }
 
-        /* ============ BACKGROUND MUSIC + SOURCE ============ */
-    let musicState = { enabled:false, ready:false, userPaused:false, triedAuto:false };
+    /* ============ BACKGROUND MUSIC + SOURCE ============ */
+    let musicState = {
+      enabled: false,
+      ready: false,
+      userPaused: false,
+      unlocked: false,
+      pendingPlay: false,
+      gestureBound: false
+    };
     let audioEl = null;
     let musicWidgetEl = null;
+
+    function tryPlayMusicFromGesture(e){
+      // Jangan ganggu klik pada tombol musik sendiri
+      if(e && e.target && e.target.closest && e.target.closest('#musicBtn')) return;
+
+      if(musicState.userPaused) return;
+
+      if(!audioEl || !audioEl.src){
+        musicState.pendingPlay = true;
+        return;
+      }
+      if(!musicState.enabled) return;
+      if(!audioEl.paused) return;
+
+      const p = audioEl.play();
+      if(p && typeof p.then === 'function'){
+        p.then(()=>{
+          musicState.unlocked = true;
+          musicState.pendingPlay = false;
+          unbindMusicGestures();
+        }).catch(()=>{
+          // Biarkan listener tetap aktif untuk gesture berikutnya
+        });
+      }
+    }
+
+    function bindMusicGestures(){
+      if(musicState.gestureBound) return;
+      ['pointerdown','click','touchend','keydown'].forEach(evt=>{
+        document.addEventListener(evt, tryPlayMusicFromGesture, { capture:true, passive:true });
+      });
+      musicState.gestureBound = true;
+    }
+
+    function unbindMusicGestures(){
+      if(!musicState.gestureBound) return;
+      ['pointerdown','click','touchend','keydown'].forEach(evt=>{
+        document.removeEventListener(evt, tryPlayMusicFromGesture, true);
+      });
+      musicState.gestureBound = false;
+    }
 
     function initMusic(cfg){
       audioEl = document.getElementById('bgMusic');
@@ -1454,17 +1502,18 @@
 
       if(!enabled || !url){
         musicWidgetEl.classList.add('hidden-ui');
+        unbindMusicGestures();
         return;
       }
 
       const finalUrl = normalizeUrl(url);
       audioEl.src = finalUrl;
+      audioEl.loop = true;
       audioEl.volume = 0.85;
       musicState.enabled = true;
       musicState.ready = true;
       musicState.userPaused = false;
 
-      // Tampilkan sumber lagu di bawah tombol musik
       if(creditEl){
         const srcText = (cfg.source || '').trim();
         const srcUrl = (cfg.sourceUrl || '').trim();
@@ -1480,45 +1529,43 @@
         }
       }
 
-      // Judul tooltip
       if(cfg.title){
         musicBtnEl.title = 'Musik: ' + cfg.title;
       } else if(cfg.source){
         musicBtnEl.title = 'Musik: ' + cfg.source;
       }
 
-      audioEl.addEventListener('error', ()=>{
+      audioEl.onerror = ()=>{
         musicWidgetEl.classList.add('hidden-ui');
-      });
-
-      audioEl.addEventListener('play', ()=>{
-        musicBtnEl.classList.add('playing');
-        if(statusEl) statusEl.textContent = '♫';
-      });
-
-      audioEl.addEventListener('pause', ()=>{
-        musicBtnEl.classList.remove('playing');
-        if(statusEl) statusEl.textContent = '⏸';
-      });
-
-      // Coba autoplay saat interaksi pertama tamu
-      const tryAutoPlay = ()=>{
-        if(!musicState.enabled || musicState.userPaused || audioEl.paused === false) return;
-        if(musicState.triedAuto) return;
-        musicState.triedAuto = true;
-        audioEl.play().catch(()=>{});
+        unbindMusicGestures();
       };
 
-      ['click','touchstart','scroll','keydown'].forEach(evt=>{
-        window.addEventListener(evt, tryAutoPlay, { once:true, passive:true });
-      });
+      audioEl.onplay = ()=>{
+        musicBtnEl.classList.add('playing');
+        if(statusEl) statusEl.textContent = '♫';
+        musicState.unlocked = true;
+        musicState.pendingPlay = false;
+        unbindMusicGestures();
+      };
+
+      audioEl.onpause = ()=>{
+        musicBtnEl.classList.remove('playing');
+        if(statusEl) statusEl.textContent = '⏸';
+      };
+
+      bindMusicGestures();
+
+      if(musicState.pendingPlay){
+        tryPlayMusicFromGesture();
+      }
     }
 
     window.toggleMusic = function(){
       if(!audioEl || !musicState.enabled) return;
       if(audioEl.paused){
         musicState.userPaused = false;
-        audioEl.play().catch(()=>{});
+        const p = audioEl.play();
+        if(p && p.catch) p.catch(()=>{});
       } else {
         musicState.userPaused = true;
         audioEl.pause();
@@ -1896,7 +1943,7 @@
       const lb = ensureLightboxShell();
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
-      galleryAuto.paused = true;
+      galleryAuto.lightboxPaused = true;
 
       const observer = new MutationObserver(()=>{
         if(!lb.classList.contains('open')){
