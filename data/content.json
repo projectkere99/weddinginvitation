@@ -1,0 +1,65 @@
+{
+  "meta": { "title": "The Wedding of Monica & Suyano" },
+  "hero": {
+    "bride": "Monica",
+    "groom": "Suyano",
+    "tagline": "We are getting married",
+    "dateText": "Senin, 18 January 2027",
+    "bgImage": "/images/hero-bg.jpg"
+  },
+  "quote": {
+    "text": "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu mendapat ketenangan dan ketentraman hati.",
+    "source": "QS. Ar-Rum: 21"
+  },
+  "couple": {
+    "bride": {
+      "name": "Monica",
+      "fullName": "Monica",
+      "parents": "Putri dari Bapak X & Ibu Y",
+      "instagram": "monica",
+      "photo": ""
+    },
+    "groom": {
+      "name": "Suyano",
+      "fullName": "Suyano",
+      "parents": "Putra dari Bapak Tony Christian/Kok Thai & Ibu Leviana",
+      "instagram": "suyano",
+      "photo": ""
+    }
+  },
+  "event": {
+    "akad": {
+      "title": "Akad Nikah",
+      "date": "Senin, 18 January 2027",
+      "time": "10:00 - 12:00 WIB",
+      "venue": "Masjid Al-Ikhlas",
+      "address": "Jl. Merdeka No. 1, Jakarta",
+      "mapsUrl": "https://maps.google.com/?q=Monas"
+    },
+    "resepsi": {
+      "title": "Resepsi",
+      "date": "Senin, 18 January 2027",
+      "time": "13:00 - 16:00 WIB",
+      "venue": "Gedung Serbaguna",
+      "address": "Jl. Merdeka No. 2, Jakarta",
+      "mapsUrl": "https://maps.google.com/?q=Monas"
+    }
+  },
+  "story": [
+    { "year": "2019", "title": "Pertama Bertemu", "text": "Kami bertemu pertama kali di kampus, tanpa pernah menyangka akan menjadi pasangan." },
+    { "year": "2022", "title": "Mulai Serius", "text": "Setelah 3 tahun berteman, kami memutuskan untuk menjalani hubungan yang lebih serius." },
+    { "year": "2025", "title": "Lamaran", "text": "Dengan restu kedua keluarga, kami memutuskan untuk melangkah ke jenjang pernikahan." }
+  ],
+  "gallery": [],
+  "gift": {
+    "enabled": true,
+    "message": "Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberi tanda kasih:",
+    "accounts": [
+      { "bank": "BCA", "number": "1234567890", "name": "Monica Putri" }
+    ],
+    "address": "Jl. Merdeka No. 1, Jakarta (a/n Monica)"
+  },
+  "closing": {
+    "text": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu."
+  }
+}
