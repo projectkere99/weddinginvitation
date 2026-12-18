@@ -646,14 +646,18 @@ function renderMusic(){
   return `
   <div class="panel"><h2>🎵 Lagu Latar (Background Music)</h2>
     <div class="note">
-      💡 Upload file <code>.mp3</code> langsung ke folder <code>images/</code> di GitHub (disarankan &lt; 1.5 MB, potong 60–90 detik), lalu isi URL di bawah dengan <code>images/music.mp3</code>.<br>
-      Jika ukuran &lt; 900 KB, bisa juga upload lewat tombol di bawah ini.
+      💡 Upload file <code>.mp3</code> ke folder <code>images/</code> di GitHub (disarankan &lt; 1.5 MB, potong 60–90 detik), lalu isi URL <code>images/music.mp3</code>.<br>
+      Isi kolom <b>Sumber Lagu</b> untuk menghargai kreator/penyedia lagu. Teks ini akan tampil kecil di bawah tombol musik.
     </div>
     <div class="form-group">
       <label><input type="checkbox" ${m.enabled!==false?'checked':''} onchange="updateField('music.enabled',this.checked)"> Aktifkan Musik Latar</label>
     </div>
     ${inp('URL File Lagu (MP3)','music.url',m.url)}
     ${inp('Judul Lagu (opsional)','music.title',m.title)}
+    <div class="row">
+      ${inp('Sumber Lagu (Credit, mis. Bensound.com — Love)','music.source',m.source)}
+      ${inp('Link Sumber Lagu (URL, opsional)','music.sourceUrl',m.sourceUrl)}
+    </div>
     <div style="margin-top:12px">
       <input type="file" id="musicFile" accept="audio/*" style="display:none" onchange="handleMusicUpload(this)">
       <button type="button" class="btn btn-secondary" onclick="document.getElementById('musicFile').click()">📤 Upload MP3 (&lt; 900 KB)</button>
@@ -661,6 +665,7 @@ function renderMusic(){
     ${m.url ? `<div style="margin-top:16px">
       <div style="font-size:12px;color:#666;margin-bottom:6px">Preview:</div>
       <audio controls src="${esc(previewUrl(m.url))}" style="width:100%;max-width:400px"></audio>
+      ${m.source ? `<div style="margin-top:8px;font-size:12px;color:#555">Sumber tampil di website: <b>${esc(m.source)}</b>${m.sourceUrl?` (<a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener">${esc(m.sourceUrl)}</a>)`:''}</div>` : ''}
     </div>` : ''}
   </div>`;
 }
