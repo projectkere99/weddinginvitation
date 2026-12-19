@@ -408,6 +408,7 @@ function renderCouple(){
       ${inp('Instagram URL','couple.groom.instagramUrl',g.instagramUrl)}
     </div>
     ${inp('URL Foto','couple.groom.photo',g.photo)}
+    ${inp('Background Foto Kartu (opsional)','couple.groom.bgImage',g.bgImage)}
     ${g.photo?`<img src="${previewUrl(g.photo)}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;margin-top:8px;border:2px solid #ddd" onerror="this.style.display='none'">`:''}
   </div>
 
@@ -422,6 +423,7 @@ function renderCouple(){
       ${inp('Instagram URL','couple.bride.instagramUrl',b.instagramUrl)}
     </div>
     ${inp('URL Foto','couple.bride.photo',b.photo)}
+    ${inp('Background Foto Kartu (opsional)','couple.bride.bgImage',b.bgImage)}
     ${b.photo?`<img src="${previewUrl(b.photo)}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;margin-top:8px;border:2px solid #ddd" onerror="this.style.display='none'">`:''}
   </div>`;
 }
@@ -439,6 +441,7 @@ function renderEvent(){
     ${inp('Venue',p+'.venue',o.venue)}
     ${inp('Alamat',p+'.address',o.address,{textarea:true})}
     ${inp('Google Maps URL',p+'.mapsUrl',o.mapsUrl)}`;
+    ${inp('Background Foto Kartu (opsional)',p+'.bgImage',o.bgImage)}
   return `
   <div class="panel"><h2>📅 Tea Ceremony</h2>${blk('event.akad',a)}</div>
   <div class="panel"><h2>🎉 Resepsi</h2>${blk('event.resepsi',r)}</div>`;
