@@ -1286,6 +1286,65 @@
         max-width: 92%;
       }
     }
+
+        /* ============================================================
+       CARD PHOTO BACKGROUND — Mempelai & Acara
+       ============================================================ */
+    .couple-card.photo-bg,
+    .event-card.photo-bg{
+      background: #3a2e26;
+      overflow: hidden;
+      isolation: isolate;
+      border-color: var(--gold);
+    }
+
+    .couple-card.photo-bg .card-bg,
+    .event-card.photo-bg .card-bg{
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      filter: saturate(.94) contrast(1.02);
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+
+    .couple-card.photo-bg .card-bg::after,
+    .event-card.photo-bg .card-bg::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+        rgba(253,249,243,.72) 0%,
+        rgba(253,249,243,.82) 45%,
+        rgba(253,249,243,.96) 100%);
+    }
+
+    /* Konten kartu di atas overlay */
+    .couple-card.photo-bg > *:not(.card-bg),
+    .event-card.photo-bg > *:not(.card-bg){
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Border dekoratif (::before) tetap di paling atas */
+    .couple-card.photo-bg::before{
+      z-index: 3;
+      border-color: rgba(212,165,84,.55);
+    }
+    .event-card.photo-bg::before{
+      z-index: 3;
+    }
+
+    /* Variasi: kalau mau foto lebih dominan, turunkan opasitas overlay */
+    .couple-card.photo-bg.strong .card-bg::after,
+    .event-card.photo-bg.strong .card-bg::after{
+      background: linear-gradient(180deg,
+        rgba(253,249,243,.45) 0%,
+        rgba(253,249,243,.58) 45%,
+        rgba(253,249,243,.86) 100%);
+    }
   </style>
 </head>
 <body>
@@ -1871,6 +1930,7 @@
 
       setupFloatPhotos(data);
       initGlobalPageBg(data);
+      initCardBackgrounds(data);
       observeReveals();
     }
 
@@ -3500,6 +3560,48 @@
       document.addEventListener('DOMContentLoaded', initBundleC);
     } else {
       initBundleC();
+    }
+
+        /* ============================================================
+       CARD PHOTO BACKGROUND — Init
+       ============================================================ */
+    function initCardBackgrounds(data){
+      if(!data) return;
+      const heroBg = normalizeUrl(data.hero?.bgImage || '');
+
+      const applyBg = (card, url) => {
+        if(!card || !url) return;
+        card.classList.add('photo-bg');
+        let bg = card.querySelector('.card-bg');
+        if(!bg){
+          bg = document.createElement('div');
+          bg.className = 'card-bg';
+          card.insertBefore(bg, card.firstChild);
+        }
+        bg.style.backgroundImage = `url('${url}')`;
+      };
+
+      // Couple: groom & bride (urutan di DOM: groom card, amp, bride card)
+      const coupleCards = document.querySelectorAll('.couple-grid .couple-card');
+      if(coupleCards[0]){
+        const url = normalizeUrl(data.couple?.groom?.bgImage || data.couple?.groom?.photo || '') || heroBg;
+        applyBg(coupleCards[0], url);
+      }
+      if(coupleCards[1]){
+        const url = normalizeUrl(data.couple?.bride?.bgImage || data.couple?.bride?.photo || '') || heroBg;
+        applyBg(coupleCards[1], url);
+      }
+
+      // Event: akad (tea ceremony) & resepsi
+      const eventCards = document.querySelectorAll('#event .event-card');
+      if(eventCards[0]){
+        const url = normalizeUrl(data.event?.akad?.bgImage || '') || heroBg;
+        applyBg(eventCards[0], url);
+      }
+      if(eventCards[1]){
+        const url = normalizeUrl(data.event?.resepsi?.bgImage || '') || heroBg;
+        applyBg(eventCards[1], url);
+      }
     }
 
     window.addEventListener('load', ()=>{
