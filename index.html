@@ -1345,6 +1345,99 @@
         rgba(253,249,243,.58) 45%,
         rgba(253,249,243,.86) 100%);
     }
+
+        /* ============================================================
+       BUNDLE D — AFTER WEDDING MODE + SKY LANTERNS + PLAYLIST UI
+       ============================================================ */
+
+    /* --- After Wedding Mode --- */
+    body.after-wedding .hero-label{
+      color: var(--gold-dark);
+    }
+    body.after-wedding .hero-name{
+      background: linear-gradient(105deg, var(--red-dark) 0%, var(--red) 40%, #f0cd82 50%, var(--red) 60%, var(--red-dark) 100%);
+      background-size: 250% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .married-badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(139,30,36,.35);
+      position: relative;
+      z-index: 3;
+      animation: fadeUp 1s 1.4s both;
+    }
+    .married-badge .mb-icon{
+      font-family: var(--serif-cn);
+      font-size: 16px;
+      color: var(--gold);
+    }
+    .married-counter{
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      position: relative;
+      z-index: 3;
+      animation: fadeUp 1s 1.6s both;
+    }
+    .married-counter .mc-item{
+      background: rgba(253,249,243,.92);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 20px;
+      min-width: 82px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(74,64,54,.12);
+    }
+    .married-counter .mc-num{
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--red);
+      line-height: 1;
+    }
+    .married-counter .mc-lbl{
+      font-size: 9.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-top: 5px;
+    }
+    body.after-wedding .scroll-hint{display:none}
+
+    /* --- Sky Lanterns Canvas --- */
+    #lanternCanvas{
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 799;
+    }
+    @media (max-width: 640px){
+      #lanternCanvas{opacity: .85}
+    }
+    @media (prefers-reduced-motion: reduce){
+      #lanternCanvas{display: none}
+      .married-badge, .married-counter{animation: none}
+    }
   </style>
 </head>
 <body>
@@ -3602,6 +3695,267 @@
         const url = normalizeUrl(data.event?.resepsi?.bgImage || '') || heroBg;
         applyBg(eventCards[1], url);
       }
+    }
+
+        /* ============================================================
+       BUNDLE D — JS: SKY LANTERNS + AFTER WEDDING MODE
+       ============================================================ */
+    const __motionReducedD = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* --- (4) Floating Sky Lanterns (天灯) --- */
+    function initSkyLanterns(){
+      if(__motionReducedD) return;
+      if(document.getElementById('lanternCanvas')) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.id = 'lanternCanvas';
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+
+      let W = 0, H = 0, running = true;
+      const lanterns = [];
+      let lastScrollY = window.scrollY;
+      let lastSpawnY = window.scrollY;
+
+      function resize(){
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width  = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        canvas.style.width  = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function spawnLantern(){
+        if(lanterns.length >= 7) return;
+        const size = 18 + Math.random() * 14; // 18–32px
+        lanterns.push({
+          x: W * (0.12 + Math.random() * 0.76),
+          y: H + size * 2 + Math.random() * 40,
+          size,
+          vy: 0.55 + Math.random() * 0.55,
+          swayPhase: Math.random() * Math.PI * 2,
+          swayAmp: 0.35 + Math.random() * 0.45,
+          swaySpeed: 0.012 + Math.random() * 0.01,
+          rot: (Math.random() - 0.5) * 0.16,
+          rotSpeed: (Math.random() - 0.5) * 0.004,
+          alpha: 0,
+          targetAlpha: 0.72 + Math.random() * 0.22,
+          fadeIn: true,
+          life: 0
+        });
+      }
+
+      function drawLantern(l){
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.rotate(l.rot);
+        ctx.globalAlpha = l.alpha;
+
+        const s = l.size;
+        // Glow luar
+        const glow = ctx.createRadialGradient(0, 0, s * 0.1, 0, 0, s * 2.1);
+        glow.addColorStop(0, 'rgba(255, 208, 130, 0.45)');
+        glow.addColorStop(0.55, 'rgba(232, 120, 70, 0.16)');
+        glow.addColorStop(1, 'rgba(232, 120, 70, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Badan lampion (kertas krem-emas)
+        const bodyGrad = ctx.createLinearGradient(0, -s * 0.72, 0, s * 0.72);
+        bodyGrad.addColorStop(0, '#ffe9b8');
+        bodyGrad.addColorStop(0.45, '#f5c76f');
+        bodyGrad.addColorStop(0.82, '#df8c42');
+        bodyGrad.addColorStop(1, '#c55a2e');
+
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.48, -s * 0.58);
+        ctx.quadraticCurveTo(-s * 0.62, 0, -s * 0.42, s * 0.58);
+        ctx.lineTo(s * 0.42, s * 0.58);
+        ctx.quadraticCurveTo(s * 0.62, 0, s * 0.48, -s * 0.58);
+        ctx.closePath();
+        ctx.fill();
+
+        // Nyala api di dasar
+        const flame = ctx.createRadialGradient(0, s * 0.42, 1, 0, s * 0.42, s * 0.48);
+        flame.addColorStop(0, 'rgba(255, 252, 220, 0.95)');
+        flame.addColorStop(0.4, 'rgba(255, 190, 80, 0.7)');
+        flame.addColorStop(1, 'rgba(255, 120, 40, 0)');
+        ctx.fillStyle = flame;
+        ctx.beginPath();
+        ctx.arc(0, s * 0.42, s * 0.48, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bingkai emas atas & bawah
+        ctx.strokeStyle = 'rgba(193, 39, 45, 0.75)';
+        ctx.lineWidth = Math.max(1, s * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.44, -s * 0.56);
+        ctx.lineTo(s * 0.44, -s * 0.56);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.40, s * 0.56);
+        ctx.lineTo(s * 0.40, s * 0.56);
+        ctx.stroke();
+
+        // Ikat kecil di bawah
+        ctx.fillStyle = 'rgba(193, 39, 45, 0.7)';
+        ctx.fillRect(-s * 0.06, s * 0.58, s * 0.12, s * 0.22);
+
+        ctx.restore();
+      }
+
+      let lastT = 0;
+      function frame(t){
+        if(!running) return;
+        if(lastT === 0) lastT = t;
+        const dt = Math.min(2.2, (t - lastT) / 16.67);
+        lastT = t;
+
+        ctx.clearRect(0, 0, W, H);
+        for(let i = lanterns.length - 1; i >= 0; i--){
+          const l = lanterns[i];
+          l.life += dt;
+          l.swayPhase += l.swaySpeed * dt;
+          l.x += Math.sin(l.swayPhase) * l.swayAmp * dt;
+          l.y -= l.vy * dt;
+          l.rot += l.rotSpeed * dt;
+
+          if(l.fadeIn){
+            l.alpha += 0.018 * dt;
+            if(l.alpha >= l.targetAlpha){
+              l.alpha = l.targetAlpha;
+              l.fadeIn = false;
+            }
+          }
+
+          // Mulai memudar saat mendekati atas layar
+          if(l.y < H * 0.28){
+            l.alpha -= 0.008 * dt;
+          }
+
+          if(l.y < -l.size * 2.5 || l.alpha <= 0.01){
+            lanterns.splice(i, 1);
+            continue;
+          }
+          drawLantern(l);
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+
+      // Spawn saat user scroll turun (tidak saat idle)
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const dy = y - lastScrollY;
+        lastScrollY = y;
+
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const inRange = y > window.innerHeight * 0.35 && y < docH - window.innerHeight * 0.35;
+
+        if(inRange && Math.abs(y - lastSpawnY) > 160){
+          lastSpawnY = y;
+          if(dy > 40){ // hanya saat scroll ke bawah
+            spawnLantern();
+            if(Math.random() < 0.45) spawnLantern();
+          }
+        }
+      }, {passive:true});
+
+      document.addEventListener('visibilitychange', () => {
+        if(document.hidden){
+          running = false;
+        } else if(!running){
+          running = true;
+          lastT = 0;
+          requestAnimationFrame(frame);
+        }
+      });
+    }
+
+    /* --- (3) After Wedding Mode --- */
+    function initAfterWeddingMode(){
+      // Tanggal target dari event atau fallback
+      let targetMs = new Date('2027-01-18T12:00:00+07:00').getTime();
+      try{
+        const dateText = contentData?.event?.akad?.date || contentData?.hero?.dateText || '';
+        if(typeof parseIdDate === 'function'){
+          const d = parseIdDate(dateText, '12:00');
+          if(d && !isNaN(d.getTime())) targetMs = d.getTime() + 4 * 60 * 60 * 1000; // +4 jam setelah akad = selesai acara
+        }
+      }catch(e){}
+
+      if(Date.now() < targetMs) return;
+      document.body.classList.add('after-wedding');
+
+      // 1) Ubah label hero
+      const heroLabel = document.querySelector('.hero-label');
+      if(heroLabel){
+        heroLabel.innerHTML = '<span class="dot">❖</span> We Are Married <span class="dot">❖</span>';
+      }
+
+      // 2) Tambahkan badge "We Are Married"
+      const heroDivider = document.querySelector('.hero-divider');
+      const heroContent = document.querySelector('.hero-content');
+      if(heroContent && !document.querySelector('.married-badge')){
+        const badge = document.createElement('div');
+        badge.className = 'married-badge';
+        const bride = contentData?.hero?.bride || 'Monica';
+        const groom = contentData?.hero?.groom || 'Suyano';
+        badge.innerHTML = `<span class="mb-icon">囍</span><span>${escapeHtml(groom)} &amp; ${escapeHtml(bride)} — Married</span><span class="mb-icon">囍</span>`;
+        if(heroDivider) heroDivider.parentNode.insertBefore(badge, heroDivider.nextSibling);
+        else heroContent.appendChild(badge);
+      }
+
+      // 3) Ganti countdown jadi "Married X Days"
+      const countdown = document.querySelector('.countdown');
+      if(countdown && !countdown.dataset.afterWedding){
+        countdown.dataset.afterWedding = '1';
+        countdown.innerHTML = `
+          <div class="married-counter" id="marriedCounter">
+            <div class="mc-item"><div class="mc-num" id="mcDays">0</div><div class="mc-lbl">Hari</div></div>
+            <div class="mc-item"><div class="mc-num" id="mcMonths">0</div><div class="mc-lbl">Bulan</div></div>
+            <div class="mc-item"><div class="mc-num" id="mcYears">0</div><div class="mc-lbl">Tahun</div></div>
+          </div>`;
+
+        function updateMarriedCounter(){
+          const now = new Date();
+          const start = new Date(targetMs);
+          const diffDays = Math.max(0, Math.floor((now - start) / 86400000));
+          const years = Math.floor(diffDays / 365);
+          const months = Math.floor((diffDays % 365) / 30);
+          const days = diffDays % 30;
+          const elD = document.getElementById('mcDays');
+          const elM = document.getElementById('mcMonths');
+          const elY = document.getElementById('mcYears');
+          if(elD) elD.textContent = days;
+          if(elM) elM.textContent = months;
+          if(elY) elY.textContent = years;
+        }
+        updateMarriedCounter();
+        setInterval(updateMarriedCounter, 60000);
+      }
+
+      // 4) Ubah gate label jika ada
+      const gateLabel = document.querySelector('.gate-label');
+      if(gateLabel) gateLabel.textContent = 'The Marriage Of';
+    }
+
+    function initBundleD(){
+      initSkyLanterns();
+      initAfterWeddingMode();
+    }
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', initBundleD);
+    } else {
+      initBundleD();
     }
 
     window.addEventListener('load', ()=>{
