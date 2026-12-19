@@ -1200,6 +1200,20 @@
     @media(max-width:640px){
       .hari-h-banner{font-size:13px;padding:10px 18px;top:72px}
     }
+
+        /* --- Primary Event Action --- */
+    .ev-btn.primary{
+      background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);
+      color:#fff;border-color:var(--red);
+      box-shadow:0 4px 14px rgba(193,39,45,.28);
+    }
+    .ev-btn.primary:hover{
+      background:var(--red-dark);
+      border-color:var(--red-dark);
+      transform:translateY(-1px);
+      box-shadow:0 8px 20px rgba(193,39,45,.4);
+    }
+    .ev-btn.primary .ev-i{filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))}
   </style>
 </head>
 <body>
@@ -3277,6 +3291,7 @@
     }
 
     /* --- Event Actions --- */
+        /* --- Event Actions (Revamped: Rute + Copy) --- */
     function initEventActions(){
       const cards = document.querySelectorAll('#event .event-card');
       cards.forEach((card, idx) => {
@@ -3285,60 +3300,40 @@
         const actions = document.createElement('div');
         actions.className = 'event-actions';
         actions.innerHTML = `
-          <button type="button" class="ev-btn" data-act="gcal">
-            <span class="ev-i">📅</span><span>Google Cal</span>
+          <button type="button" class="ev-btn primary" data-act="route">
+            <span class="ev-i">🚗</span><span>Buka Rute</span>
           </button>
           <button type="button" class="ev-btn" data-act="copy">
             <span class="ev-i">📋</span><span>Copy Alamat</span>
-          </button>
-          <button type="button" class="ev-btn" data-act="waze">
-            <span class="ev-i">🚗</span><span>Waze</span>
-          </button>
-          <button type="button" class="ev-btn" data-act="apple">
-            <span class="ev-i">🍎</span><span>Apple Maps</span>
           </button>
         `;
         actions.querySelectorAll('.ev-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const act = btn.dataset.act;
-            if(act === 'gcal') openGoogleCalendar(which, card);
+            if(act === 'route') openMapsRoute(which, card);
             else if(act === 'copy') copyEventAddress(card, btn);
-            else if(act === 'waze') openWaze(which, card);
-            else if(act === 'apple') openAppleMaps(which, card);
           });
         });
         card.appendChild(actions);
       });
     }
 
+    function openMapsRoute(which, card){
+      const venue   = getEventField(card, which, 'venue');
+      const address = getEventField(card, which, 'address');
+      const destination = [venue, address].filter(Boolean).join(', ');
+      if(!destination){
+        alert('Alamat acara belum siap');
+        return;
+      }
+      // Google Maps directions — origin kosong → otomatis pakai lokasi tamu
+      const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+      window.open(url, '_blank');
+    }
+
     function getEventField(card, which, field){
       const el = card.querySelector(`[data-bind="event.${which}.${field}"]`);
       return el ? el.textContent.trim() : '';
-    }
-
-    function openGoogleCalendar(which, card){
-      const dateText = getEventField(card, which, 'date');
-      const timeText = getEventField(card, which, 'time');
-      const venue    = getEventField(card, which, 'venue');
-      const address  = getEventField(card, which, 'address');
-      const title    = getEventField(card, which, 'title') || which;
-      const dt = (typeof parseIdDate === 'function') ? parseIdDate(dateText, timeText) : null;
-      if(!dt){ alert('Tanggal acara belum siap'); return; }
-      const end = new Date(dt.getTime() + 2*60*60*1000);
-      const fmt = d => d.getUTCFullYear()
-        + String(d.getUTCMonth()+1).padStart(2,'0')
-        + String(d.getUTCDate()).padStart(2,'0') + 'T'
-        + String(d.getUTCHours()).padStart(2,'0')
-        + String(d.getUTCMinutes()).padStart(2,'0')
-        + String(d.getUTCSeconds()).padStart(2,'0') + 'Z';
-      const params = new URLSearchParams({
-        action: 'TEMPLATE',
-        text: `${title} — Suyano & Monica`,
-        dates: `${fmt(dt)}/${fmt(end)}`,
-        location: [venue, address].filter(Boolean).join(', '),
-        details: 'Wedding of Suyano & Monica'
-      });
-      window.open(`https://calendar.google.com/calendar/render?${params}`, '_blank');
     }
 
     function copyEventAddress(card, btn){
@@ -3364,20 +3359,6 @@
       document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); } catch(e){}
       ta.remove(); cb();
-    }
-
-    function openWaze(which, card){
-      const venue = getEventField(card, which, 'venue');
-      const address = getEventField(card, which, 'address');
-      const q = encodeURIComponent([venue, address].filter(Boolean).join(', '));
-      window.open(`https://waze.com/ul?q=${q}&navigate=yes`, '_blank');
-    }
-
-    function openAppleMaps(which, card){
-      const venue = getEventField(card, which, 'venue');
-      const address = getEventField(card, which, 'address');
-      const q = encodeURIComponent([venue, address].filter(Boolean).join(', '));
-      window.open(`https://maps.apple.com/?q=${q}`, '_blank');
     }
 
     /* --- Hashtag Copy --- */
