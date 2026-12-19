@@ -1053,6 +1053,153 @@
     @media (prefers-reduced-motion: reduce){
       #pageBg{ transition: none; }
     }
+
+        /* ============================================================
+       BUNDLE C + DRESS CODE + HASHTAG
+       ============================================================ */
+
+    /* --- URL Personalization --- */
+    .gate-guest{
+      display:inline-block;margin-bottom:18px;padding:14px 22px;
+      border-radius:14px;background:rgba(255,255,255,.72);
+      border:1px solid var(--gold-soft);
+      backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+      box-shadow:0 4px 16px rgba(74,64,54,.08);
+    }
+    .gate-guest .gg-to{
+      display:block;font-size:10px;letter-spacing:2px;
+      text-transform:uppercase;color:var(--text-light);margin-bottom:4px;
+    }
+    .gate-guest .gg-name{
+      font-family:var(--serif);font-size:22px;font-weight:600;
+      color:var(--red-dark);line-height:1.2;
+    }
+    .hero-guest{
+      display:inline-block;padding:6px 16px;border-radius:20px;
+      background:rgba(253,249,243,.85);border:1px solid var(--gold-soft);
+      font-size:12px;letter-spacing:2px;text-transform:uppercase;
+      color:var(--red-dark);margin-bottom:14px;
+      backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+      animation:fadeUp 1s .2s both;
+    }
+
+    /* --- Share Button --- */
+    .share-btn{
+      position:fixed;bottom:134px;left:24px;
+      width:52px;height:52px;border-radius:50%;
+      background:radial-gradient(circle at 32% 28%,#f2d28b,var(--gold) 55%,var(--gold-dark));
+      border:2px solid var(--red);
+      box-shadow:0 8px 24px rgba(74,64,54,.28),0 0 0 3px rgba(212,165,84,.25);
+      color:var(--red);display:flex;align-items:center;justify-content:center;
+      cursor:pointer;transition:transform .3s;z-index:950;padding:0;
+    }
+    .share-btn:hover{transform:scale(1.08)}
+    .share-btn:active{transform:scale(.95)}
+    @media(max-width:768px){
+      .share-btn{bottom:96px;left:14px;width:44px;height:44px}
+    }
+
+    /* --- Event Action Grid --- */
+    .event-actions{
+      display:grid;grid-template-columns:repeat(2,1fr);
+      gap:8px;margin-top:14px;position:relative;z-index:1;
+    }
+    .ev-btn{
+      padding:10px 8px;border-radius:14px;
+      background:rgba(253,249,243,.9);border:1px solid var(--gold-soft);
+      color:var(--text);font-family:inherit;
+      font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
+      cursor:pointer;display:flex;flex-direction:column;
+      align-items:center;gap:4px;transition:all .25s;text-decoration:none;
+    }
+    .ev-btn:hover{
+      background:var(--red);color:#fff;border-color:var(--red);
+      transform:translateY(-1px);box-shadow:0 6px 14px rgba(193,39,45,.25);
+    }
+    .ev-btn .ev-i{font-size:16px;line-height:1}
+    .ev-btn.done{background:#d1fae5;color:#065f46;border-color:#065f46}
+
+    /* --- Dress Code --- */
+    .dresscode-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      gap:16px;max-width:780px;margin:0 auto;
+    }
+    .dc-color{
+      background:var(--white);border:1px solid var(--gold-soft);
+      border-radius:16px;padding:16px 14px;text-align:center;
+      box-shadow:var(--shadow-sm);transition:transform .3s,box-shadow .3s;
+      position:relative;overflow:hidden;
+    }
+    .dc-color::before{
+      content:'';position:absolute;top:0;left:0;right:0;
+      height:4px;background:var(--c);
+    }
+    .dc-color:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .dc-swatch{
+      width:72px;height:72px;border-radius:50%;
+      background:var(--c);margin:6px auto 12px;
+      border:3px solid var(--white);
+      box-shadow:0 0 0 2px var(--gold-soft),0 6px 18px rgba(74,64,54,.18);
+    }
+    .dc-name{
+      font-family:var(--serif);font-size:17px;font-weight:600;
+      color:var(--text);margin-bottom:3px;
+    }
+    .dc-hex{
+      font-family:'SF Mono',Consolas,monospace;font-size:10.5px;
+      letter-spacing:1px;color:var(--text-light);
+    }
+
+    /* --- Wedding Hashtag --- */
+    .hashtag-wrap{text-align:center;max-width:640px;margin:0 auto}
+    .hashtag-big{
+      font-family:var(--serif);font-size:clamp(28px,5vw,44px);
+      font-weight:600;color:var(--red);letter-spacing:1px;
+      margin-bottom:20px;padding:18px 30px;
+      background:var(--white);border:1px solid var(--gold-soft);
+      border-radius:20px;box-shadow:var(--shadow);
+      display:inline-block;position:relative;overflow:hidden;
+    }
+    .hashtag-big::before{
+      content:'';position:absolute;top:0;left:0;right:0;
+      height:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red));
+    }
+    .hashtag-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .ht-btn{
+      padding:11px 22px;border-radius:24px;font-family:inherit;
+      font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+      cursor:pointer;transition:all .3s;display:inline-flex;
+      align-items:center;gap:6px;text-decoration:none;
+      border:1.5px solid var(--red);background:var(--white);color:var(--red);
+    }
+    .ht-btn:hover{
+      background:var(--red);color:#fff;transform:translateY(-2px);
+      box-shadow:0 6px 16px rgba(193,39,45,.3);
+    }
+    .ht-btn.ig{
+      background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);
+      color:#fff;border-color:transparent;
+    }
+    .ht-btn.ig:hover{background:linear-gradient(135deg,#e07420,#c31e6c,#6e2699)}
+    .ht-btn.done{background:#d1fae5;color:#065f46;border-color:#065f46}
+
+    /* --- Hari H Banner --- */
+    .hari-h-banner{
+      position:fixed;top:84px;left:50%;
+      transform:translateX(-50%) translateY(-20px);
+      padding:12px 24px;
+      background:linear-gradient(135deg,var(--red),var(--red-dark));
+      color:#fff;font-family:var(--serif);font-size:15px;font-weight:600;
+      letter-spacing:1px;border-radius:30px;border:2px solid var(--gold);
+      box-shadow:0 10px 28px rgba(139,30,36,.4);
+      opacity:0;transition:opacity .5s,transform .5s;
+      z-index:9500;white-space:nowrap;max-width:90vw;
+      overflow:hidden;text-overflow:ellipsis;
+    }
+    .hari-h-banner.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(max-width:640px){
+      .hari-h-banner{font-size:13px;padding:10px 18px;top:72px}
+    }
   </style>
 </head>
 <body>
@@ -1244,6 +1391,44 @@
     </div>
   </section>
 
+      <!-- DRESS CODE -->
+  <section id="dresscode" class="section-alt">
+    <div class="section-header">
+      <div class="section-label">Dress Code</div>
+      <h2 class="section-title reveal">Kode Berpakaian</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <span class="line"></span>
+        <svg class="xiangyun"><use href="#xiangyun"/></svg>
+        <span class="motif">囍</span>
+        <svg class="xiangyun flipped"><use href="#xiangyun"/></svg>
+        <span class="line"></span>
+      </div>
+      <p class="section-desc reveal reveal-delay-1">Kami akan berbahagia jika Anda hadir dengan nuansa warna berikut:</p>
+    </div>
+    <div class="dresscode-grid reveal reveal-delay-2">
+      <div class="dc-color" style="--c:#c1272d">
+        <div class="dc-swatch"></div>
+        <div class="dc-name">Merah Lacquer</div>
+        <div class="dc-hex">#c1272d</div>
+      </div>
+      <div class="dc-color" style="--c:#d4a554">
+        <div class="dc-swatch"></div>
+        <div class="dc-name">Gold</div>
+        <div class="dc-hex">#d4a554</div>
+      </div>
+      <div class="dc-color" style="--c:#f5e7cf">
+        <div class="dc-swatch"></div>
+        <div class="dc-name">Cream</div>
+        <div class="dc-hex">#f5e7cf</div>
+      </div>
+      <div class="dc-color" style="--c:#8b1e24">
+        <div class="dc-swatch"></div>
+        <div class="dc-name">Maroon</div>
+        <div class="dc-hex">#8b1e24</div>
+      </div>
+    </div>
+  </section>
+  
     <!-- BUKU TAMU / RSVP -->
   <section id="guestbook" class="section-alt">
     <div class="section-header">
@@ -1392,6 +1577,29 @@
     </div>
   </section>
 
+  <!-- HASHTAG -->
+  <section id="hashtag">
+    <div class="section-header">
+      <div class="section-label">Share Your Moments</div>
+      <h2 class="section-title reveal">Wedding Hashtag</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <span class="line"></span>
+        <svg class="xiangyun"><use href="#xiangyun"/></svg>
+        <span class="motif">囍</span>
+        <svg class="xiangyun flipped"><use href="#xiangyun"/></svg>
+        <span class="line"></span>
+      </div>
+      <p class="section-desc reveal reveal-delay-1">Bagikan momen indah Anda di media sosial dengan hashtag:</p>
+    </div>
+    <div class="hashtag-wrap reveal reveal-delay-2">
+      <div class="hashtag-big" id="hashtagBig" data-bind="hashtag">#SuyanoMonicaForever</div>
+      <div class="hashtag-actions">
+        <button type="button" class="ht-btn copy" id="hashtagCopyBtn">📋 Copy Hashtag</button>
+        <a class="ht-btn ig" href="https://www.instagram.com/" target="_blank" rel="noopener">📸 Buka Instagram</a>
+      </div>
+    </div>
+  </section>
+  
   <section class="closing">
     <div class="closing-symbol reveal">囍</div>
     <p class="closing-text reveal reveal-delay-1" data-bind="closing.text"></p>
@@ -3031,6 +3239,251 @@
         document.body.classList.remove('has-page-bg');
       };
       test.src = url;
+    }
+
+        /* ============================================================
+       BUNDLE C + DRESS CODE + HASHTAG — JS
+       ============================================================ */
+
+    /* --- URL Personalization --- */
+    function initUrlPersonalization(){
+      const params = new URLSearchParams(location.search);
+      let name = (params.get('to') || '').trim().slice(0, 60);
+      if(!name){
+        try{ name = sessionStorage.getItem('guestName') || ''; }catch(e){}
+      }
+      if(!name) return;
+      try{ sessionStorage.setItem('guestName', name); }catch(e){}
+
+      // If ?to= di URL → paksa gate cover tampil supaya tamu lihat personalisasi
+      if(params.get('to')){
+        try{ sessionStorage.removeItem('gateOpened'); }catch(e){}
+        const gate = document.getElementById('gateCover');
+        if(gate){
+          gate.classList.remove('hidden');
+          gate.style.display = '';
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      // Personalisasi di Gate Cover
+      const gateLabel = document.querySelector('.gate-label');
+      if(gateLabel && !document.querySelector('.gate-guest')){
+        const guestEl = document.createElement('div');
+        guestEl.className = 'gate-guest';
+        guestEl.innerHTML = `<span class="gg-to">Kepada Yth.</span><span class="gg-name">${escapeHtml(name)}</span>`;
+        gateLabel.parentNode.insertBefore(guestEl, gateLabel);
+      }
+
+      // Personalisasi di Hero
+      const heroLabel = document.querySelector('.hero-label');
+      if(heroLabel && !document.querySelector('.hero-guest')){
+        const guestEl = document.createElement('div');
+        guestEl.className = 'hero-guest';
+        guestEl.textContent = `Dear ${name}`;
+        heroLabel.parentNode.insertBefore(guestEl, heroLabel);
+      }
+    }
+
+    /* --- Share Button --- */
+    function initShareButton(){
+      if(document.querySelector('.share-btn')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'share-btn';
+      btn.setAttribute('aria-label', 'Bagikan undangan');
+      btn.title = 'Bagikan undangan';
+      btn.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`;
+      btn.addEventListener('click', async () => {
+        const data = contentData || {};
+        const groom = data.hero?.groom || 'Suyano';
+        const bride = data.hero?.bride || 'Monica';
+        const dateText = data.hero?.dateText || '';
+        // Strip query supaya penerima buka generik (atau personalisasi sendiri)
+        const shareUrl = location.origin + location.pathname;
+        const title = `Undangan Pernikahan ${groom} & ${bride}`;
+        const text = `Halo! Kami mengundang Anda untuk hadir di pernikahan ${groom} & ${bride}${dateText?' ('+dateText+')':''}. Detail undangan:`;
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url: shareUrl }); return; }
+          catch(err) { /* user cancel / fallback */ }
+        }
+        window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + shareUrl)}`, '_blank');
+      });
+      document.body.appendChild(btn);
+    }
+
+    /* --- Event Actions --- */
+    function initEventActions(){
+      const cards = document.querySelectorAll('#event .event-card');
+      cards.forEach((card, idx) => {
+        if(card.querySelector('.event-actions')) return;
+        const which = idx === 0 ? 'akad' : 'resepsi';
+        const actions = document.createElement('div');
+        actions.className = 'event-actions';
+        actions.innerHTML = `
+          <button type="button" class="ev-btn" data-act="gcal">
+            <span class="ev-i">📅</span><span>Google Cal</span>
+          </button>
+          <button type="button" class="ev-btn" data-act="copy">
+            <span class="ev-i">📋</span><span>Copy Alamat</span>
+          </button>
+          <button type="button" class="ev-btn" data-act="waze">
+            <span class="ev-i">🚗</span><span>Waze</span>
+          </button>
+          <button type="button" class="ev-btn" data-act="apple">
+            <span class="ev-i">🍎</span><span>Apple Maps</span>
+          </button>
+        `;
+        actions.querySelectorAll('.ev-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.act;
+            if(act === 'gcal') openGoogleCalendar(which, card);
+            else if(act === 'copy') copyEventAddress(card, btn);
+            else if(act === 'waze') openWaze(which, card);
+            else if(act === 'apple') openAppleMaps(which, card);
+          });
+        });
+        card.appendChild(actions);
+      });
+    }
+
+    function getEventField(card, which, field){
+      const el = card.querySelector(`[data-bind="event.${which}.${field}"]`);
+      return el ? el.textContent.trim() : '';
+    }
+
+    function openGoogleCalendar(which, card){
+      const dateText = getEventField(card, which, 'date');
+      const timeText = getEventField(card, which, 'time');
+      const venue    = getEventField(card, which, 'venue');
+      const address  = getEventField(card, which, 'address');
+      const title    = getEventField(card, which, 'title') || which;
+      const dt = (typeof parseIdDate === 'function') ? parseIdDate(dateText, timeText) : null;
+      if(!dt){ alert('Tanggal acara belum siap'); return; }
+      const end = new Date(dt.getTime() + 2*60*60*1000);
+      const fmt = d => d.getUTCFullYear()
+        + String(d.getUTCMonth()+1).padStart(2,'0')
+        + String(d.getUTCDate()).padStart(2,'0') + 'T'
+        + String(d.getUTCHours()).padStart(2,'0')
+        + String(d.getUTCMinutes()).padStart(2,'0')
+        + String(d.getUTCSeconds()).padStart(2,'0') + 'Z';
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: `${title} — Suyano & Monica`,
+        dates: `${fmt(dt)}/${fmt(end)}`,
+        location: [venue, address].filter(Boolean).join(', '),
+        details: 'Wedding of Suyano & Monica'
+      });
+      window.open(`https://calendar.google.com/calendar/render?${params}`, '_blank');
+    }
+
+    function copyEventAddress(card, btn){
+      const span = card.querySelector('[data-bind$=".address"]');
+      const addr = span ? span.textContent.trim() : '';
+      if(!addr) return;
+      const orig = btn.innerHTML;
+      const done = () => {
+        btn.innerHTML = '<span class="ev-i">✓</span><span>Tersalin</span>';
+        btn.classList.add('done');
+        setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('done'); }, 1600);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(addr).then(done).catch(() => fallbackCopy(addr, done));
+      } else {
+        fallbackCopy(addr, done);
+      }
+    }
+
+    function fallbackCopy(text, cb){
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      ta.remove(); cb();
+    }
+
+    function openWaze(which, card){
+      const venue = getEventField(card, which, 'venue');
+      const address = getEventField(card, which, 'address');
+      const q = encodeURIComponent([venue, address].filter(Boolean).join(', '));
+      window.open(`https://waze.com/ul?q=${q}&navigate=yes`, '_blank');
+    }
+
+    function openAppleMaps(which, card){
+      const venue = getEventField(card, which, 'venue');
+      const address = getEventField(card, which, 'address');
+      const q = encodeURIComponent([venue, address].filter(Boolean).join(', '));
+      window.open(`https://maps.apple.com/?q=${q}`, '_blank');
+    }
+
+    /* --- Hashtag Copy --- */
+    function initHashtag(){
+      const btn = document.getElementById('hashtagCopyBtn');
+      if(!btn || btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const big = document.getElementById('hashtagBig');
+        const txt = (big?.textContent || '').trim();
+        if(!txt) return;
+        const orig = btn.textContent;
+        const done = () => {
+          btn.textContent = '✓ Tersalin!';
+          btn.classList.add('done');
+          setTimeout(() => { btn.textContent = orig; btn.classList.remove('done'); }, 1600);
+        };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+        } else {
+          fallbackCopy(txt, done);
+        }
+      });
+    }
+
+    /* --- Hari H Celebration --- */
+    function initHariHCelebration(){
+      const target = new Date('2027-01-18T10:00:00').getTime();
+      if(Date.now() < target) return;
+      if(sessionStorage.getItem('hariHCelebrated') === '1') return;
+      sessionStorage.setItem('hariHCelebrated', '1');
+
+      const heroDate = document.querySelector('.hero-date');
+      if(heroDate) heroDate.textContent = 'Hari Ini! 囍 Selamat Datang';
+
+      const banner = document.createElement('div');
+      banner.className = 'hari-h-banner';
+      banner.textContent = '🎉 Selamat Datang di Hari Bahagia Kami 🎉';
+      document.body.appendChild(banner);
+      setTimeout(() => banner.classList.add('show'), 600);
+      setTimeout(() => banner.classList.remove('show'), 9000);
+
+      if(typeof confettiBurst === 'function'){
+        const trigger = (delay, topPct, leftPct) => {
+          setTimeout(() => {
+            const el = document.createElement('div');
+            el.style.cssText = `position:fixed;top:${topPct}%;left:${leftPct}%;width:1px;height:1px;pointer-events:none;z-index:9998`;
+            document.body.appendChild(el);
+            confettiBurst(el);
+            setTimeout(() => el.remove(), 2500);
+          }, delay);
+        };
+        trigger(1200, 40, 50);
+        trigger(3200, 25, 30);
+        trigger(5200, 30, 70);
+      }
+    }
+
+    /* --- Master init Bundle C --- */
+    function initBundleC(){
+      initUrlPersonalization();
+      initShareButton();
+      initEventActions();
+      initHashtag();
+      initHariHCelebration();
+    }
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', initBundleC);
+    } else {
+      initBundleC();
     }
 
     window.addEventListener('load', ()=>{
