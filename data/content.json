@@ -37,7 +37,8 @@
       "time": "09:00 WIB - Selesai",
       "venue": "Kediaman Mempelai Pria & Wanita",
       "address": "Jl. Kol. Yos Sudarso KM.17, Gg. Pribadi No.25A , Pekan Labuhan, \nMedan Labuhan, Medan City, North Sumatra 20252",
-      "mapsUrl": "https://maps.google.com/?q=Gg. Pribadi"
+      "mapsUrl": "https://maps.google.com/?q=Gg. Pribadi",
+      "bgImage": "/images/1797583663977-gallery5.jpeg"
     },
     "resepsi": {
       "title": "Resepsi",
@@ -45,7 +46,8 @@
       "time": "19:00 WIB - Selesai",
       "venue": "Grand Liberty Restaurant (Lt.2 Ballroom)",
       "address": "Jl. KL. Yos Sudarso No.A6, Silalas, Kec. Medan Bar., Kota Medan, Sumatera Utara 20234",
-      "mapsUrl": "https://maps.google.com/?q=Grand Liberty Restaurant"
+      "mapsUrl": "https://maps.google.com/?q=Grand Liberty Restaurant",
+      "bgImage": "/images/1797583622449-gallery.jpeg"
     }
   },
   "story": [
