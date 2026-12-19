@@ -3326,7 +3326,6 @@
         alert('Alamat acara belum siap');
         return;
       }
-      // Google Maps directions — origin kosong → otomatis pakai lokasi tamu
       const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=driving`;
       window.open(url, '_blank');
     }
