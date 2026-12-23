@@ -1438,6 +1438,128 @@
       #lanternCanvas{display: none}
       .married-badge, .married-counter{animation: none}
     }
+
+
+        /* ============================================================
+       GUEST PHOTO SESSION — Sesi Foto Tamu
+       ============================================================ */
+    .gp-wrap{max-width:960px;margin:0 auto}
+    .gp-uploader{
+      background:var(--white);border:1px solid var(--gold-soft);
+      border-radius:20px;padding:28px;box-shadow:var(--shadow);
+      margin-bottom:32px;position:relative;overflow:hidden;
+    }
+    .gp-uploader::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:4px;
+      background:linear-gradient(90deg,var(--red),var(--gold),var(--red));
+    }
+    .gp-row{display:grid;grid-template-columns:1fr;gap:14px}
+    .gp-field label{
+      display:block;font-size:11.5px;font-weight:600;letter-spacing:.5px;
+      text-transform:uppercase;color:var(--text-light);margin-bottom:6px;
+    }
+    .gp-field input[type="text"]{
+      width:100%;padding:12px 14px;border:1px solid var(--gold-soft);
+      border-radius:10px;font-family:inherit;font-size:14px;background:#fffdf9;
+    }
+    .gp-field input[type="text"]:focus{outline:none;border-color:var(--red)}
+    .gp-cam-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .gp-cam-btn{
+      padding:14px 12px;border-radius:14px;
+      border:1.5px dashed var(--gold);
+      background:#fffdf9;color:var(--text);
+      font-family:inherit;font-size:12.5px;font-weight:600;
+      letter-spacing:.6px;text-transform:uppercase;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+      transition:all .25s;
+    }
+    .gp-cam-btn:hover{
+      border-style:solid;border-color:var(--red);
+      background:var(--red-soft);color:var(--red-dark);
+    }
+    .gp-preview-box{
+      display:none;margin-top:16px;text-align:center;
+      padding:14px;border-radius:14px;
+      background:var(--bg-alt);border:1px solid var(--gold-soft);
+    }
+    .gp-preview-box.show{display:block}
+    .gp-preview-box img{
+      max-width:100%;max-height:260px;border-radius:10px;
+      margin:0 auto 12px;border:2px solid var(--gold);
+    }
+    .gp-send-btn{
+      padding:12px 28px;border-radius:24px;
+      background:var(--red);color:#fff;
+      border:2px solid var(--gold);
+      font-family:inherit;font-size:12.5px;font-weight:600;
+      letter-spacing:1px;text-transform:uppercase;
+      cursor:pointer;transition:all .3s;
+    }
+    .gp-send-btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+    .gp-send-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+    .gp-cancel-btn{
+      padding:12px 20px;border-radius:24px;
+      background:#fff;color:var(--text-light);
+      border:1px solid var(--gold-soft);
+      font-family:inherit;font-size:12px;font-weight:600;
+      cursor:pointer;margin-left:8px;
+    }
+    .gp-msg{
+      margin-top:12px;padding:10px 14px;border-radius:10px;
+      font-size:13px;display:none;
+    }
+    .gp-msg.show{display:block}
+    .gp-msg.ok{background:#d1fae5;color:#065f46}
+    .gp-msg.err{background:#fee2e2;color:#991b1b}
+    .gp-msg.info{background:#fef3c7;color:#92400e}
+    .gp-meta{
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:8px;margin-top:14px;
+      font-size:11.5px;color:var(--text-light);
+    }
+    .gp-quota{
+      padding:4px 12px;border-radius:14px;
+      background:var(--bg-alt);border:1px solid var(--gold-soft);
+      font-weight:600;color:var(--red-dark);
+    }
+    .gp-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+      gap:12px;
+    }
+    .gp-item{
+      position:relative;aspect-ratio:1;border-radius:14px;
+      overflow:hidden;cursor:zoom-in;
+      border:2px solid var(--gold-soft);
+      background:var(--bg-alt);
+      box-shadow:var(--shadow-sm);
+      transition:transform .3s,box-shadow .3s,border-color .3s;
+    }
+    .gp-item:hover{
+      transform:translateY(-3px);
+      border-color:var(--gold);
+      box-shadow:var(--shadow);
+    }
+    .gp-item img{width:100%;height:100%;object-fit:cover;display:block}
+    .gp-item .gp-by{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:18px 8px 6px;
+      background:linear-gradient(180deg,transparent,rgba(20,12,8,.82));
+      color:#fff;font-size:10.5px;font-weight:500;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .gp-empty{
+      grid-column:1/-1;text-align:center;
+      padding:36px 20px;color:var(--text-light);
+      font-size:13.5px;font-style:italic;
+      background:rgba(255,255,255,.65);
+      border:1px dashed var(--gold-soft);border-radius:16px;
+    }
+    @media (max-width:600px){
+      .gp-uploader{padding:20px 16px}
+      .gp-cam-actions{grid-template-columns:1fr}
+      .gp-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    }
   </style>
 </head>
 <body>
@@ -1744,6 +1866,62 @@
 
     <div class="slider-thumbs-wrap reveal reveal-delay-1">
       <div class="slider-thumbs" id="sliderThumbs"></div>
+    </div>
+  </section>
+
+    <!-- SESI FOTO TAMU -->
+  <section id="guest-photos">
+    <div class="section-header">
+      <div class="section-label">Guest Photo Session</div>
+      <h2 class="section-title reveal">Galeri Tamu</h2>
+      <div class="section-divider reveal reveal-delay-1">
+        <span class="line"></span>
+        <svg class="xiangyun"><use href="#xiangyun"/></svg>
+        <span class="motif">囍</span>
+        <svg class="xiangyun flipped"><use href="#xiangyun"/></svg>
+        <span class="line"></span>
+      </div>
+      <p class="section-desc reveal reveal-delay-1">Abadikan momen Anda di hari bahagia kami dan bagikan ke galeri ini.</p>
+    </div>
+
+    <div class="gp-wrap">
+      <div class="gp-uploader reveal">
+        <div class="gp-row">
+          <div class="gp-field">
+            <label for="gpName">Nama Anda</label>
+            <input type="text" id="gpName" maxlength="60" placeholder="Contoh: Budi Santoso">
+          </div>
+          <div class="gp-cam-actions">
+            <button type="button" class="gp-cam-btn" onclick="document.getElementById('gpCameraInput').click()">
+              📷 Ambil Foto
+            </button>
+            <button type="button" class="gp-cam-btn" onclick="document.getElementById('gpFileInput').click()">
+              🖼️ Pilih dari Galeri
+            </button>
+          </div>
+          <input type="file" id="gpCameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleGuestPhotoPick(this)">
+          <input type="file" id="gpFileInput" accept="image/*" style="display:none" onchange="handleGuestPhotoPick(this)">
+        </div>
+
+        <div class="gp-preview-box" id="gpPreviewBox">
+          <img id="gpPreviewImg" alt="Preview foto">
+          <div>
+            <button type="button" class="gp-send-btn" id="gpSendBtn" onclick="sendGuestPhoto()">📤 Unggah ke Galeri</button>
+            <button type="button" class="gp-cancel-btn" onclick="cancelGuestPhoto()">Batal</button>
+          </div>
+        </div>
+
+        <div class="gp-msg" id="gpMsg"></div>
+
+        <div class="gp-meta">
+          <span>Setiap foto akan tampil di Galeri Tamu di bawah.</span>
+          <span class="gp-quota" id="gpQuota">Sisa jatah: 10 foto</span>
+        </div>
+      </div>
+
+      <div class="gp-grid reveal reveal-delay-1" id="gpGrid">
+        <div class="gp-empty">Memuat foto tamu...</div>
+      </div>
     </div>
   </section>
 
@@ -3956,6 +4134,255 @@
       document.addEventListener('DOMContentLoaded', initBundleD);
     } else {
       initBundleD();
+    }
+
+        /* ============================================================
+       GUEST PHOTO SESSION — Sesi Foto Tamu
+       ============================================================ */
+    const GP_MAX_PER_DEVICE = 10;
+    let gpPendingFile = null;
+    let gpPendingBase64 = null;
+    let gpPendingMime = 'image/jpeg';
+
+    function gpGetApiUrl(){
+      const url = (contentData?.guestbook?.apiUrl || contentData?.guestPhotos?.apiUrl || '').trim();
+      return url;
+    }
+
+    function gpGetUsedCount(){
+      try{
+        return parseInt(localStorage.getItem('gp_upload_count') || '0', 10) || 0;
+      }catch(e){ return 0; }
+    }
+    function gpSetUsedCount(n){
+      try{ localStorage.setItem('gp_upload_count', String(n)); }catch(e){}
+    }
+    function gpUpdateQuotaUI(){
+      const el = document.getElementById('gpQuota');
+      if(!el) return;
+      const used = gpGetUsedCount();
+      const left = Math.max(0, GP_MAX_PER_DEVICE - used);
+      el.textContent = `Sisa jatah: ${left} foto`;
+    }
+
+    function gpShowMsg(text, type){
+      const el = document.getElementById('gpMsg');
+      if(!el) return;
+      el.textContent = text;
+      el.className = 'gp-msg show ' + type;
+      if(type === 'ok' || type === 'err'){
+        setTimeout(()=>el.classList.remove('show'), 5000);
+      }
+    }
+
+    function gpPrefillName(){
+      const input = document.getElementById('gpName');
+      if(!input) return;
+      if(input.value.trim()) return;
+      const fromStorage = sessionStorage.getItem('guestName') || '';
+      if(fromStorage){
+        input.value = fromStorage;
+        return;
+      }
+      const gbName = document.getElementById('gbName');
+      if(gbName && gbName.value.trim()){
+        input.value = gbName.value.trim();
+      }
+    }
+
+    function handleGuestPhotoPick(input){
+      const file = input.files && input.files[0];
+      input.value = '';
+      if(!file) return;
+      if(gpGetUsedCount() >= GP_MAX_PER_DEVICE){
+        gpShowMsg('Jatah foto dari perangkat ini sudah habis. Terima kasih sudah berbagi! 🙏', 'info');
+        return;
+      }
+      if(!file.type || !file.type.startsWith('image/')){
+        gpShowMsg('File harus berupa gambar (JPG/PNG).', 'err');
+        return;
+      }
+      gpPendingFile = file;
+      gpPrefillName();
+
+      resizeGuestPhoto(file, 1280, 0.78).then(b64 => {
+        gpPendingBase64 = b64;
+        gpPendingMime = 'image/jpeg';
+        const box = document.getElementById('gpPreviewBox');
+        const img = document.getElementById('gpPreviewImg');
+        if(img) img.src = b64;
+        if(box) box.classList.add('show');
+        gpShowMsg('Foto siap diunggah. Klik "Unggah ke Galeri".', 'info');
+      }).catch(err => {
+        gpShowMsg('Gagal memproses gambar: ' + err.message, 'err');
+      });
+    }
+
+    function cancelGuestPhoto(){
+      gpPendingFile = null;
+      gpPendingBase64 = null;
+      const box = document.getElementById('gpPreviewBox');
+      if(box) box.classList.remove('show');
+      const msg = document.getElementById('gpMsg');
+      if(msg) msg.classList.remove('show');
+    }
+
+    function resizeGuestPhoto(file, maxDim, quality){
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal baca file'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Gagal load gambar'));
+          img.onload = () => {
+            let { width, height } = img;
+            if(width > height && width > maxDim){ height = Math.round(height * maxDim / width); width = maxDim; }
+            else if(height > maxDim){ width = Math.round(width * maxDim / height); height = maxDim; }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function sendGuestPhoto(){
+      if(!gpPendingBase64){
+        gpShowMsg('Pilih atau ambil foto dulu ya.', 'err');
+        return;
+      }
+      const apiUrl = gpGetApiUrl();
+      if(!apiUrl){
+        gpShowMsg('URL Google Apps Script belum diatur di Admin → Buku Tamu.', 'err');
+        return;
+      }
+      const nameInput = document.getElementById('gpName');
+      const name = (nameInput?.value || '').trim() || sessionStorage.getItem('guestName') || 'Tamu';
+
+      const btn = document.getElementById('gpSendBtn');
+      if(btn){ btn.disabled = true; btn.textContent = '⏳ Mengunggah...'; }
+      gpShowMsg('⏳ Mengunggah foto ke galeri...', 'info');
+
+      try{
+        const payload = {
+          action: 'photo_upload',
+          name,
+          mimeType: gpPendingMime,
+          imageBase64: gpPendingBase64.replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '')
+        };
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
+        });
+        const text = await res.text();
+        if(text.trim().startsWith('<')){
+          throw new Error('Google mengembalikan HTML. Cek Deployment /exec versi baru.');
+        }
+        const json = JSON.parse(text);
+        if(!json || !json.ok) throw new Error(json?.error || 'Gagal upload');
+
+        gpSetUsedCount(gpGetUsedCount() + 1);
+        gpUpdateQuotaUI();
+        cancelGuestPhoto();
+        gpShowMsg('✅ Foto berhasil diunggah! Terima kasih sudah berbagi momen. 🎉', 'ok');
+
+        if(typeof showSealStamp === 'function') showSealStamp();
+        if(typeof confettiBurst === 'function' && btn) confettiBurst(btn);
+
+        fetchGuestPhotos();
+      }catch(err){
+        gpShowMsg('❌ Gagal mengunggah: ' + err.message, 'err');
+      }finally{
+        if(btn){ btn.disabled = false; btn.textContent = '📤 Unggah ke Galeri'; }
+      }
+    }
+
+    let gpPhotosCache = [];
+
+    async function fetchGuestPhotos(){
+      const grid = document.getElementById('gpGrid');
+      if(!grid) return;
+      const apiUrl = gpGetApiUrl();
+      if(!apiUrl){
+        grid.innerHTML = '<div class="gp-empty">Galeri tamu akan aktif setelah URL Google Apps Script diisi di Admin → Buku Tamu.</div>';
+        return;
+      }
+      try{
+        const sep = apiUrl.includes('?') ? '&' : '?';
+        const res = await fetch(apiUrl + sep + 'mode=photos&t=' + Date.now(), { cache:'no-store', redirect:'follow' });
+        const text = await res.text();
+        if(text.trim().startsWith('<')){
+          throw new Error('Respons HTML dari Google');
+        }
+        const json = JSON.parse(text);
+        if(!json || !json.ok) throw new Error(json?.error || 'Gagal memuat foto');
+        gpPhotosCache = json.photos || [];
+        renderGuestPhotos();
+      }catch(err){
+        console.warn('Guest photos error:', err);
+        if(!gpPhotosCache.length){
+          grid.innerHTML = '<div class="gp-empty">Belum ada foto tamu. Jadilah yang pertama mengambil foto! 📸</div>';
+        }
+      }
+    }
+
+    function renderGuestPhotos(){
+      const grid = document.getElementById('gpGrid');
+      if(!grid) return;
+      const list = gpPhotosCache || [];
+      if(!list.length){
+        grid.innerHTML = '<div class="gp-empty">Belum ada foto tamu. Jadilah yang pertama mengambil foto! 📸</div>';
+        return;
+      }
+      grid.innerHTML = list.map((p, i) => `
+        <div class="gp-item" data-index="${i}" onclick="openGuestPhoto(${i})">
+          <img src="${escapeHtml(p.url || p.directUrl || '')}" alt="Foto oleh ${escapeHtml(p.name || 'Tamu')}" loading="lazy" onerror="this.src='${escapeHtml(p.directUrl || p.url || '')}'">
+          <div class="gp-by">📸 ${escapeHtml(p.name || 'Tamu')}</div>
+        </div>
+      `).join('');
+    }
+
+    function openGuestPhoto(index){
+      if(typeof ensureLightboxShell !== 'function') return;
+      const list = gpPhotosCache || [];
+      if(!list.length) return;
+      lightboxPhotos = list.map(p => ({ url: p.url || p.directUrl || '', caption: p.name ? '📸 ' + p.name : '' }));
+      lightboxFromSlider = false;
+      lightboxShow(index);
+      const lb = ensureLightboxShell();
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if(typeof galleryAuto !== 'undefined') galleryAuto.lightboxPaused = true;
+      const observer = new MutationObserver(()=>{
+        if(!lb.classList.contains('open')){
+          if(typeof galleryAuto !== 'undefined') galleryAuto.lightboxPaused = false;
+          observer.disconnect();
+        }
+      });
+      observer.observe(lb, { attributes:true, attributeFilter:['class'] });
+    }
+
+    function initGuestPhotos(){
+      gpUpdateQuotaUI();
+      gpPrefillName();
+      fetchGuestPhotos();
+      const gbName = document.getElementById('gbName');
+      if(gbName){
+        gbName.addEventListener('input', gpPrefillName);
+      }
+    }
+
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', initGuestPhotos);
+    } else {
+      initGuestPhotos();
     }
 
     window.addEventListener('load', ()=>{
