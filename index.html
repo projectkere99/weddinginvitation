@@ -1560,6 +1560,116 @@
       .gp-cam-actions{grid-template-columns:1fr}
       .gp-grid{grid-template-columns:repeat(2,1fr);gap:10px}
     }
+
+        /* ============================================================
+       PEMBATAS — Galeri Utama → Galeri Tamu
+       ============================================================ */
+
+    /* Divider dekoratif elegan */
+    .gallery-guest-sep{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 42px 24px 8px;
+      background: var(--white);
+      position: relative;
+    }
+    .gallery-guest-sep .ggs-line{
+      flex: 1;
+      height: 1px;
+      max-width: 200px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(212,165,84,.6) 40%,
+        rgba(193,39,45,.55) 50%,
+        rgba(212,165,84,.6) 60%,
+        transparent 100%);
+    }
+    .gallery-guest-sep .ggs-knot{
+      color: var(--red);
+      font-size: 13px;
+      line-height: 1;
+      text-shadow: 0 0 8px rgba(212,165,84,.4);
+    }
+    .gallery-guest-sep .ggs-text{
+      padding: 9px 26px;
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: 30px;
+      font-family: var(--serif-cn);
+      font-size: 11.5px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--red-dark);
+      font-weight: 600;
+      box-shadow:
+        0 6px 20px rgba(74,64,54,.10),
+        inset 0 0 0 2px rgba(255,255,255,.6);
+      position: relative;
+      z-index: 1;
+    }
+    .gallery-guest-sep .ggs-text::before,
+    .gallery-guest-sep .ggs-text::after{
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      box-shadow: 0 0 8px rgba(193,39,45,.5);
+    }
+    .gallery-guest-sep .ggs-text::before{left: -14px}
+    .gallery-guest-sep .ggs-text::after{right: -14px}
+
+    /* Beri latar khusus untuk section Galeri Tamu supaya beda dari Galeri utama */
+    #guest-photos{
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(212,165,84,.10) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(193,39,45,.08) 0%, transparent 46%),
+        linear-gradient(180deg, #fdf8ef 0%, #f6ecd9 100%);
+    }
+    /* Garis aksen merah-emas di atas section */
+    #guest-photos::before{
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        var(--red) 22%,
+        var(--gold) 50%,
+        var(--red) 78%,
+        transparent 100%);
+      box-shadow: 0 2px 14px rgba(193,39,45,.22);
+    }
+    /* Ornamen sudut halus (biar makin terasa "khusus") */
+    #guest-photos::after{
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212,165,84,.22);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+    #guest-photos > *{
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 640px){
+      .gallery-guest-sep{padding: 32px 16px 4px; gap: 10px}
+      .gallery-guest-sep .ggs-line{max-width: 80px}
+      .gallery-guest-sep .ggs-text{
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        padding: 8px 18px;
+      }
+      .gallery-guest-sep .ggs-knot{font-size: 11px}
+      #guest-photos::after{inset: 8px; border-radius: 14px}
+    }
   </style>
 </head>
 <body>
@@ -1869,6 +1979,15 @@
     </div>
   </section>
 
+    <!-- PEMBATAS GALERI → GALERI TAMU -->
+  <div class="gallery-guest-sep" aria-hidden="true">
+    <span class="ggs-line"></span>
+    <span class="ggs-knot">❖</span>
+    <span class="ggs-text">📸 Galeri Tamu</span>
+    <span class="ggs-knot">❖</span>
+    <span class="ggs-line"></span>
+  </div> 
+  
     <!-- SESI FOTO TAMU -->
   <section id="guest-photos">
     <div class="section-header">
