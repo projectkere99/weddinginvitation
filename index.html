@@ -2202,6 +2202,9 @@
       setupFloatPhotos(data);
       initGlobalPageBg(data);
       initCardBackgrounds(data);
+      if(typeof fetchGuestPhotos === 'function' && (data.guestbook?.apiUrl || '').trim()){
+        fetchGuestPhotos(true);
+      }
       observeReveals();
     }
 
@@ -4137,22 +4140,22 @@
     }
 
         /* ============================================================
-       GUEST PHOTO SESSION — Sesi Foto Tamu
+       GUEST PHOTO SESSION — Sesi Foto Tamu (REALTIME)
        ============================================================ */
     const GP_MAX_PER_DEVICE = 10;
     let gpPendingFile = null;
     let gpPendingBase64 = null;
     let gpPendingMime = 'image/jpeg';
+    let gpPhotosCache = [];
+    let __gpRefreshTimer = null;
 
     function gpGetApiUrl(){
-      const url = (contentData?.guestbook?.apiUrl || contentData?.guestPhotos?.apiUrl || '').trim();
-      return url;
+      return (contentData?.guestbook?.apiUrl || '').trim();
     }
 
     function gpGetUsedCount(){
-      try{
-        return parseInt(localStorage.getItem('gp_upload_count') || '0', 10) || 0;
-      }catch(e){ return 0; }
+      try{ return parseInt(localStorage.getItem('gp_upload_count') || '0', 10) || 0; }
+      catch(e){ return 0; }
     }
     function gpSetUsedCount(n){
       try{ localStorage.setItem('gp_upload_count', String(n)); }catch(e){}
@@ -4180,14 +4183,9 @@
       if(!input) return;
       if(input.value.trim()) return;
       const fromStorage = sessionStorage.getItem('guestName') || '';
-      if(fromStorage){
-        input.value = fromStorage;
-        return;
-      }
+      if(fromStorage){ input.value = fromStorage; return; }
       const gbName = document.getElementById('gbName');
-      if(gbName && gbName.value.trim()){
-        input.value = gbName.value.trim();
-      }
+      if(gbName && gbName.value.trim()) input.value = gbName.value.trim();
     }
 
     function handleGuestPhotoPick(input){
@@ -4241,8 +4239,7 @@
             const canvas = document.createElement('canvas');
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
+            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.src = reader.result;
@@ -4296,7 +4293,8 @@
         if(typeof showSealStamp === 'function') showSealStamp();
         if(typeof confettiBurst === 'function' && btn) confettiBurst(btn);
 
-        fetchGuestPhotos();
+        // Delay kecil supaya Google Drive sempat propagate link, lalu fetch ulang
+        setTimeout(()=>fetchGuestPhotos(true), 800);
       }catch(err){
         gpShowMsg('❌ Gagal mengunggah: ' + err.message, 'err');
       }finally{
@@ -4304,15 +4302,16 @@
       }
     }
 
-    let gpPhotosCache = [];
-
-    async function fetchGuestPhotos(){
+    async function fetchGuestPhotos(quiet){
       const grid = document.getElementById('gpGrid');
       if(!grid) return;
       const apiUrl = gpGetApiUrl();
       if(!apiUrl){
-        grid.innerHTML = '<div class="gp-empty">Galeri tamu akan aktif setelah URL Google Apps Script diisi di Admin → Buku Tamu.</div>';
+        if(!quiet) grid.innerHTML = '<div class="gp-empty">Galeri tamu akan aktif setelah URL Google Apps Script diisi di Admin → Buku Tamu.</div>';
         return;
+      }
+      if(!quiet && !gpPhotosCache.length){
+        grid.innerHTML = '<div class="gp-empty">Memuat foto tamu...</div>';
       }
       try{
         const sep = apiUrl.includes('?') ? '&' : '?';
@@ -4323,8 +4322,11 @@
         }
         const json = JSON.parse(text);
         if(!json || !json.ok) throw new Error(json?.error || 'Gagal memuat foto');
-        gpPhotosCache = json.photos || [];
-        renderGuestPhotos();
+        const newPhotos = json.photos || [];
+        const changed = newPhotos.length !== gpPhotosCache.length ||
+                        newPhotos.some((p,i) => !gpPhotosCache[i] || gpPhotosCache[i].id !== p.id);
+        gpPhotosCache = newPhotos;
+        if(changed || !quiet) renderGuestPhotos();
       }catch(err){
         console.warn('Guest photos error:', err);
         if(!gpPhotosCache.length){
@@ -4341,12 +4343,16 @@
         grid.innerHTML = '<div class="gp-empty">Belum ada foto tamu. Jadilah yang pertama mengambil foto! 📸</div>';
         return;
       }
-      grid.innerHTML = list.map((p, i) => `
+      grid.innerHTML = list.map((p, i) => {
+        const primary = escapeHtml(p.url || p.directUrl || '');
+        const fallback = escapeHtml(p.directUrl || p.url || '');
+        return `
         <div class="gp-item" data-index="${i}" onclick="openGuestPhoto(${i})">
-          <img src="${escapeHtml(p.url || p.directUrl || '')}" alt="Foto oleh ${escapeHtml(p.name || 'Tamu')}" loading="lazy" onerror="this.src='${escapeHtml(p.directUrl || p.url || '')}'">
+          <img src="${primary}" alt="Foto oleh ${escapeHtml(p.name || 'Tamu')}" loading="lazy"
+               onerror="if(this.getAttribute('data-fb')!=='1'){this.setAttribute('data-fb','1');this.src='${fallback}';}else{this.style.opacity=.3;}">
           <div class="gp-by">📸 ${escapeHtml(p.name || 'Tamu')}</div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function openGuestPhoto(index){
@@ -4369,14 +4375,49 @@
       observer.observe(lb, { attributes:true, attributeFilter:['class'] });
     }
 
+    function startPhotoAutoRefresh(){
+      stopPhotoAutoRefresh();
+      __gpRefreshTimer = setInterval(()=>{
+        if(document.hidden) return;
+        const section = document.getElementById('guest-photos');
+        if(!section) return;
+        const rect = section.getBoundingClientRect();
+        const isVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+        if(isVisible) fetchGuestPhotos(true);
+      }, 15000);
+    }
+    function stopPhotoAutoRefresh(){
+      if(__gpRefreshTimer){ clearInterval(__gpRefreshTimer); __gpRefreshTimer = null; }
+    }
+
     function initGuestPhotos(){
       gpUpdateQuotaUI();
       gpPrefillName();
-      fetchGuestPhotos();
       const gbName = document.getElementById('gbName');
       if(gbName){
         gbName.addEventListener('input', gpPrefillName);
       }
+
+      // Refetch saat section masuk viewport → efek realtime
+      const section = document.getElementById('guest-photos');
+      if(section && 'IntersectionObserver' in window){
+        const io = new IntersectionObserver((entries)=>{
+          entries.forEach(en=>{
+            if(en.isIntersecting) fetchGuestPhotos(true);
+          });
+        }, { threshold: 0.1 });
+        io.observe(section);
+      }
+
+      // Auto-refresh ringan tiap 15 detik saat section terlihat
+      startPhotoAutoRefresh();
+
+      document.addEventListener('visibilitychange', ()=>{
+        if(document.hidden) stopPhotoAutoRefresh();
+        else startPhotoAutoRefresh();
+      });
+
+      if(gpGetApiUrl()) fetchGuestPhotos(true);
     }
 
     if(document.readyState === 'loading'){
