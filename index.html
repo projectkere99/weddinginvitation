@@ -4587,6 +4587,96 @@
       initGuestPhotos();
     }
 
+        /* ============================================================
+       QR CAMERA FLOW — ?camera=1 (Auto Scroll + Auto Kamera)
+       ============================================================ */
+    function initCameraQRFlow(){
+      const params = new URLSearchParams(location.search);
+      const fromQR = params.get('camera') === '1';
+      if(!fromQR) return;
+
+      // 1) Scroll otomatis ke section Galeri Tamu
+      const doScroll = () => {
+        const section = document.getElementById('guest-photos');
+        if(section){
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      // 2) Highlight tombol "Ambil Foto"
+      const highlightCamBtn = () => {
+        const btns = document.querySelectorAll('.gp-cam-btn');
+        btns.forEach(b => {
+          if(b.textContent.includes('Ambil Foto')) b.classList.add('qr-pulse');
+        });
+        setTimeout(() => {
+          btns.forEach(b => b.classList.remove('qr-pulse'));
+        }, 8000);
+      };
+
+      // 3) Toast pemberitahuan
+      let toastEl = null;
+      const showToast = (msg) => {
+        if(!toastEl){
+          toastEl = document.createElement('div');
+          toastEl.className = 'qr-cam-toast';
+          document.body.appendChild(toastEl);
+        }
+        toastEl.textContent = msg;
+        setTimeout(() => toastEl.classList.add('show'), 50);
+        setTimeout(() => toastEl.classList.remove('show'), 6000);
+      };
+
+      // 4) Coba buka kamera otomatis
+      const tryOpenCamera = () => {
+        const camInput = document.getElementById('gpCameraInput');
+        if(!camInput) return;
+        try{
+          camInput.click();
+        }catch(e){
+          console.log('Auto-camera diblokir, tamu perlu tap manual:', e);
+        }
+      };
+
+      // 5) LEWATI GATE COVER (khusus tamu dari QR)
+      //    ⬇️ INILAH YANG SAYA MAKSUD DITARUH SEBELUM setTimeout(..., 900)
+      if(typeof window.openGateCover === 'function'){
+        setTimeout(() => {
+          const gate = document.getElementById('gateCover');
+          if(gate && !gate.classList.contains('hidden')){
+            window.openGateCover();
+          }
+        }, 200);
+      }
+
+      // 6) Eksekusi berurutan setelah halaman siap
+      //    ⬇️ INI BAGIAN setTimeout(() => {...}, 900) YANG SAYA SEBUT
+      setTimeout(() => {
+        doScroll();
+        showToast('📸 Ambil foto Anda — akan langsung masuk ke galeri 🎉');
+        highlightCamBtn();
+
+        // Auto-camera setelah scroll selesai
+        setTimeout(() => {
+          tryOpenCamera();
+        }, 1000);
+      }, 900);
+
+      // 7) Bersihkan highlight setelah tamu memilih foto
+      const camInput = document.getElementById('gpCameraInput');
+      if(camInput){
+        camInput.addEventListener('change', () => {
+          document.querySelectorAll('.gp-cam-btn.qr-pulse').forEach(b => b.classList.remove('qr-pulse'));
+        }, { once:true });
+      }
+    }
+
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', initCameraQRFlow);
+    } else {
+      initCameraQRFlow();
+    }
+
     window.addEventListener('load', ()=>{
       setTimeout(()=>{
         document.getElementById('loader')?.classList.add('hidden');
