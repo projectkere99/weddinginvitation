@@ -262,6 +262,7 @@ function render(){
     ['gallery','🖼️ Galeri'],
     ['gift','🎁 Gift'],
     ['music','🎵 Musik'],
+    ['qr','📸 QR Foto Tamu'],
     ['closing','🙏 Closing']
   ];
   app.innerHTML = `
@@ -341,7 +342,7 @@ function renderTab(){
   const m = {
     hero:renderHero, quote:renderQuote, couple:renderCouple,
     event:renderEvent, guestbook:renderGuestbook, gallery:renderGallery,
-    gift:renderGift, music:renderMusic, closing:renderClosing
+    gift:renderGift, music:renderMusic, qr:renderQRPhotoTab, closing:renderClosing
   };
   el.innerHTML = m[activeTab]();
 }
@@ -710,6 +711,169 @@ window.handleMusicUpload = async function(input){
     showStatus('❌ Gagal upload: ' + e.message, 'error');
   }
 };
+
+  /* ============ QR FOTO TAMU ============ */
+let __qrLibLoaded = false;
+let __qrLibLoading = null;
+
+function loadQRLib(){
+  if(__qrLibLoaded) return Promise.resolve();
+  if(__qrLibLoading) return __qrLibLoading;
+  __qrLibLoading = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+    s.onload = () => { __qrLibLoaded = true; resolve(); };
+    s.onerror = () => reject(new Error('Gagal load library QR'));
+    document.head.appendChild(s);
+  });
+  return __qrLibLoading;
+}
+
+function getSiteBaseUrl(){
+  // Ambil origin + folder project tanpa /admin.html
+  let base = location.origin + location.pathname;
+  base = base.replace(/admin\.html$/i, '');
+  if(!base.endsWith('/')) base += '/';
+  return base;
+}
+
+function renderQRPhotoTab(){
+  setTimeout(() => initQRPhotoTab(), 60);
+  return `
+  <div class="panel"><h2>📸 QR Foto Tamu <span class="sub">Scan → Kamera → Drive</span></h2>
+    <div class="note">
+      💡 <b>Cara pakai:</b><br>
+      1. Cetak QR di bawah, taruh di meja resepsionis / signage.<br>
+      2. Tamu scan → situs terbuka → otomatis scroll ke <b>Galeri Tamu</b> → kamera langsung siap.<br>
+      3. Tamu jepret → foto otomatis naik ke Google Drive → tampil live di halaman.<br>
+      <b>Wajib</b>: URL Google Apps Script di tab <b>📖 Buku Tamu</b> sudah terisi & berfungsi.
+    </div>
+
+    <div id="qrContainer" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:16px">
+      <div style="text-align:center">
+        <div id="qrCanvasWrap" style="padding:16px;background:#fff;border:2px solid #1d1d1f;border-radius:12px;display:inline-block;box-shadow:0 8px 24px rgba(0,0,0,.08)">
+          <div id="qrCodeEl"></div>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#666;max-width:280px;word-break:break-all" id="qrUrlLabel"></div>
+      </div>
+
+      <div style="flex:1;min-width:220px">
+        <div style="margin-bottom:12px">
+          <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px;color:#555;text-transform:uppercase">URL Target QR</label>
+          <input type="text" id="qrCustomUrl" style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:13px;font-family:inherit">
+          <p style="font-size:11px;color:#888;margin-top:6px">Bisa diubah kalau situs sudah pakai domain kustom.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-primary" onclick="regenerateQR()">🔄 Generate Ulang QR</button>
+          <button class="btn btn-secondary" onclick="downloadQR()">⬇️ Download PNG (Siap Print)</button>
+          <button class="btn btn-secondary" onclick="printQR()">🖨️ Print QR</button>
+          <a class="btn btn-secondary" id="qrTestLink" target="_blank" rel="noopener">🔗 Coba Buka URL</a>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+window.initQRPhotoTab = async function(){
+  try{
+    await loadQRLib();
+  }catch(e){
+    const el = document.getElementById('qrCodeEl');
+    if(el) el.innerHTML = '<p style="color:#991b1b;font-size:13px;padding:20px">Gagal memuat library QR. Cek koneksi internet.</p>';
+    return;
+  }
+  const input = document.getElementById('qrCustomUrl');
+  if(input && !input.value){
+    const base = getSiteBaseUrl();
+    const params = new URLSearchParams(location.search);
+    const to = params.get('to');
+    // Simpel: hanya ?camera=1 (tanpa nama — tamu isi sendiri)
+    input.value = base + '?camera=1';
+  }
+  regenerateQR();
+};
+
+window.regenerateQR = function(){
+  const el = document.getElementById('qrCodeEl');
+  const urlInput = document.getElementById('qrCustomUrl');
+  if(!el || !urlInput) return;
+  const url = urlInput.value.trim();
+  if(!url){ alert('URL kosong'); return; }
+  if(typeof QRCode === 'undefined'){ alert('Library QR belum siap, tunggu 1 detik lalu coba lagi.'); return; }
+
+  el.innerHTML = '';
+  new QRCode(el, {
+    text: url,
+    width: 280,
+    height: 280,
+    colorDark: '#8b1e24',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  const label = document.getElementById('qrUrlLabel');
+  if(label) label.textContent = url;
+
+  const testLink = document.getElementById('qrTestLink');
+  if(testLink) testLink.href = url;
+};
+
+window.downloadQR = function(){
+  const el = document.getElementById('qrCodeEl');
+  if(!el) return;
+  const canvas = el.querySelector('canvas');
+  const img = el.querySelector('img');
+  let dataUrl = '';
+  if(canvas){ dataUrl = canvas.toDataURL('image/png'); }
+  else if(img && img.src){ dataUrl = img.src; }
+  if(!dataUrl){ alert('QR belum siap. Klik Generate Ulang.'); return; }
+
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = 'qr-foto-tamu-suyano-monica.png';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => a.remove(), 200);
+};
+
+window.printQR = function(){
+  const el = document.getElementById('qrCodeEl');
+  const urlInput = document.getElementById('qrCustomUrl');
+  if(!el) return;
+  const canvas = el.querySelector('canvas');
+  const img = el.querySelector('img');
+  let dataUrl = '';
+  if(canvas){ dataUrl = canvas.toDataURL('image/png'); }
+  else if(img && img.src){ dataUrl = img.src; }
+  if(!dataUrl){ alert('QR belum siap.'); return; }
+
+  const win = window.open('', '_blank', 'width=600,height=800');
+  if(!win){ alert('Popup diblokir browser. Izinkan popup lalu coba lagi.'); return; }
+  win.document.write(`
+    <!DOCTYPE html>
+    <html><head><title>QR Foto Tamu — Suyano & Monica</title>
+    <style>
+      body{font-family:Georgia,serif;text-align:center;padding:40px;color:#3a2e26}
+      .xi{font-size:56px;color:#c1272d;margin-bottom:8px}
+      h1{font-size:20px;letter-spacing:3px;text-transform:uppercase;color:#8b1e24;margin:12px 0}
+      .qr{border:2px solid #d4a554;border-radius:12px;padding:16px;display:inline-block;margin:20px 0}
+      .qr img{display:block;width:320px;height:320px}
+      p{font-size:14px;line-height:1.6;color:#555;max-width:360px;margin:12px auto}
+      .note{font-size:11px;color:#888;margin-top:24px;letter-spacing:1px}
+      @media print{ body{padding:20px} .qr img{width:260px;height:260px} }
+    </style></head><body>
+      <div class="xi">囍</div>
+      <h1>Bagikan Momen Anda</h1>
+      <p>Scan QR ini untuk mengirim foto Anda ke galeri pernikahan <b>Suyano &amp; Monica</b>.</p>
+      <div class="qr"><img src="${dataUrl}" alt="QR"></div>
+      <p style="font-size:12px;color:#888">${(urlInput?.value || '').slice(0,80)}...</p>
+      <div class="note">— Suyano 囍 Monica —</div>
+    </body></html>
+  `);
+  win.document.close();
+  setTimeout(() => { try { win.focus(); win.print(); } catch(e){} }, 400);
+};
+  
 
 /* ============ CLOSING ============ */
 function renderClosing(){
