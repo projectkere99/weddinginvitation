@@ -2621,7 +2621,7 @@
       }).join('');
     }
 
-    function updateWhatsappLink(){
+        function updateWhatsappLink(){
       const waBtn = document.getElementById('gbWaBtn');
       if(!waBtn) return;
       if(!gbState.whatsapp){ waBtn.style.display = 'none'; return; }
@@ -2633,7 +2633,7 @@
       const status = hadir ? `Hadir (${guests} orang)` : 'Tidak Bisa Hadir';
       const text = `Halo Suyano & Monica, saya ${name}. Konfirmasi kehadiran: ${status}.${msg ? '\n\nUcapan: ' + msg : ''}`;
       waBtn.href = `https://wa.me/${gbState.whatsapp}?text=${encodeURIComponent(text)}`;
-      
+
       // === Update link "lebih dari 3 tamu" ===
       const moreNote = document.getElementById('gbGuestMoreNote');
       const moreLink = document.getElementById('gbGuestWaMoreLink');
@@ -2643,7 +2643,6 @@
           moreNote.style.display = 'none';
         } else {
           moreNote.style.display = '';
-          // Format nomor: 6282216363977 → +62 822-1636-3977
           const wa = gbState.whatsapp;
           let display = '+' + wa;
           if(wa.startsWith('62') && wa.length >= 10){
@@ -2655,7 +2654,6 @@
           moreLink.href = `https://wa.me/${wa}?text=${encodeURIComponent(waText)}`;
         }
       }
-    }
     }
 
     /* ============ BACKGROUND MUSIC + SOURCE ============ */
