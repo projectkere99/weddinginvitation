@@ -1712,6 +1712,45 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+        /* ============================================================
+       BUKU TAMU — Info Maks 3 + WA Link
+       ============================================================ */
+    .gb-guest-note{
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #fffdf9 0%, #f9f3e8 100%);
+      border: 1.5px dashed var(--red);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .gb-guest-note-text{
+      font-size: 12.5px;
+      color: var(--text-light);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .gb-guest-note-text b{ color: var(--red); }
+    .gb-guest-wa-btn{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      background: #25d366;
+      color: #fff !important;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .4px;
+      box-shadow: 0 6px 16px rgba(37,211,102,.3);
+      transition: all .3s;
+    }
+    .gb-guest-wa-btn:hover{
+      background: #1eb857;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37,211,102,.4);
+    }
+    .gb-guest-wa-btn .wa-icon{ font-size: 15px; }
   </style>
 </head>
 <body>
@@ -1946,13 +1985,20 @@
             </label>
           </div>
           <div class="gb-guests-row show" id="gbGuestsRow">
-            <label style="margin-top:10px">Jumlah Tamu</label>
+            <label style="margin-top:10px">Jumlah Tamu <span style="color:var(--red);font-weight:600">(Maks. 3)</span></label>
             <div class="gb-guests-pills">
               <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="1" checked><span>1</span></label>
               <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="2"><span>2</span></label>
               <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="3"><span>3</span></label>
-              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="4"><span>4</span></label>
-              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="5"><span>5+</span></label>
+            </div>
+            <div class="gb-guest-note" id="gbGuestMoreNote" style="display:none">
+              <div class="gb-guest-note-text">
+                💬 Ingin membawa lebih dari <b>3</b> tamu? Silakan hubungi kami di nomor WhatsApp berikut:
+              </div>
+              <a class="gb-guest-wa-btn" id="gbGuestWaMoreLink" href="#" target="_blank" rel="noopener">
+                <span class="wa-icon">💬</span>
+                <span id="gbGuestWaMoreNumber">+62 xxx</span>
+              </a>
             </div>
           </div>
         </div>
