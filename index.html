@@ -2575,7 +2575,7 @@
       }).join('');
     }
 
-    function updateWhatsappLink(){
+        function updateWhatsappLink(){
       const waBtn = document.getElementById('gbWaBtn');
       if(!waBtn) return;
       if(!gbState.whatsapp){ waBtn.style.display = 'none'; return; }
@@ -2587,6 +2587,27 @@
       const status = hadir ? `Hadir (${guests} orang)` : 'Tidak Bisa Hadir';
       const text = `Halo Suyano & Monica, saya ${name}. Konfirmasi kehadiran: ${status}.${msg ? '\n\nUcapan: ' + msg : ''}`;
       waBtn.href = `https://wa.me/${gbState.whatsapp}?text=${encodeURIComponent(text)}`;
+
+      // === Update link "lebih dari 3 tamu" ===
+      const moreNote = document.getElementById('gbGuestMoreNote');
+      const moreLink = document.getElementById('gbGuestWaMoreLink');
+      const moreNum  = document.getElementById('gbGuestWaMoreNumber');
+      if(moreNote && moreLink){
+        if(!gbState.whatsapp){
+          moreNote.style.display = 'none';
+        } else {
+          moreNote.style.display = '';
+          const wa = gbState.whatsapp;
+          let display = '+' + wa;
+          if(wa.startsWith('62') && wa.length >= 10){
+            display = '+62 ' + wa.slice(2).replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3');
+          }
+          if(moreNum) moreNum.textContent = display;
+          const guestName = (document.getElementById('gbName')?.value || '').trim() || '[Nama]';
+          const waText = `Halo Suyano & Monica, saya ${guestName}. Saya berencana membawa lebih dari 3 orang tamu. Apakah diperbolehkan? Terima kasih 🙏`;
+          moreLink.href = `https://wa.me/${wa}?text=${encodeURIComponent(waText)}`;
+        }
+      }
     }
 
     /* ============ BACKGROUND MUSIC + SOURCE ============ */
