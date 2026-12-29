@@ -1712,45 +1712,6 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-        /* ============================================================
-       BUKU TAMU — Info Maks 3 + WA Link
-       ============================================================ */
-    .gb-guest-note{
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: linear-gradient(135deg, #fffdf9 0%, #f9f3e8 100%);
-      border: 1.5px dashed var(--red);
-      border-radius: 14px;
-      text-align: center;
-    }
-    .gb-guest-note-text{
-      font-size: 12.5px;
-      color: var(--text-light);
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
-    .gb-guest-note-text b{ color: var(--red); }
-    .gb-guest-wa-btn{
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 22px;
-      background: #25d366;
-      color: #fff !important;
-      border-radius: 24px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: .4px;
-      box-shadow: 0 6px 16px rgba(37,211,102,.3);
-      transition: all .3s;
-    }
-    .gb-guest-wa-btn:hover{
-      background: #1eb857;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(37,211,102,.4);
-    }
-    .gb-guest-wa-btn .wa-icon{ font-size: 15px; }
   </style>
 </head>
 <body>
@@ -1943,7 +1904,7 @@
   </section>
 
 
-  
+
     <!-- BUKU TAMU / RSVP -->
   <section id="guestbook" class="section-alt">
     <div class="section-header">
@@ -1985,20 +1946,13 @@
             </label>
           </div>
           <div class="gb-guests-row show" id="gbGuestsRow">
-            <label style="margin-top:10px">Jumlah Tamu <span style="color:var(--red);font-weight:600">(Maks. 3)</span></label>
+            <label style="margin-top:10px">Jumlah Tamu</label>
             <div class="gb-guests-pills">
               <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="1" checked><span>1</span></label>
               <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="2"><span>2</span></label>
               <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="3"><span>3</span></label>
-            </div>
-            <div class="gb-guest-note" id="gbGuestMoreNote" style="display:none">
-              <div class="gb-guest-note-text">
-                💬 Ingin membawa lebih dari <b>3</b> tamu? Silakan hubungi kami di nomor WhatsApp berikut:
-              </div>
-              <a class="gb-guest-wa-btn" id="gbGuestWaMoreLink" href="#" target="_blank" rel="noopener">
-                <span class="wa-icon">💬</span>
-                <span id="gbGuestWaMoreNumber">+62 xxx</span>
-              </a>
+              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="4"><span>4</span></label>
+              <label class="gb-guest-pill"><input type="radio" name="gbGuests" value="5"><span>5+</span></label>
             </div>
           </div>
         </div>
@@ -2075,7 +2029,7 @@
     <span class="ggs-knot">❖</span>
     <span class="ggs-line"></span>
   </div> 
-  
+
     <!-- SESI FOTO TAMU -->
   <section id="guest-photos">
     <div class="section-header">
@@ -2186,7 +2140,7 @@
       </div>
     </div>
   </section>
-  
+
   <section class="closing">
     <div class="closing-symbol reveal">囍</div>
     <p class="closing-text reveal reveal-delay-1" data-bind="closing.text"></p>
@@ -2294,7 +2248,7 @@
         source:"陶喆 David Tao feat. 蔡依林 Jolin Tsai",
         sourceUrl:"https://www.youtube.com/watch?v=WRwarsqzZ_M&list=RDWRwarsqzZ_M&start_radio=1"
       },
-      hero:{bride:"MONICA",groom:"SUYANO",tagline:"We are getting married",dateText:"Senin, 18 January 2027",bgImage:"",bgOpacity:0.35,couplePng:""},
+      hero:{bride:"Monica",groom:"Suyano",tagline:"We are getting married",dateText:"Sabtu, 25 Desember 2026",bgImage:"",bgOpacity:0.35,couplePng:""},
       quote:{text:"True love never changes, hearts are always faithful.",source:"真心相爱，永不变心"},
       couple:{
         groom:{name:"Suyano",fullName:"Suyano",parents:"Putra ke -2 dari Tn. Ang kok thai & Ny. Khu sun tiam",instagram:"suyano",instagramUrl:"https://instagram.com/suyano_",photo:""},
@@ -2621,7 +2575,7 @@
       }).join('');
     }
 
-        function updateWhatsappLink(){
+    function updateWhatsappLink(){
       const waBtn = document.getElementById('gbWaBtn');
       if(!waBtn) return;
       if(!gbState.whatsapp){ waBtn.style.display = 'none'; return; }
@@ -2633,27 +2587,6 @@
       const status = hadir ? `Hadir (${guests} orang)` : 'Tidak Bisa Hadir';
       const text = `Halo Suyano & Monica, saya ${name}. Konfirmasi kehadiran: ${status}.${msg ? '\n\nUcapan: ' + msg : ''}`;
       waBtn.href = `https://wa.me/${gbState.whatsapp}?text=${encodeURIComponent(text)}`;
-
-      // === Update link "lebih dari 3 tamu" ===
-      const moreNote = document.getElementById('gbGuestMoreNote');
-      const moreLink = document.getElementById('gbGuestWaMoreLink');
-      const moreNum  = document.getElementById('gbGuestWaMoreNumber');
-      if(moreNote && moreLink){
-        if(!gbState.whatsapp){
-          moreNote.style.display = 'none';
-        } else {
-          moreNote.style.display = '';
-          const wa = gbState.whatsapp;
-          let display = '+' + wa;
-          if(wa.startsWith('62') && wa.length >= 10){
-            display = '+62 ' + wa.slice(2).replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3');
-          }
-          if(moreNum) moreNum.textContent = display;
-          const guestName = (document.getElementById('gbName')?.value || '').trim() || '[Nama]';
-          const waText = `Halo Suyano & Monica, saya ${guestName}. Saya berencana membawa lebih dari 3 orang tamu. Apakah diperbolehkan? Terima kasih 🙏`;
-          moreLink.href = `https://wa.me/${wa}?text=${encodeURIComponent(waText)}`;
-        }
-      }
     }
 
     /* ============ BACKGROUND MUSIC + SOURCE ============ */
@@ -2903,7 +2836,7 @@
       startGalleryAuto();
       observeReveals();
     }
-    
+
     function updateSliderCounter(index){
           const el = document.getElementById('sliderCounter');
           if(!el || !galleryPhotos.length) return;
@@ -2911,12 +2844,12 @@
           const tot = String(galleryPhotos.length).padStart(2,'0');
           el.textContent = `${cur} / ${tot}`;
         }
-    
+
         window.sliderGoTo = function(index){
           if(!galleryPhotos.length) return;
           const newIdx = ((index % galleryPhotos.length) + galleryPhotos.length) % galleryPhotos.length;
           if(newIdx === currentSlide) return;
-    
+
           document.querySelectorAll('#galleryTrack .gallery-slide').forEach((el,i)=>{
             el.classList.toggle('active', i === newIdx);
           });
@@ -2934,20 +2867,20 @@
           const targetLeft = activeThumb.offsetLeft - (thumbsBox.clientWidth / 2) + (activeThumb.clientWidth / 2);
           thumbsBox.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
         }
-    
+
           currentSlide = newIdx;
           updateSliderCaption(newIdx);
           updateSliderCounter(newIdx);
-    
+
           galleryAuto.elapsed = 0;
           galleryAuto.lastTick = Date.now();
           const bar = document.getElementById('sliderProgress');
           if(bar) bar.style.width = '0%';
         };
-    
+
         window.sliderNext = function(){ sliderGoTo(currentSlide + 1); };
         window.sliderPrev = function(){ sliderGoTo(currentSlide - 1); };
-    
+
         window.toggleGalleryPlay = function(){
           galleryAuto.userPaused = !galleryAuto.userPaused;
           const btn = document.getElementById('sliderPlayBtn');
@@ -2965,7 +2898,7 @@
       cap.textContent = '';
       cap.classList.remove('show');
     }
-      
+
     function startGalleryAuto(){
       stopGalleryAuto();
       if(galleryPhotos.length <= 1) return;
